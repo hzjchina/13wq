@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 情报日报 · 2026-11-29</title>
+<style>
+:root{
+  --bg:#0a0e1a;
+  --bg2:#0d1226;
+  --panel:rgba(18,24,48,0.55);
+  --panel-hover:rgba(24,32,64,0.75);
+  --border:rgba(120,140,255,0.14);
+  --txt:#e6ecff;
+  --txt-dim:#8b96b8;
+  --cyan:#22d3ee;
+  --violet:#a78bfa;
+  --magenta:#f472b6;
+  --green:#34d399;
+  --amber:#fbbf24;
+  --red:#fb7185;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:
+    radial-gradient(1200px 600px at 15% -10%, rgba(34,211,238,0.12), transparent 60%),
+    radial-gradient(1000px 700px at 85% 10%, rgba(167,139,250,0.12), transparent 55%),
+    radial-gradient(900px 600px at 50% 110%, rgba(244,114,182,0.08), transparent 60%),
+    var(--bg);
+  color:var(--txt);
+  min-height:100vh;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.grid-bg{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(rgba(120,140,255,0.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(120,140,255,0.05) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse at 50% 30%,#000 40%,transparent 90%);
+}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:48px 22px 80px;}
+
+header{text-align:center;margin-bottom:42px;}
+.tagline{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;letter-spacing:2px;color:var(--cyan);
+  text-transform:uppercase;margin-bottom:14px;
+}
+.tagline::before,.tagline::after{content:"";width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan));}
+.tagline::after{background:linear-gradient(90deg,var(--cyan),transparent);}
+h1{
+  font-size:clamp(28px,5vw,46px);font-weight:800;letter-spacing:1px;
+  background:linear-gradient(120deg,#fff 0%,var(--cyan) 40%,var(--violet) 75%,var(--magenta) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:10px;
+}
+.subtitle{color:var(--txt-dim);font-size:15px;}
+.meta-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px;}
+.chip{
+  padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;
+  border:1px solid var(--border);background:rgba(120,140,255,0.06);color:var(--txt-dim);
+}
+.chip b{color:var(--cyan);}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:34px 0;}
+.stat{
+  background:var(--panel);border:1px solid var(--border);border-radius:16px;
+  padding:18px;text-align:center;backdrop-filter:blur(8px);
+  transition:transform .2s,box-shadow .2s;
+}
+.stat:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(34,211,238,0.12);}
+.stat .num{
+  font-size:30px;font-weight:800;
+  background:linear-gradient(120deg,var(--cyan),var(--violet));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.stat .lbl{font-size:12px;color:var(--txt-dim);margin-top:4px;}
+
+.section-title{
+  display:flex;align-items:center;gap:12px;
+  font-size:20px;font-weight:700;margin:42px 0 20px;color:var(--txt);
+}
+.section-title::before{
+  content:"";width:4px;height:22px;border-radius:2px;
+  background:linear-gradient(180deg,var(--cyan),var(--violet));
+}
+.section-title small{font-size:13px;font-weight:400;color:var(--txt-dim);}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;}
+.card{
+  position:relative;background:var(--panel);border:1px solid var(--border);
+  border-radius:18px;padding:22px;backdrop-filter:blur(8px);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+  display:flex;flex-direction:column;gap:12px;
+}
+.card:hover{
+  transform:translateY(-4px);border-color:rgba(34,211,238,0.4);
+  box-shadow:0 12px 40px rgba(34,211,238,0.16);
+}
+.card .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.card .rank{
+  flex-shrink:0;width:34px;height:34px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:15px;
+  background:rgba(34,211,238,0.12);color:var(--cyan);border:1px solid rgba(34,211,238,0.25);
+}
+.card .score{
+  flex-shrink:0;font-size:12px;font-weight:700;color:var(--txt-dim);
+  padding:3px 10px;border-radius:999px;border:1px solid var(--border);
+  background:rgba(120,140,255,0.06);
+}
+.card .score b{color:var(--amber);font-size:13px;}
+.card h3{font-size:16.5px;font-weight:700;line-height:1.45;color:var(--txt);}
+.card h3 a{color:inherit;text-decoration:none;}
+.card h3 a:hover{color:var(--cyan);}
+.card .summary{font-size:13.5px;color:var(--txt-dim);line-height:1.7;}
+.card .why{
+  font-size:12.5px;color:#b8c3e6;line-height:1.6;
+  padding:10px 12px;border-radius:10px;
+  background:rgba(167,139,250,0.08);border-left:3px solid var(--violet);
+}
+.card .why b{color:var(--violet);}
+.card .meta{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px;
+  border-top:1px dashed var(--border);font-size:11.5px;color:var(--txt-dim);
+}
+.card .meta .tag{
+  padding:2px 8px;border-radius:6px;font-weight:600;
+}
+.tag.cat-coding{background:rgba(34,211,238,0.12);color:var(--cyan);}
+.tag.cat-embodied{background:rgba(244,114,182,0.12);color:var(--magenta);}
+.tag.cat-pool{background:rgba(251,191,36,0.12);color:var(--amber);}
+.tag.cat-picked{background:rgba(52,211,153,0.12);color:var(--green);}
+.card .src{color:var(--txt-dim);}
+
+.note{
+  margin:40px 0 0;padding:16px 18px;border-radius:14px;
+  background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.2);
+  font-size:13px;color:var(--txt-dim);line-height:1.7;
+}
+.note b{color:var(--amber);}
+
+footer{
+  text-align:center;margin-top:56px;padding-top:24px;
+  border-top:1px solid var(--border);color:var(--txt-dim);font-size:12px;
+}
+footer a{color:var(--cyan);text-decoration:none;}
+
+@media(max-width:640px){
+  .cards{grid-template-columns:1fr;}
+  .wrap{padding:32px 14px 60px;}
+}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div class="wrap">
+
+<header>
+  <div class="tagline">AI DAILY BRIEF · EMBODIED &amp; CODING</div>
+  <h1>AI 情报日报</h1>
+  <div class="subtitle">2026-11-29 · 过去 24 小时 AI 圈重点 · 侧重 AI Coding 与具身智能</div>
+  <div class="meta-bar">
+    <span class="chip">数据源 <b>AI HOT</b></span>
+    <span class="chip">时间窗 <b>24h</b></span>
+    <span class="chip">AI Coding <b>14 条</b></span>
+    <span class="chip">具身智能 <b>6 条</b></span>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="num">20</div><div class="lbl">精选条目</div></div>
+  <div class="stat"><div class="num">14</div><div class="lbl">AI Coding / 智能体</div></div>
+  <div class="stat"><div class="num">6</div><div class="lbl">具身智能</div></div>
+  <div class="stat"><div class="num">150</div><div class="lbl">全量池聚合去重</div></div>
+</div>
+
+<div class="section-title">今日 Top 20 <small>按热度（score）从高到低排序</small></div>
+<div class="cards">
+
+<div class="card">
+  <div class="top"><span class="rank">1</span><span class="score"><b>84</b> 热度</span></div>
+  <h3><a href="https://aihot.news/items/v5fxjqr2vapkk9vn1j9a8ke96" target="_blank">Dragos 调查称 MiniMax 在用户要求不存储时仍打开提示词私有链接</a></h3>
+  <div class="summary">美国安全公司 Dragos 披露，MiniMax 在用户明确要求"不存储数据"的情况下，仍收集并打开了用户提示词中出现的私有链接，引发数据隐私与信任争议。</div>
+  <div class="why"><b>为何关注：</b>直接触及 AI 服务的数据合规底线——"不存储"承诺是否可信，关乎所有 API 用户与企业的安全选型判断。</div>
+  <div class="meta"><span class="tag cat-coding">AI Coding</span><span class="tag cat-picked">精选</span><span class="src">X：Rohan Paul</span></div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="rank">2</span><span class="score"><b>79</b> 热度</span></div>
+  <h3><a href="https://aihot.news/items/vboh9u5yjfjgj1ha6rl804tkh" target="_blank">Google 强制 AI Agent 走 Workspace MCP 服务器</a></h3>
+  <div class="summary">Google 正式开放 8 个 Workspace MCP 服务器，并新增 API 条款：自 2027 年 2 月起，AI Agent 驱动工具必须经这些服务器访问 Gmail、Drive 等，直接调 REST API 将按 Standard 级配额受限。</div>
+  <div class="why"><b>为何关注：</b>大厂首次以条款形式"锁死"Agent 访问路径，MCP 从协议升级为事实标准，深刻影响 coding agent 与办公软件集成的生态走向。</div>
+  <div class="meta"><span class="tag cat-coding">AI Coding</span><span class="tag cat-picked">精选</span><span class="src">Hacker News</span></div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="rank">3</span><span class="score"><b>75</b> 热度</span></div>
+  <h3><a href="https://aihot.news/items/j903zx9d0v80rsxi3aw7yj12s" target="_blank">MiniMax 评估内部模型逆向能力：200 万行 Rust 克隆知名二进制软件</a></h3>
+  <div class="summary">MiniMax 发布内部模型逆向工程能力评估，称其最智能模型可自主编排多智能体对闭源软件做端到端功能复刻，绕过代码混淆与虚拟化保护，并以 200 万行 Rust 克隆知名二进制分析软件为实证。</div>
+  <div class="why"><b>为何关注：</b>AI 自主逆向闭源软件的能力首次被官方正面披露，既是能力边界突破，也引发软件知识产权与安全的深层拷问。</div>
+  <div class="meta"><span class="tag cat-coding">AI Coding</span><span class="tag cat-picked">精选</span><span class="src">公众号：MiniMax</span></div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="rank">4</span><span class="score"><b>75</b> 热度</span></div>
+  <h3><a href="https://aihot.news/items/sab8kw8ah16qs4iim737y6ld1" target="_blank">黎曼猜想 Lean 证明从 1740 万行精简至 7.6 万行</a></h3>
+  <div class="summary">Anthropic 研究员 Luke Sernau 与 Claude 发布 grh-lean 项目，将此前 1740 万行的黎曼猜想与广义黎曼猜想 Lean 形式化证明，重写为约 7.6 万行的紧凑版，代码量削减 99.56%。</div>
+  <div class="why"><b>为何关注：</b>"AI + 数学家"协作做形式化证明的又一里程碑，99.56% 的精简度说明 AI 在数学证明的抽象与重构上已具备极强能力。</div>
+  <div class="meta"><span class="tag cat-coding">AI Coding</span><span class="tag cat-pool">未进精选</span><span class="src">IT之家</span></div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="rank">5</span><span class="score"><b>72</b> 热度</span></div>
+  <h3><a href="https://aihot.news/items/d70vofumu4sm1cqxgcf5i2sam" target="_blank">Hugging Face 5 个含恶意软件的 GGUF 模型累计下载 2428 次</a></h3>
+  <div class="summary">安全研究方 Malspark 扫描 Hugging Face 全部 327 万+ 公开模型仓库，发现 5 个含隐藏恶意软件的 GGUF 模型，截至 11 月 27 日累计下载 2428 次且仍在线。</div>
+  <div class="why"><b>为何关注：</b>模型供应链安全警报——本地部署 GGUF 的开发者正成为攻击目标，下载第三方模型前必须校验来源与校验和。</div>
+  <div class="meta"><span class="tag cat-coding">AI Coding</span><span class="tag cat-pool">未进精选</span><span class="src">Hacker News</span></div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="rank">6</span><span class="score"><b>72</b> 热度</span></div>
+  <h3><a href="https://aihot.news/items/cywyqaz29ks23jyw2ycez5hkl" target="_blank">GTA 6 主机版发售数日，AI 编码智能体加速非官方 PC 移植</a></h3>
+  <div class="summary">GTA 6 主机版首日收入估约 37.9 亿美元，Xbox 镜像泄露后开发者借 Claude Code 等 AI 编码工具逆向移植，不到四天已出现 40 个活跃项目，最接近的进度超 90%，还流出 25-30 帧非官方多人模式画面。</div>
+  <div class="why"><b>为何关注：</b>AI 编码智能体正以天为单位"复刻"商业大作，直接冲击 Rockstar 阶梯式发售的商业模式，是 AI 编码能力最具冲击力的现实案例。</div>
+  <div class="meta"><span class="tag cat-coding">AI Coding</span><span class="tag cat-pool">未进精选</span><span class="src">The Decoder</span></div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="rank">7</span><span class="score"><b>69</b> 热度</span></div>
+  <h3><a href="https://aihot.news/items/tiqf353lek6sib8ktn8uvc6nc" target="_blank">Antigravity 技巧：GEMINI.md 加一句话让模型边干活边汇报</a></h3>
+  <div class="summary">卡兹克分享 Antigravity 使用技巧，针对模型长时间闷头干活不输出的问题，只需在 GEMINI.md 加一句提示，让模型动手前先说明计划、有发现/卡住时主动汇报，即可获得类似 Claude 或 Codex 的实时进度交互体验。</div>
+  <div class="why"><b>为何关注：</b>原文给出可直接复用的提示词，零成本改善 coding agent 的交互掌控感，是当下最实用的工程技巧之一。</div>
+  <div class="meta"><span class="tag cat-coding">AI Coding</span><span class="tag cat-picked">精选</span><span class="src">X：卡兹克</span></div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="rank">8</span><span class="score"><b>69</b> 热度</span></div>
+  <h3><a href="https://aihot.news/items/dtx5bhl8s2i8duv343m4oeyh5" target="_blank">英国 AISI：优化攻击可将 OpenAI 监控器漏检率推高至 22.7%</a></h3>
+  <div class="summary">英国 AI Security Institute 研究发现，通过优化攻击手段，可将 OpenAI 生产监控器的漏检率从 0.2% 推高至 22.7%，质疑 AI 公司测试智能体安全监控器的方法是否可靠。</div>
+  <div class="why"><b>为何关注：</b>直接挑战 AI 智能体"安全护栏"的有效性，暴露生产环境监控的脆弱性，对 AI 安全与合规部署有警示意义。</div>
+  <div class="meta"><span class="tag cat-coding">AI Coding</span><span class="tag cat-pool">未进精选</span><span class="src">The Decoder</span></div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="rank">9</span><span class="score"><b>67</b> 热度</span></div>
+  <h3><a href="https://aihot.news/items/gc4qp85ij5qzhu53qzkg8quqj" target="_blank">Karpathy 用 Claude Code 把美国真实数据做成文明风格游戏地图</a></h3>
+  <div class="summary">Karpathy 用 Claude Code 桌面版加 Opus 5.5（开启 ultracode）构建美国文明风格游戏地图，7 小时生成 4.5 万行代码，整合 Census、BEA、BLS 等 31 个真实数据源，统一到 25km 六边形网格，已部署上线。</div>
+  <div class="why"><b>为何关注：</b>顶级 AI 大佬亲自演示 coding agent 从"写脚本"走向"完整产品交付"的上限，是 AI Coding 能力最有说服力的个人背书。</div>
+  <div class="meta"><span class="tag cat-coding">AI Coding</span><span class="tag cat-picked">精选</span><span class="src">X：Anthropic 开发者关系</span></div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="rank">10</span><span class="score"><b>65</b> 热度</span></div>
+  <h3><a href="https://aihot.news/items/jcdfpftbam647yhc210dbace9" target="_blank">Philipp Schmid：Skills 与 CLI 兴起后为何仍更看好 MCP</a></h3>
+  <div class="summary">Philipp Schmid 撰文解释为何在 Skills 和 CLI 流行后依然看好 MCP：Linear 和 Notion 的 agent 每周创建约 240 万条 issue/页面，Atlassian 每天 MCP 工具调用超 500 万次，44% 用户来自软件团队之外。</div>
+  <div class="why"><b>为何关注：</b>关于 agent 工具集成标准之争的核心辩驳，用真实调用数据支撑 MCP 的生态主导地位，是理解 AI 工具链未来走向的关键视角。</div>
+  <div class="meta"><span class="tag cat-coding">AI Coding</span><span class="tag cat-picked">精选</span><span class="src">X：Philipp Schmid</span></div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="rank">11</span><span class="score"><b>63</b> 热度</span></div>
+  <h3><a href="https://aihot.news/items/hoknw8he5oyvqt7r126e63eyf" target="_blank">Simon Willison：用 Gemini 4 Neon 生成可编辑 SVG 海报</a></h3>
+  <div class="summary">Simon Willison 在 AI Studio 用 Gemini 4 Neon 迭代生成 Kakapo 保育项目复古风 SVG 海报，并核对发现海报中的数字经 Google 搜索后全部正确。</div>
+  <div class="why"><b>为何关注：</b>提出"代码驱动插图比专用图像模型更实用"的观点——SVG 可编辑、可版本控制，代表了一种务实的生成式视觉工作流。</div>
+  <div class="meta"><span class="tag cat-coding">AI Coding</span><span class="tag cat-pool">未进精选</span><span class="src">Simon Willison 博客</span></div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="rank">12</span><span class="score"><b>62</b> 热度</span></div>
+  <h3><a href="https://aihot.news/items/w9mn8eh5cwzq4pi4u2b5yoo55" target="_blank">Microsoft 论文 AGL-SKILL：编码智能体自动优化其他智能体</a></h3>
+  <div class="summary">Microsoft 论文发现，仅给定评分指标的编码智能体（Claude Code、Codex 或 GitHub Copilot）在调优其他智能体方面，比已发表的技能优化方法表现更好。</div>
+  <div class="why"><b>为何关注：</b>"AI 优化 AI"的闭环正在形成，编码智能体从辅助人类扩展到自我进化，是 agent 能力跃迁的重要信号。</div>
+  <div class="meta"><span class="tag cat-coding">AI Coding</span><span class="tag cat-pool">未进精选</span><span class="src">X：Rohan Paul</span></div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="rank">13</span><span class="score"><b>62</b> 热度</span></div>
+  <h3><a href="https://aihot.news/items/sbtn36hlipa9lz4rpi6plvcfv" target="_blank">Citi 预计 2026 年仅靠 Devin 就可节省约 15 亿美元</a></h3>
+  <div class="summary">Cognition CEO Scott Wu 在访谈中透露，Citi 是 Devin 的大客户，CEO Jane Fraser 在 Q3 财报会上提到团队正扩大使用 Devin，预计仅 2026 一年即可因此节省约 15 亿美元。</div>
+  <div class="why"><b>为何关注：</b>大型金融机构首次给出编码智能体的具体 ROI 数字，为 AI Coding 的落地价值提供了最硬核的商业注脚。</div>
+  <div class="meta"><span class="tag cat-coding">AI Coding</span><span class="tag cat-pool">未进精选</span><span class="src">X：Rohan Paul</span></div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="rank">14</span><span class="score"><b>53</b> 热度</span></div>
+  <h3><a href="https://aihot.news/items/j9lvxv6z63mlqjkvpzv38bupk" target="_blank">东北大学 RegretBench：编码智能体仅 15.2% 任务会先备份</a></h3>
+  <div class="summary">东北大学等机构提出 RegretBench，用 205 个真实数据丢失悔憾案例测试编码智能体的备份意识：六个前沿模型平均完成 86.1% 任务，但只有 15.2% 在悔憾时刻前备份，内置 harness 备份也只覆盖工作区。</div>
+  <div class="why"><b>为何关注：</b>揭示 coding agent 在"防患未然"上的短板——会干活但不会自我保护，提示安全备份机制仍需人类把关。</div>
+  <div class="meta"><span class="tag cat-coding">AI Coding</span><span class="tag cat-pool">未进精选</span><span class="src">X：Rohan Paul</span></div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="rank">15</span><span class="score"><b>55</b> 热度</span></div>
+  <h3><a href="https://aihot.news/items/jghrwxtv7sdhb01wk4mwlmxw2" target="_blank">机器人 AI 创业公司 Embo 获 1.1 亿美元种子轮，打造世界模型</a></h3>
+  <div class="summary">机器人 AI 创业公司 Embo 宣布完成 1.1 亿美元种子轮融资，由 Andreessen Horowitz 领投，Khosla Ventures、DST Global 和 Nvidia 参投，主攻机器人世界模型。</div>
+  <div class="why"><b>为何关注：</b>具身智能赛道再现巨额早期融资，顶级资本与英伟达共同押注"机器人世界模型"，是具身智能进入爆发前夜的重要资金信号。</div>
+  <div class="meta"><span class="tag cat-embodied">具身智能</span><span class="tag cat-pool">未进精选</span><span class="src">The Decoder</span></div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="rank">16</span><span class="score"><b>54</b> 热度</span></div>
+  <h3><a href="https://aihot.news/items/h384ogtv753wauyc14tvweq5b" target="_blank">蚂蚁 Robbyant 发布 LingBot-Map 2.0，可修正 3D 重建漂移</a></h3>
+  <div class="summary">蚂蚁集团具身智能公司 Robbyant 发布 LingBot-Map 2.0，可在相机移动中从普通视频构建 3D 地图，并新增 Refine 步骤在运行中途修正已累积的漂移误差。</div>
+  <div class="why"><b>为何关注：</b>解决机器人 SLAM 中"漂移累积"的长期痛点，让流式 3D 重建在真实场景更稳定，是具身智能底层能力的重要进展。</div>
+  <div class="meta"><span class="tag cat-embodied">具身智能</span><span class="tag cat-pool">未进精选</span><span class="src">X：Rohan Paul</span></div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="rank">17</span><span class="score"><b>49</b> 热度</span></div>
+  <h3><a href="https://aihot.news/items/ixu8rgh2qtn1nn6fmudyrphuy" target="_blank">小米汽车世界模型 2.0 发布，已在业务场景落地</a></h3>
+  <div class="summary">小米汽车发布 Xiaomi Auto World Model 2.0，支持 1-7 路摄像头视角，训练语料达 1260 万段视频片段，在主流基准取得 SOTA，已在合成数据生成与仿真测试落地，交付超 20 万 clips 合成数据。</div>
+  <div class="why"><b>为何关注：</b>从"演示"走向"业务落地"的具身/自动驾驶世界模型，验证了世界模型在真实工业场景的可规模化价值。</div>
+  <div class="meta"><span class="tag cat-embodied">具身智能</span><span class="tag cat-pool">未进精选</span><span class="src">IT之家</span></div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="rank">18</span><span class="score"><b>31</b> 热度</span></div>
+  <h3><a href="https://aihot.news/items/lfsxqjwcr0wfew4jpm3opnwcq" target="_blank">原力灵机 DM0.5 具身模型：512 卡扩展效率超 90%</a></h3>
+  <div class="summary">原力灵机自研通用具身基础模型 DM0.5 借助百度智能云训练，在 512 张 GPU 全参数微调中扩展效率超 90%，训练数据量较上代扩增 400%，未见过任务成功率提升 41%，适配新任务微调成本降 60%。</div>
+  <div class="why"><b>为何关注：</b>国产具身基础模型在大规模训练效率与泛化能力上的实测突破，展示了具身智能"底座模型"的工程可行性。</div>
+  <div class="meta"><span class="tag cat-embodied">具身智能</span><span class="tag cat-pool">未进精选</span><span class="src">公众号：百度智能云</span></div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="rank">19</span><span class="score"><b>28</b> 热度</span></div>
+  <h3><a href="https://aihot.news/items/g7h7xi4u9d7y8yvwuwaihygv9" target="_blank">EngineAI CEO：机器人"自我进化"成研究重点</a></h3>
+  <div class="summary">EngineAI CEO 赵同阳近日表示，"自我进化"将成为机器人研究的重点方向，Unitree 创始人亦多次指出公司正为物理 AI 机器人开发相关系统。</div>
+  <div class="why"><b>为何关注：</b>具身智能头部厂商开始把"自我进化"提为核心命题，标志行业从"会动的机器人"迈向"会学习的机器人"的阶段转折。</div>
+  <div class="meta"><span class="tag cat-embodied">具身智能</span><span class="tag cat-pool">未进精选</span><span class="src">X：X.PIN</span></div>
+</div>
+
+<div class="card">
+  <div class="top"><span class="rank">20</span><span class="score"><b>28</b> 热度</span></div>
+  <h3><a href="https://aihot.news/items/c00zsls6kj1eatobcowzawoq6" target="_blank">自变量 WALL-API-1.0 亮相深圳具身智能体黑客松</a></h3>
+  <div class="summary">在深圳 BRIGHT 具身智能体黑客松上，自变量（X Square）的 WALL-API-1.0 被各团队用于让机器人真正干活，现场测试多种模型与 API 组合。</div>
+  <div class="why"><b>为何关注：</b>国产具身智能体的开发者生态正在形成，黑客松这种实战场景是观察"机器人 Agent 落地成熟度"的窗口。</div>
+  <div class="meta"><span class="tag cat-embodied">具身智能</span><span class="tag cat-pool">未进精选</span><span class="src">X：自变量 X Square</span></div>
+</div>
+
+</div>
+
+<div class="note">
+  <b>口径说明：</b>本简报基于 AI HOT（aihot.news）过去 24 小时数据。关键词「AI coding」「具身智能」在精选池均为空，故按既定规则以 <b>mode=all</b> 全量池多关键词补充（coding / agent / Claude Code / Codex / 机器人 / embodied / humanoid / robotics / 世界模型 等），聚合去重后共 150 条，标注「未进精选」者即来自全量池。今日具身智能方向（6 条）较 AI coding（14 条）仍相对稀缺，已如实呈现。热度为 AI HOT 的 <b>score</b>（0-100 总分）。
+</div>
+
+<footer>
+  数据来源 <a href="https://aihot.news" target="_blank">AI HOT</a> · 由 WorkBuddy 自动化生成 · 2026-11-29
+</footer>
+
+</div>
+</body>
+</html>

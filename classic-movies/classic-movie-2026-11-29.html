@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>遗愿清单</title>
+<style>
+  :root {
+    --bg: #1e1b2e;
+    --card: #2a2640;
+    --text: #eceaf4;
+    --muted: #a9a3c0;
+    --accent: #f0b35a;
+    --line: #3b3555;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.85;
+    font-size: 17px;
+    padding: 0 0 60px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+  header {
+    padding: 60px 20px 40px;
+    text-align: center;
+    background: linear-gradient(180deg, #2a2440 0%, var(--bg) 100%);
+    border-bottom: 1px solid var(--line);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 20px;
+    padding: 4px 16px;
+    margin-bottom: 20px;
+  }
+  h1 { font-size: 34px; font-weight: 700; letter-spacing: 1px; }
+  .en { font-size: 15px; color: var(--muted); margin-top: 8px; font-style: italic; }
+  .meta {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    margin-top: 24px;
+  }
+  .meta span {
+    font-size: 14px; color: var(--muted);
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 8px; padding: 6px 14px;
+  }
+  section { margin-top: 42px; }
+  h2 {
+    font-size: 22px; margin-bottom: 14px;
+    padding-left: 14px; border-left: 4px solid var(--accent);
+  }
+  p { margin-bottom: 16px; color: var(--text); }
+  .quote {
+    margin: 28px 0; padding: 20px 24px;
+    background: var(--card); border-radius: 12px;
+    border-left: 4px solid var(--accent);
+    font-size: 16px; color: var(--muted); font-style: italic;
+  }
+  ul { list-style: none; }
+  ul li {
+    position: relative; padding-left: 26px; margin-bottom: 12px;
+  }
+  ul li::before {
+    content: "✦"; position: absolute; left: 0; color: var(--accent);
+  }
+  .score {
+    display: flex; gap: 18px; flex-wrap: wrap; margin-top: 8px;
+  }
+  .score .box {
+    flex: 1; min-width: 140px; background: var(--card);
+    border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px; text-align: center;
+  }
+  .score .num { font-size: 28px; font-weight: 700; color: var(--accent); }
+  .score .lbl { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  footer {
+    margin-top: 60px; padding-top: 24px;
+    border-top: 1px solid var(--line); text-align: center;
+    color: var(--muted); font-size: 13px;
+  }
+  @media (max-width: 480px) {
+    body { font-size: 16px; }
+    h1 { font-size: 27px; }
+    h2 { font-size: 20px; }
+    .score .box { min-width: 120px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="badge">经典电影</div>
+  <h1>遗愿清单</h1>
+  <div class="en">The Bucket List</div>
+  <div class="meta">
+    <span>2007 年</span>
+    <span>美国</span>
+    <span>剧情 / 喜剧 / 冒险</span>
+    <span>罗伯·莱纳 执导</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <section>
+    <h2>剧情梗概</h2>
+    <p>身家亿万的医院大亨爱德华与博学多闻的修车匠卡特，两个出身、性格、人生轨迹截然不同的老人，因为罹患绝症被安排进同一间病房。在得知生命都只剩下最后几个月后，原本彼此看不对眼的两人，决定放下所有顾虑，合写下一份"遗愿清单"——把这一生想做却一直没敢做的事逐条写下来，然后结伴出发，一件件去完成。</p>
+    <p>从高空跳伞、开跑车狂飙，到去看金字塔、登喜马拉雅、在泰姬陵前落泪……他们在生命倒数的日子里，用一场疯狂的旅程重新找回了对生活的热忱，也在旅途中直面彼此内心最深处的遗憾与心结。这是一段关于"如何体面地走完最后一程"的故事。</p>
+  </section>
+
+  <section>
+    <h2>亮点所在</h2>
+    <ul>
+      <li><strong>双影帝同框</strong>——杰克·尼科尔森与摩根·弗里曼两位殿堂级演员首次携手，一冷一热、一动一静的对手戏火花四溅。</li>
+      <li><strong>笑泪交织的剧本</strong>——用喜剧的壳包裹生命的核，笑点密集却不轻浮，泪点真诚而不煽情。</li>
+      <li><strong>一句穿透人心的提问</strong>——"你这一生，找到过快乐吗？" 与 "你这一生，给过别人快乐吗？" 让无数人重新审视自己的生活。</li>
+      <li><strong>壮丽的旅程画面</strong>——环游世界的取景，每一帧都像明信片，看片如旅游。</li>
+      <li><strong>配乐恰到好处</strong>——温暖而克制的音乐，把情绪烘托得刚刚好，绝不抢戏。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>为什么值得一看</h2>
+    <p>这不仅仅是一部"催泪片"，更是一面镜子。它温柔地提醒每一个忙碌的人：生命有限，别把想做的事、想说的话，都留到"以后"。它不讲大道理，而是用两个老人近乎孩子气的行动，告诉你——无论什么年纪，开始都不算晚。</p>
+    <p>如果你正处在人生的疲惫期、迷茫期，或只是想安静地感受一部"好好活过"的电影，它会给你恰到好处的温暖和勇气。没有悬疑反转，没有宏大特效，只有关于"人"最朴素也最动人的讲述。</p>
+    <div class="quote">"衡量一个人生命价值的，不是他活了多久，而是他是否真正地活过。"</div>
+  </section>
+
+  <section>
+    <h2>口碑速览</h2>
+    <div class="score">
+      <div class="box"><div class="num">8.6</div><div class="lbl">豆瓣评分</div></div>
+      <div class="box"><div class="num">7.4</div><div class="lbl">IMDb</div></div>
+      <div class="box"><div class="num">双影帝</div><div class="lbl">尼科尔森 × 弗里曼</div></div>
+    </div>
+  </section>
+
+  <footer>本页为离线单文件，所有内容内嵌，不依赖任何外部资源。</footer>
+</div>
+</body>
+</html>
