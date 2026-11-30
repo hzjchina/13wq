@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>幽灵公主</title>
+<style>
+  :root {
+    --bg: #101418;
+    --card: #1a2128;
+    --accent: #4f8c6a;
+    --text: #e6e3dc;
+    --sub: #a8a49a;
+    --line: #2a333d;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    padding: 0 0 60px;
+  }
+  .hero {
+    padding: 64px 24px 48px;
+    text-align: center;
+    background: linear-gradient(180deg, #14241c 0%, var(--bg) 100%);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero .zh { font-size: clamp(30px, 6vw, 44px); font-weight: 700; letter-spacing: 2px; color: #fff; }
+  .hero .en { font-size: 15px; color: var(--sub); margin-top: 10px; letter-spacing: 1px; }
+  .hero .meta { margin-top: 18px; font-size: 14px; color: var(--accent); }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .score-bar {
+    display: flex;
+    gap: 16px;
+    margin: 32px 0;
+    flex-wrap: wrap;
+  }
+  .score {
+    flex: 1;
+    min-width: 140px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    text-align: center;
+  }
+  .score .num { font-size: 28px; font-weight: 700; color: #f2c14e; }
+  .score .label { font-size: 12px; color: var(--sub); margin-top: 4px; }
+  h2 {
+    font-size: 20px;
+    margin: 36px 0 14px;
+    color: #fff;
+    padding-left: 12px;
+    border-left: 4px solid var(--accent);
+  }
+  p { font-size: 16px; color: var(--text); margin-bottom: 14px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin: 18px 0;
+  }
+  .card p { margin-bottom: 8px; }
+  .card p:last-child { margin-bottom: 0; }
+  .tag {
+    display: inline-block;
+    background: rgba(79, 140, 106, 0.16);
+    color: var(--accent);
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin: 3px 6px 3px 0;
+  }
+  .highlight-list { list-style: none; }
+  .highlight-list li {
+    padding: 12px 0 12px 28px;
+    position: relative;
+    border-bottom: 1px dashed var(--line);
+    font-size: 16px;
+  }
+  .highlight-list li:last-child { border-bottom: none; }
+  .highlight-list li::before {
+    content: "✦";
+    position: absolute;
+    left: 2px;
+    color: var(--accent);
+  }
+  .footer {
+    text-align: center;
+    color: var(--sub);
+    font-size: 13px;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 480px) {
+    .hero { padding: 48px 20px 36px; }
+    .container { padding: 0 18px; }
+    p { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="zh">幽灵公主</div>
+    <div class="en">Princess Mononoke · もののけ姫</div>
+    <div class="meta">1997 · 日本 · 宫崎骏 导演 · 动画 / 奇幻 / 冒险</div>
+  </div>
+
+  <div class="container">
+
+    <div class="score-bar">
+      <div class="score"><div class="num">8.9</div><div class="label">豆瓣评分</div></div>
+      <div class="score"><div class="num">8.3</div><div class="label">IMDb 评分</div></div>
+      <div class="score"><div class="num">1997</div><div class="label">上映年份</div></div>
+    </div>
+
+    <h2>剧情梗概（不剧透）</h2>
+    <p>少年阿席达卡为了拯救村落，杀死了一头被诅咒侵蚀的野猪神，却也因此染上会慢慢吞噬生命的诅咒。为寻求生路，他离开故乡，一路向西，来到一处被神灵庇佑的古老森林。在这里，他遇见了由山犬神族养大、誓死守护森林的少女小桑——人们口中的"幽灵公主"。</p>
+    <p>森林的宁静正被一股追求钢铁与财富的力量打破。人类与自然、发展与守护之间，一场无法回避的冲突悄然逼近。阿席达卡夹在两者之间，渴望找到一个"既不伤害人、也不伤害森林"的答案。他能否化解这片土地上的仇恨，又能否看清自己诅咒背后的真相？</p>
+
+    <h2>亮点所在</h2>
+    <ul class="highlight-list">
+      <li><strong>宫崎骏的野心之作</strong>——一改往日温情基调，直面"人与自然"这一宏大母题，格局与深度堪称吉卜力的巅峰。</li>
+      <li><strong>久石让封神配乐</strong>——苍凉悠远的旋律一响起，画面与情绪的史诗感便扑面而来，被无数影迷奉为神作。</li>
+      <li><strong>手绘动画的极致</strong>——数百名画师多年心血，森林神灵、山野光影的每一帧都精美到令人屏息，堪称传统手绘的绝唱。</li>
+      <li><strong>不脸谱化的角色</strong>——没有绝对的正邪，每个人都站在自己的立场上为"活下去"而战，留给观众的是思考而非说教。</li>
+    </ul>
+
+    <h2>为什么值得一看</h2>
+    <div class="card">
+      <p>这不仅是一部动画，更是一部关于"人如何与自然共处"的深刻寓言。它没有给出简单的答案，而是把冲突、代价与两难真实地摊开在你面前。无论你是动画迷，还是只想看一部"看完会想很久"的电影，它都不会让你失望。</p>
+      <p>影片对工业文明与生态的思考，在今天这个时代反而愈发振聋发聩。它是那种"越长大、越能看懂"的电影——年少看奇幻冒险，年长看生存与代价。</p>
+    </div>
+
+    <div>
+      <span class="tag">宫崎骏</span>
+      <span class="tag">久石让</span>
+      <span class="tag">人与自然</span>
+      <span class="tag">吉卜力</span>
+      <span class="tag">日本动画</span>
+    </div>
+
+    <div class="footer">
+      经典电影推荐 · 2026-11-30 · 愿你在光影里，看见更大的世界 🦐
+    </div>
+
+  </div>
+</body>
+</html>
