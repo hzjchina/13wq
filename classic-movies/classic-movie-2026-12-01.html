@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>猜火车</title>
+<style>
+  :root{
+    --bg:#0d1117;
+    --card:#161b22;
+    --border:#30363d;
+    --text:#e6edf3;
+    --muted:#8b949e;
+    --accent:#58a6ff;
+    --accent2:#f0b429;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    line-height:1.85;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+    padding:24px 16px 60px;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+  .header{
+    background:linear-gradient(135deg,#1f6feb22,#f0b42918);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:32px 24px;
+    text-align:center;
+    margin-bottom:28px;
+  }
+  .header h1{
+    font-size:34px;
+    letter-spacing:1px;
+    margin-bottom:6px;
+  }
+  .header .en{
+    color:var(--muted);
+    font-size:15px;
+    letter-spacing:2px;
+  }
+  .meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:center;
+    margin-top:18px;
+  }
+  .tag{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:5px 14px;
+    font-size:13px;
+    color:var(--muted);
+  }
+  .tag b{color:var(--accent);}
+  .score{
+    display:flex;
+    gap:14px;
+    justify-content:center;
+    margin:22px 0 6px;
+  }
+  .score span{
+    font-size:14px;
+    color:var(--muted);
+  }
+  .score em{
+    font-style:normal;
+    font-size:22px;
+    color:var(--accent2);
+    font-weight:700;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:26px 22px;
+    margin-bottom:22px;
+  }
+  .card h2{
+    font-size:21px;
+    margin-bottom:14px;
+    padding-left:12px;
+    border-left:4px solid var(--accent);
+  }
+  .card p{margin-bottom:12px;color:#c9d1d9;}
+  .card p:last-child{margin-bottom:0;}
+  ul.hl{list-style:none;}
+  ul.hl li{
+    padding:10px 0 10px 28px;
+    position:relative;
+    color:#c9d1d9;
+    border-bottom:1px dashed var(--border);
+  }
+  ul.hl li:last-child{border-bottom:none;}
+  ul.hl li::before{
+    content:"✦";
+    position:absolute;
+    left:4px;
+    color:var(--accent2);
+  }
+  .quote{
+    background:linear-gradient(135deg,#1f6feb18,#161b22);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px 22px;
+    font-size:16px;
+    color:var(--accent);
+    font-style:italic;
+    text-align:center;
+    margin-top:4px;
+  }
+  .footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+    margin-top:32px;
+  }
+  @media(max-width:520px){
+    body{font-size:16px;padding:16px 12px 44px;}
+    .header h1{font-size:28px;}
+    .card{padding:20px 16px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1>猜火车</h1>
+    <div class="en">Trainspotting</div>
+    <div class="score">
+      <span>豆瓣 <em>8.9</em></span>
+      <span>IMDb <em>8.1</em></span>
+    </div>
+    <div class="meta">
+      <span class="tag">导演 <b>丹尼·博伊尔</b></span>
+      <span class="tag">年份 <b>1996</b></span>
+      <span class="tag">国家 <b>英国</b></span>
+      <span class="tag">原著 <b>欧文·威尔许</b></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>剧情梗概</h2>
+    <p>爱丁堡，一群被社会边缘化的年轻人沉溺于海洛因的世界。马克·雷顿是这群瘾君子中最清醒也最纠结的一个——他一次次尝试"彻底戒掉"，又一次次滑回泥潭。围绕他的，有暴力冲动的"贝比"、满口阴谋论的"病假"、老实却总被坑的"汤米"、还有亦敌亦友、坏到骨子里的弗朗哥。</p>
+    <p>影片不歌颂毒品，也不说教，而是用一种近乎癫狂的镜头语言，把一群人在幻觉、堕落、背叛与自我救赎之间反复横跳的生命状态拍得生猛而残酷。当雷顿终于决定"选择生活"，故事走向了一个既黑色又宿命的反转。</p>
+  </div>
+
+  <div class="card">
+    <h2>亮点所在</h2>
+    <ul class="hl">
+      <li><b>教科书级的开场独白</b>："选择生活，选择工作，选择职业，选择家庭……" 这段被无数影迷背诵的开篇，早已成为影史标志性时刻。</li>
+      <li><b>疯狂的视听语言</b>：丹尼·博伊尔用超现实镜头、抽帧、色彩轰炸与 Iggy Pop、Underworld 的配乐，把"毒品体验"拍得身临其境，又始终保持批判距离。</li>
+      <li><b>欧文·威尔许的辛辣原著</b>：苏格兰方言、黑色幽默与毫不留情的现实感，奠定了整部电影粗粝而鲜活的底色。</li>
+      <li><b>伊万·麦克格雷格的突破性演出</b>：从"史上最脏的马桶"那场戏开始，一个时代青年的迷茫被演到了骨子里。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>为什么值得一看</h2>
+    <p>它是一部关于"选择"的电影。表面上讲的是毒品与堕落，骨子里却是每一个年轻人都绕不开的命题：当主流生活令人窒息，当叛逆令人上瘾，你究竟要选择哪种活法？</p>
+    <p>它不廉价地给出鸡汤答案，而是把选择的代价与代价之外的自由一并摊开给你看。二十多年过去，那种生猛、锐利与诚实，依然能狠狠击中每一个曾对生活感到困惑的人。</p>
+  </div>
+
+  <div class="quote">"选择生活。选择工作。选择事业。选择家庭。" —— 然后呢？电影会告诉你答案之外的东西。</div>
+
+  <div class="footer">经典电影推荐 · 猜火车 Trainspotting (1996)</div>
+</div>
+</body>
+</html>
