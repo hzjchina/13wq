@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小糖人的半月甜 — 儿童睡前故事</title>
+<style>
+  :root {
+    --bg1: #0e0f26;
+    --bg2: #1c1f4a;
+    --bg3: #232a5c;
+    --card: rgba(30, 34, 74, 0.78);
+    --text: #f0ecdd;
+    --sub: #a3a8d0;
+    --accent: #7ec8e3;
+    --silver: #cfd8e8;
+    --note: #f5d76e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 55%, var(--bg3) 100%);
+    color: var(--text);
+    font: 17px/1.9 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+
+  .star { position: absolute; border-radius: 50%; background: #fff; animation: twinkle 4s ease-in-out infinite; }
+  @keyframes twinkle { 0%,100% { opacity: 0.9; transform: scale(1);} 50% { opacity: 0.3; transform: scale(0.8);} }
+
+  .meteor {
+    position: absolute; width: 110px; height: 2px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.9), transparent);
+    border-radius: 2px; transform: rotate(-32deg);
+    animation: shoot 9s linear infinite;
+  }
+  @keyframes shoot {
+    0% { transform: translate(0,0) rotate(-32deg); opacity: 0; }
+    8% { opacity: 1; }
+    30% { transform: translate(340px, 215px) rotate(-32deg); opacity: 0; }
+    100% { transform: translate(340px, 215px) rotate(-32deg); opacity: 0; }
+  }
+
+  /* 主题装饰粒子：糖粒/糖果 */
+  .note {
+    position: absolute; font-size: 18px; color: var(--note);
+    opacity: 0; animation: floatNote 7s ease-in-out infinite;
+    text-shadow: 0 0 8px rgba(245, 215, 110, 0.5);
+  }
+  @keyframes floatNote {
+    0%   { transform: translate(0, 0) rotate(-6deg); opacity: 0; }
+    15%  { opacity: 0.85; }
+    60%  { transform: translate(28px, -90px) rotate(8deg); opacity: 0.6; }
+    100% { transform: translate(46px, -160px) rotate(-4deg); opacity: 0; }
+  }
+
+  .firefly {
+    position: absolute; width: 5px; height: 5px; border-radius: 50%;
+    background: #ffd76b; box-shadow: 0 0 8px 2px rgba(255, 215, 107, 0.6);
+    animation: drift 10s ease-in-out infinite;
+  }
+  @keyframes drift {
+    0%,100% { transform: translate(0,0); opacity: 0.9; }
+    50% { transform: translate(24px, -36px); opacity: 0.4; }
+  }
+
+  /* 月亮：按农历月相绘制，禁止每天同一个圆月 */
+  .moon {
+    position: absolute; top: 6%; right: 10%;
+    z-index: 0; pointer-events: none;
+  }
+  .moon svg { display: block; }
+
+  .wrap { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; padding: 34px 20px 50px; }
+
+  .header { text-align: center; margin-bottom: 24px; }
+  .header h1 {
+    font-size: clamp(28px, 6vw, 42px); font-weight: 700;
+    color: var(--silver); letter-spacing: 0.06em;
+    text-shadow: 0 0 32px rgba(207, 216, 232, 0.35);
+  }
+  .meta { color: var(--sub); font-size: 14px; margin-top: 10px; letter-spacing: 0.12em; }
+
+  .poster { text-align: center; margin: 20px 0 26px; }
+  .poster svg {
+    width: min(300px, 78vw); height: auto;
+    filter: drop-shadow(0 12px 34px rgba(0,0,0,0.5));
+    border-radius: 16px;
+  }
+
+  .info-bar { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 26px; }
+  .info-item {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 13px 8px; text-align: center;
+  }
+  .info-label { font-size: 12px; color: var(--sub); margin-bottom: 5px; letter-spacing: 0.1em; }
+  .info-value { font-size: 15px; font-weight: 500; }
+
+  .story-card {
+    background: var(--card); border: 1px solid rgba(126, 200, 227, 0.14);
+    border-radius: 20px; padding: 28px 24px; margin-bottom: 18px;
+    backdrop-filter: blur(6px); box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  }
+  .story-card h2 {
+    font-size: 18px; color: var(--accent); margin-bottom: 16px; letter-spacing: 0.1em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .story-card h2::before {
+    content: ""; width: 4px; height: 18px; background: var(--accent); border-radius: 2px;
+  }
+  .story-card p { margin-bottom: 14px; text-indent: 2em; }
+  .story-card p:last-child { margin-bottom: 0; }
+
+  .goodnight {
+    margin-top: 8px; padding: 16px 18px; text-align: center;
+    background: rgba(126, 200, 227, 0.1); border: 1px dashed rgba(126, 200, 227, 0.4);
+    border-radius: 14px; color: #d8ecf5; font-size: 16px; letter-spacing: 0.04em;
+  }
+  .goodnight p { text-indent: 0; margin: 0; }
+
+  .moral { color: var(--sub); font-size: 15px; }
+  .moral p { text-indent: 0; text-align: center; font-style: italic; }
+
+  .footer { text-align: center; margin-top: 30px; color: var(--sub); font-size: 12px; opacity: 0.7; }
+
+  @media (max-width: 480px) {
+    .wrap { padding: 24px 14px 38px; }
+    .story-card { padding: 20px 16px; }
+    .info-bar { grid-template-columns: repeat(2,1fr); }
+    body { font-size: 16px; }
+  }
+  /* === 音频播放器（generate.py 注入） === */
+  .audio-box{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:14px 18px;background:rgba(255,225,160,.08);border:1px solid rgba(255,225,160,.22);border-radius:16px}
+  .audio-btn{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:none;background:linear-gradient(135deg,#ffd98a,#b48cff);color:#2a1f4d;font-size:17px;cursor:pointer;box-shadow:0 0 16px rgba(255,220,150,.35);transition:transform .2s;display:flex;align-items:center;justify-content:center;padding:0}
+  .audio-btn:hover{transform:scale(1.08)}
+  .audio-btn.playing{animation:audioPulse 1.8s ease-in-out infinite}
+  @keyframes audioPulse{0%,100%{box-shadow:0 0 10px 2px rgba(255,220,150,.3)}50%{box-shadow:0 0 24px 9px rgba(255,220,150,.55)}}
+  .audio-meta{flex:1;min-width:0}
+  .audio-title{font-size:13px;color:#ffe9b0;letter-spacing:2px;margin-bottom:7px}
+  .audio-track{height:5px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden;cursor:pointer}
+  .audio-progress{height:100%;width:0;background:linear-gradient(90deg,#ffd98a,#b48cff);border-radius:3px;transition:width .2s linear}
+  .audio-time{font-size:11px;color:#9d8fc7;margin-top:5px;text-align:right;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+
+<div class="sky">
+  <!-- 星空：固定 6 颗星星 + 1 颗流星 -->
+  <span class="star" style="top:7%; left:14%; width:3px; height:3px;"></span>
+  <span class="star" style="top:13%; left:76%; width:2px; height:2px; animation-delay:1s;"></span>
+  <span class="star" style="top:22%; left:52%; width:2.5px; height:2.5px; animation-delay:2s;"></span>
+  <span class="star" style="top:9%; left:40%; width:2px; height:2px; animation-delay:0.5s;"></span>
+  <span class="star" style="top:28%; left:86%; width:3px; height:3px; animation-delay:1.6s;"></span>
+  <span class="star" style="top:31%; left:24%; width:2px; height:2px; animation-delay:2.4s;"></span>
+  <div class="meteor" style="top:9%; left:54%;"></div>
+
+  <!-- 月相月亮：2026-12-02 农历十月廿四 下弦月（illumination 0.5，左半亮右半暗）
+       几何规范：暗圆与月盘同半径 r=38，下弦月暗圆在右侧，偏移 1.0r = 38
+       暗圆 cx = 60 + 38 = 98，clipPath 裁剪在月盘内 → 左半亮、右半暗 -->
+  <div class="moon">
+    <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <defs><clipPath id="moonClip"><circle cx="60" cy="60" r="38"/></clipPath></defs>
+      <!-- 亮盘 -->
+      <circle cx="60" cy="60" r="38" fill="#e8ecf5"/>
+      <!-- 暗圆：右侧偏移 1.0r（下弦月），必须 clipPath 裁剪 -->
+      <circle cx="98" cy="60" r="38" fill="#0e0f26" clip-path="url(#moonClip)"/>
+      <!-- 月晕 -->
+      <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(232,236,245,0.12)" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <!-- 主题装饰粒子：糖粒/糖果 -->
+  <span class="note" style="top:46%; left:12%; animation-delay:0s;">🍬</span>
+  <span class="note" style="top:52%; left:82%; animation-delay:2.2s;">🍬</span>
+  <span class="note" style="top:60%; left:22%; animation-delay:4.5s;">🍬</span>
+  <span class="firefly" style="top:64%; left:70%; animation-delay:0s;"></span>
+  <span class="firefly" style="top:70%; left:38%; animation-delay:3s; width:4px; height:4px;"></span>
+</div>
+
+<div class="wrap">
+  <header class="header">
+    <h1>小糖人的半月甜</h1>
+    <p class="meta">🍬 下弦月夜里，半个糖人兔子也甜透了冬夜 · 3-8 岁睡前故事</p>
+  </header>
+
+    <div class="audio-box" id="audioBox">
+    <button class="audio-btn" id="audioBtn" aria-label="播放故事音频">▶</button>
+    <div class="audio-meta">
+      <div class="audio-title">🎧 听 · 今日故事</div>
+      <div class="audio-track" id="audioTrack"><div class="audio-progress" id="audioProgress"></div></div>
+      <div class="audio-time" id="audioTime">00:00 / 00:00</div>
+    </div>
+    <audio id="storyAudio" src="audio/bedtime-story-2026-12-02.m4a" preload="metadata"></audio>
+  </div>
+
+<div class="poster">
+    <!-- 竖版故事海报插画（300×440）：庙会摊位 + 下弦月 + 半边糖人兔子 + 老爷爷打盹 + 底部标题
+         海报里的月亮与背景 .moon 保持一致（下弦月，左半亮右半暗，暗圆右侧偏移 1.0r） -->
+    <svg viewBox="0 0 300 440" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0e0f26"/>
+          <stop offset="100%" stop-color="#232a5c"/>
+        </linearGradient>
+        <clipPath id="posterMoonClip"><circle cx="228" cy="68" r="24"/></clipPath>
+        <radialGradient id="fireGlow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0%" stop-color="#ffb968" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#ffb968" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="sugarLeft" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ffd76b"/>
+          <stop offset="100%" stop-color="#ffb347"/>
+        </linearGradient>
+      </defs>
+
+      <!-- 夜空背景 -->
+      <rect width="300" height="440" fill="url(#skyGrad)"/>
+
+      <!-- 星星 -->
+      <circle cx="40" cy="42" r="1.2" fill="#fff" opacity="0.8"/>
+      <circle cx="80" cy="28" r="1" fill="#fff" opacity="0.6"/>
+      <circle cx="130" cy="52" r="1.4" fill="#fff" opacity="0.9"/>
+      <circle cx="178" cy="34" r="1" fill="#fff" opacity="0.5"/>
+      <circle cx="270" cy="110" r="1.1" fill="#fff" opacity="0.7"/>
+      <circle cx="60" cy="90" r="0.9" fill="#fff" opacity="0.5"/>
+
+      <!-- 下弦月（左半亮、右半暗；暗圆右侧偏移 1.0r=24，clipPath 裁剪） -->
+      <circle cx="228" cy="68" r="24" fill="#e8ecf5"/>
+      <circle cx="252" cy="68" r="24" fill="#0e0f26" clip-path="url(#posterMoonClip)"/>
+      <circle cx="228" cy="68" r="30" fill="none" stroke="rgba(232,236,245,0.12)" stroke-width="1"/>
+
+      <!-- 庙会屋檐 -->
+      <path d="M0 198 Q150 174 300 198 L300 220 L0 220 Z" fill="#3a2618"/>
+      <path d="M0 198 Q150 174 300 198" stroke="#ffb347" stroke-width="1.5" fill="none" opacity="0.45"/>
+
+      <!-- 红灯笼（左右各一） -->
+      <line x1="42" y1="180" x2="42" y2="200" stroke="#8a5a2a" stroke-width="1"/>
+      <ellipse cx="42" cy="214" rx="10" ry="13" fill="#c8392e"/>
+      <ellipse cx="42" cy="214" rx="10" ry="13" fill="none" stroke="#ffb347" stroke-width="0.8" opacity="0.6"/>
+      <line x1="42" y1="227" x2="42" y2="234" stroke="#ffb347" stroke-width="0.8" opacity="0.7"/>
+      <line x1="258" y1="180" x2="258" y2="200" stroke="#8a5a2a" stroke-width="1"/>
+      <ellipse cx="258" cy="214" rx="10" ry="13" fill="#c8392e"/>
+      <ellipse cx="258" cy="214" rx="10" ry="13" fill="none" stroke="#ffb347" stroke-width="0.8" opacity="0.6"/>
+      <line x1="258" y1="227" x2="258" y2="234" stroke="#ffb347" stroke-width="0.8" opacity="0.7"/>
+
+      <!-- 摊位背景墙 -->
+      <rect x="0" y="220" width="300" height="180" fill="#1a1428"/>
+
+      <!-- 窗户（右上，透出下弦月） -->
+      <rect x="240" y="228" width="48" height="36" fill="#232a5c" stroke="#4a3a2a" stroke-width="1.5"/>
+      <line x1="264" y1="228" x2="264" y2="264" stroke="#4a3a2a" stroke-width="1"/>
+      <line x1="240" y1="246" x2="288" y2="246" stroke="#4a3a2a" stroke-width="1"/>
+
+      <!-- 窗台 + 小麻雀 -->
+      <rect x="236" y="264" width="56" height="5" fill="#5a4a3a"/>
+      <ellipse cx="262" cy="262" rx="6" ry="5" fill="#9a8a6a"/>
+      <circle cx="265" cy="260" r="1.6" fill="#1a1008"/>
+      <path d="M256 262 L252 261" stroke="#5a4a3a" stroke-width="0.8"/>
+
+      <!-- 炉火光晕 -->
+      <circle cx="68" cy="350" r="62" fill="url(#fireGlow)"/>
+
+      <!-- 小炉子 -->
+      <rect x="54" y="338" width="30" height="42" fill="#5a3a2a" rx="4"/>
+      <rect x="59" y="343" width="20" height="22" fill="#ff9a3c" rx="2"/>
+      <circle cx="67" cy="352" r="3" fill="#ffd76b"/>
+      <circle cx="72" cy="356" r="2" fill="#fff3a8"/>
+      <rect x="64" y="380" width="10" height="4" fill="#3a2618"/>
+
+      <!-- 老爷爷（靠墙打盹） -->
+      <ellipse cx="108" cy="352" rx="24" ry="38" fill="#3a2f4a"/>
+      <!-- 头 -->
+      <circle cx="108" cy="306" r="13" fill="#d9c8a8"/>
+      <!-- 帽子（瓜皮帽） -->
+      <path d="M94 302 Q108 286 122 302 Q120 296 108 294 Q96 296 94 302 Z" fill="#5a2a2a"/>
+      <path d="M94 302 L122 302" stroke="#3a1a1a" stroke-width="1"/>
+      <!-- 闭眼（打盹） -->
+      <path d="M102 306 Q104 308 106 306" stroke="#3a2a1a" stroke-width="1" fill="none"/>
+      <path d="M110 306 Q112 308 114 306" stroke="#3a2a1a" stroke-width="1" fill="none"/>
+      <!-- 胡子 -->
+      <path d="M100 314 Q108 322 116 314" stroke="#e8e0d0" stroke-width="2.2" fill="none"/>
+      <!-- 嘴角微笑 -->
+      <path d="M105 316 Q108 318 111 316" stroke="#8a5a3a" stroke-width="0.8" fill="none"/>
+
+      <!-- 案板 -->
+      <rect x="150" y="342" width="130" height="14" fill="#8a5a3a" rx="2"/>
+      <rect x="150" y="342" width="130" height="3" fill="#a8744a"/>
+      <rect x="150" y="354" width="130" height="2" fill="#5a3a2a"/>
+
+      <!-- 小糖人兔子（左半边亮金黄已成形，右半边灰糖稀未成形） -->
+      <!-- 竹签 -->
+      <line x1="195" y1="328" x2="195" y2="358" stroke="#8a5a3a" stroke-width="1.5"/>
+      <!-- 左半边身体（亮，金黄） -->
+      <ellipse cx="195" cy="328" rx="18" ry="14" fill="url(#sugarLeft)"/>
+      <!-- 左耳 -->
+      <ellipse cx="188" cy="312" rx="3.2" ry="9" fill="#ffd76b" transform="rotate(-12 188 312)"/>
+      <ellipse cx="188" cy="312" rx="1.4" ry="6" fill="#ffb347" transform="rotate(-12 188 312)" opacity="0.6"/>
+      <!-- 左眼（睁着，亮） -->
+      <circle cx="190" cy="325" r="1.6" fill="#3a2a1a"/>
+      <circle cx="190.4" cy="324.4" r="0.5" fill="#fff"/>
+      <!-- 左脚 -->
+      <ellipse cx="188" cy="341" rx="5" ry="3" fill="#ffb347"/>
+      <!-- 左脸蛋（糖人红晕） -->
+      <circle cx="184" cy="330" r="1.8" fill="#ff9a8a" opacity="0.7"/>
+
+      <!-- 右半边：未成形的糖稀团（灰暗，流动感） -->
+      <path d="M207 318 Q222 316 228 326 Q230 336 220 340 Q210 340 205 334 Z" fill="#6a5a4a" opacity="0.9"/>
+      <path d="M212 322 Q220 321 225 328 Q224 334 217 335" fill="#5a4a3a" opacity="0.7"/>
+      <!-- 糖稀拉丝 -->
+      <path d="M225 330 Q232 332 235 338" stroke="#7a6a5a" stroke-width="1" fill="none" opacity="0.6"/>
+
+      <!-- 案板上的糖稀碎点 -->
+      <circle cx="170" cy="350" r="1.2" fill="#ffd76b" opacity="0.5"/>
+      <circle cx="240" cy="352" r="1" fill="#ffb347" opacity="0.5"/>
+      <circle cx="220" cy="356" r="0.8" fill="#ffd76b" opacity="0.4"/>
+
+      <!-- 飘浮糖粒（主题粒子） -->
+      <circle cx="200" cy="288" r="1.6" fill="#ffd76b" opacity="0.75"/>
+      <circle cx="232" cy="300" r="1.2" fill="#ffb347" opacity="0.6"/>
+      <circle cx="168" cy="298" r="1" fill="#ffd76b" opacity="0.5"/>
+      <circle cx="210" cy="272" r="0.9" fill="#fff3a8" opacity="0.6"/>
+
+      <!-- 底部标题区 -->
+      <rect x="0" y="396" width="300" height="44" fill="#0a0814"/>
+      <rect x="0" y="396" width="300" height="2" fill="#ffb347" opacity="0.5"/>
+      <text x="150" y="424" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#ffd76b" letter-spacing="3">小糖人的半月甜</text>
+    </svg>
+  </div>
+
+  <div class="info-bar">
+    <div class="info-item">
+      <div class="info-label">今日月相</div>
+      <div class="info-value">农历十月廿四 · 下弦月🌗</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">主题</div>
+      <div class="info-value">糖人 · 半与满</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">适合年龄</div>
+      <div class="info-value">3 - 8 岁</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">阅读时长</div>
+      <div class="info-value">约 5 分钟</div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <h2>故事正文</h2>
+    <p>庙会散场了，红灯笼还在风里晃。老糖人爷爷捏到一半，打了个长长的呵欠，靠着小炉子睡着了。案板上躺着一只只捏了一半的小兔子糖人——左半边身子亮晶晶的金黄，右半边还是一团没成形的灰糖稀。</p>
+    <p>"咦，我怎么只有半边？"小糖人兔子睁开左眼。下弦月正照进窗棂，它看见天上的月亮也只亮了半边——左半边圆圆亮亮，右半边黑乎乎的。</p>
+    <p>"原来月亮也跟我一样呀。"小糖人心里不那么慌了。它想跳下案板去找月亮借另外半边，可是糖做的腿粘在木板上，动不了。</p>
+    <p>"小麻雀，你能帮我去问问月亮吗？"小糖人轻声喊。</p>
+    <p>一只冻得缩着毛的小麻雀落在窗台上，又扑棱棱飞上了天。过了一会儿，它回来叽叽喳喳说："月亮说，她另一半不是丢了，只是藏在影子后面，过几天会慢慢转出来。她还说，你那没成形的半边，是在等最好的形状呢。"</p>
+    <p>小糖人安静下来。下弦月把左半边身子照得透亮，像一盏小小的灯。老爷爷翻了个身，梦里咕哝着："明早再给它捏出一只耳朵、一只脚……"</p>
+    <p>风从门缝里钻进来，小糖人把亮着的那半边身子往老爷爷那边挪了挪，替他挡了一挡冷。糖是甜的，暖也是甜的。</p>
+    <p>天快亮时，小麻雀又来了。"月亮让我跟你说：半边的甜，比满的更让人觉得珍贵。"</p>
+    <p>小糖人笑了。它知道，等太阳出来，老爷爷会给它补上另外半边，画上眼睛，插上签子，送进一个孩子暖暖的手心里。那时候它会是完整的——可是这个下弦月的夜晚，它先学会了：做半个甜甜的自己，也很好。</p>
+  </div>
+
+  <div class="story-card moral">
+    <h2>藏在故事里的话</h2>
+    <p>不完整的现在，也是在为完整的明天积攒甜。</p>
+  </div>
+
+  <div class="story-card goodnight">
+    <p>晚安，小宝贝。小糖人兔子说，月亮可以慢慢圆，你也可以慢慢长大。今天先做一个甜甜的梦吧。🍬</p>
+  </div>
+
+  <footer class="footer">
+    <em>2026年12月02日 · 儿童睡前故事 · 由小虾米温柔生成</em>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var box=document.getElementById('audioBox'),audio=document.getElementById('storyAudio');
+  if(!box||!audio)return;
+  var btn=document.getElementById('audioBtn'),prog=document.getElementById('audioProgress'),track=document.getElementById('audioTrack'),time=document.getElementById('audioTime');
+  function fmt(s){if(!isFinite(s)||s<0)return'00:00';s=Math.floor(s);var m=Math.floor(s/60);return(m<10?'0':'')+m+':'+((s%60)<10?'0':'')+(s%60);}
+  audio.addEventListener('loadedmetadata',function(){time.textContent='00:00 / '+fmt(audio.duration);});
+  audio.addEventListener('timeupdate',function(){if(audio.duration){prog.style.width=(audio.currentTime/audio.duration*100)+'%';time.textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration);}});
+  audio.addEventListener('play',function(){btn.textContent='⏸';btn.classList.add('playing');});
+  audio.addEventListener('pause',function(){btn.textContent='▶';btn.classList.remove('playing');});
+  audio.addEventListener('ended',function(){btn.textContent='↻';btn.classList.remove('playing');prog.style.width='0%';});
+  btn.addEventListener('click',function(){if(audio.paused){audio.play().catch(function(){box.style.display='none';});}else{audio.pause();}});
+  track.addEventListener('click',function(e){if(!audio.duration)return;var r=track.getBoundingClientRect();audio.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*audio.duration;});
+  audio.addEventListener('error',function(){box.style.display='none';});
+})();
+</script>
+</body>
+</html>
