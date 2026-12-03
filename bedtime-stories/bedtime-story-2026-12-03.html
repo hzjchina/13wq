@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小手炉的月牙暖 — 儿童睡前故事</title>
+<style>
+  :root {
+    --bg1: #0e0f26;
+    --bg2: #1c1f4a;
+    --bg3: #232a5c;
+    --card: rgba(30, 34, 74, 0.78);
+    --text: #f0ecdd;
+    --sub: #a3a8d0;
+    --accent: #7ec8e3;
+    --silver: #cfd8e8;
+    --note: #f5d76e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 55%, var(--bg3) 100%);
+    color: var(--text);
+    font: 17px/1.9 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+
+  .star { position: absolute; border-radius: 50%; background: #fff; animation: twinkle 4s ease-in-out infinite; }
+  @keyframes twinkle { 0%,100% { opacity: 0.9; transform: scale(1);} 50% { opacity: 0.3; transform: scale(0.8);} }
+
+  .meteor {
+    position: absolute; width: 110px; height: 2px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.9), transparent);
+    border-radius: 2px; transform: rotate(-32deg);
+    animation: shoot 9s linear infinite;
+  }
+  @keyframes shoot {
+    0% { transform: translate(0,0) rotate(-32deg); opacity: 0; }
+    8% { opacity: 1; }
+    30% { transform: translate(340px, 215px) rotate(-32deg); opacity: 0; }
+    100% { transform: translate(340px, 215px) rotate(-32deg); opacity: 0; }
+  }
+
+  /* 主题装饰粒子：炭火星（残月冬夜，手炉炭火） */
+  .note {
+    position: absolute; font-size: 18px; color: var(--note);
+    opacity: 0; animation: floatNote 7s ease-in-out infinite;
+    text-shadow: 0 0 8px rgba(245, 215, 110, 0.5);
+  }
+  @keyframes floatNote {
+    0%   { transform: translate(0, 0) rotate(-6deg); opacity: 0; }
+    15%  { opacity: 0.85; }
+    60%  { transform: translate(28px, -90px) rotate(8deg); opacity: 0.6; }
+    100% { transform: translate(46px, -160px) rotate(-4deg); opacity: 0; }
+  }
+
+  .firefly {
+    position: absolute; width: 5px; height: 5px; border-radius: 50%;
+    background: #ffb070; box-shadow: 0 0 8px 2px rgba(255, 160, 90, 0.7);
+    animation: drift 10s ease-in-out infinite;
+  }
+  @keyframes drift {
+    0%,100% { transform: translate(0,0); opacity: 0.9; }
+    50% { transform: translate(24px, -36px); opacity: 0.4; }
+  }
+
+  /* 月亮：残月，左亮右暗，暗圆右偏 0.5r */
+  .moon {
+    position: absolute; top: 6%; right: 10%;
+    z-index: 0; pointer-events: none;
+  }
+  .moon svg { display: block; }
+
+  .wrap { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; padding: 34px 20px 50px; }
+
+  .header { text-align: center; margin-bottom: 24px; }
+  .header h1 {
+    font-size: clamp(28px, 6vw, 42px); font-weight: 700;
+    color: var(--silver); letter-spacing: 0.06em;
+    text-shadow: 0 0 32px rgba(207, 216, 232, 0.35);
+  }
+  .meta { color: var(--sub); font-size: 14px; margin-top: 10px; letter-spacing: 0.12em; }
+
+  .poster { text-align: center; margin: 20px 0 26px; }
+  .poster svg {
+    width: min(300px, 78vw); height: auto;
+    filter: drop-shadow(0 12px 34px rgba(0,0,0,0.5));
+    border-radius: 16px;
+  }
+
+  .info-bar { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 26px; }
+  .info-item {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 13px 8px; text-align: center;
+  }
+  .info-label { font-size: 12px; color: var(--sub); margin-bottom: 5px; letter-spacing: 0.1em; }
+  .info-value { font-size: 15px; font-weight: 500; }
+
+  .story-card {
+    background: var(--card); border: 1px solid rgba(126, 200, 227, 0.14);
+    border-radius: 20px; padding: 28px 24px; margin-bottom: 18px;
+    backdrop-filter: blur(6px); box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  }
+  .story-card h2 {
+    font-size: 18px; color: var(--accent); margin-bottom: 16px; letter-spacing: 0.1em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .story-card h2::before {
+    content: ""; width: 4px; height: 18px; background: var(--accent); border-radius: 2px;
+  }
+  .story-card p { margin-bottom: 14px; text-indent: 2em; }
+  .story-card p:last-child { margin-bottom: 0; }
+
+  .goodnight {
+    margin-top: 8px; padding: 16px 18px; text-align: center;
+    background: rgba(126, 200, 227, 0.1); border: 1px dashed rgba(126, 200, 227, 0.4);
+    border-radius: 14px; color: #d8ecf5; font-size: 16px; letter-spacing: 0.04em;
+  }
+  .goodnight p { text-indent: 0; margin: 0; }
+
+  .moral { color: var(--sub); font-size: 15px; }
+  .moral p { text-indent: 0; text-align: center; font-style: italic; }
+
+  .footer { text-align: center; margin-top: 30px; color: var(--sub); font-size: 12px; opacity: 0.7; }
+
+  @media (max-width: 480px) {
+    .wrap { padding: 24px 14px 38px; }
+    .story-card { padding: 20px 16px; }
+    .info-bar { grid-template-columns: repeat(2,1fr); }
+    body { font-size: 16px; }
+  }
+  /* === 音频播放器（generate.py 注入） === */
+  .audio-box{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:14px 18px;background:rgba(255,225,160,.08);border:1px solid rgba(255,225,160,.22);border-radius:16px}
+  .audio-btn{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:none;background:linear-gradient(135deg,#ffd98a,#b48cff);color:#2a1f4d;font-size:17px;cursor:pointer;box-shadow:0 0 16px rgba(255,220,150,.35);transition:transform .2s;display:flex;align-items:center;justify-content:center;padding:0}
+  .audio-btn:hover{transform:scale(1.08)}
+  .audio-btn.playing{animation:audioPulse 1.8s ease-in-out infinite}
+  @keyframes audioPulse{0%,100%{box-shadow:0 0 10px 2px rgba(255,220,150,.3)}50%{box-shadow:0 0 24px 9px rgba(255,220,150,.55)}}
+  .audio-meta{flex:1;min-width:0}
+  .audio-title{font-size:13px;color:#ffe9b0;letter-spacing:2px;margin-bottom:7px}
+  .audio-track{height:5px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden;cursor:pointer}
+  .audio-progress{height:100%;width:0;background:linear-gradient(90deg,#ffd98a,#b48cff);border-radius:3px;transition:width .2s linear}
+  .audio-time{font-size:11px;color:#9d8fc7;margin-top:5px;text-align:right;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+
+<div class="sky">
+  <!-- 星空：固定 6 颗星星 + 1 颗流星 -->
+  <span class="star" style="top:7%; left:14%; width:3px; height:3px;"></span>
+  <span class="star" style="top:13%; left:76%; width:2px; height:2px; animation-delay:1s;"></span>
+  <span class="star" style="top:22%; left:52%; width:2.5px; height:2.5px; animation-delay:2s;"></span>
+  <span class="star" style="top:9%; left:40%; width:2px; height:2px; animation-delay:0.5s;"></span>
+  <span class="star" style="top:28%; left:86%; width:3px; height:3px; animation-delay:1.6s;"></span>
+  <span class="star" style="top:31%; left:24%; width:2px; height:2px; animation-delay:2.4s;"></span>
+  <div class="meteor" style="top:9%; left:54%;"></div>
+  <!-- 残月：illumination 0.4，左亮右暗，暗圆右偏 0.5r -->
+  <div class="moon">
+    <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <clipPath id="moonClip"><circle cx="60" cy="60" r="40"/></clipPath>
+        <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#e8ecf5" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#e8ecf5" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="60" cy="60" r="58" fill="url(#moonGlow)"/>
+      <!-- 亮盘 -->
+      <circle cx="60" cy="60" r="40" fill="#e8ecf5"/>
+      <!-- 暗圆：右偏 0.5r（r=40 → 偏移 20），残月左侧露出弯弯月牙 -->
+      <circle cx="80" cy="60" r="40" fill="#0e0f26" clip-path="url(#moonClip)"/>
+    </svg>
+  </div>
+  <!-- 主题装饰粒子：炭火星 + 暖光萤火 -->
+  <span class="note" style="top:46%; left:12%; animation-delay:0s;">✦</span>
+  <span class="note" style="top:52%; left:82%; animation-delay:2.2s;">✧</span>
+  <span class="note" style="top:60%; left:22%; animation-delay:4.5s;">✦</span>
+  <span class="firefly" style="top:64%; left:70%; animation-delay:0s;"></span>
+  <span class="firefly" style="top:70%; left:38%; animation-delay:3s; width:4px; height:4px;"></span>
+</div>
+
+<div class="wrap">
+  <header class="header">
+    <h1>小手炉的月牙暖</h1>
+    <p class="meta">🔥 一弯炭火偷偷出门，给冬夜里的小客人送去暖意 · 3-8 岁睡前故事</p>
+  </header>
+
+    <div class="audio-box" id="audioBox">
+    <button class="audio-btn" id="audioBtn" aria-label="播放故事音频">▶</button>
+    <div class="audio-meta">
+      <div class="audio-title">🎧 听 · 今日故事</div>
+      <div class="audio-track" id="audioTrack"><div class="audio-progress" id="audioProgress"></div></div>
+      <div class="audio-time" id="audioTime">00:00 / 00:00</div>
+    </div>
+    <audio id="storyAudio" src="audio/bedtime-story-2026-12-03.m4a" preload="metadata"></audio>
+  </div>
+
+<div class="poster">
+    <svg viewBox="0 0 300 440" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0e0f26"/>
+          <stop offset="60%" stop-color="#1c1f4a"/>
+          <stop offset="100%" stop-color="#232a5c"/>
+        </linearGradient>
+        <clipPath id="posterMoonClip"><circle cx="230" cy="80" r="28"/></clipPath>
+        <radialGradient id="moonGlowP" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#e8ecf5" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#e8ecf5" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="furnaceGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#b87333"/>
+          <stop offset="100%" stop-color="#6b3410"/>
+        </linearGradient>
+        <radialGradient id="coalGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffd07a"/>
+          <stop offset="55%" stop-color="#ff7a2a"/>
+          <stop offset="100%" stop-color="#7a1c08"/>
+        </radialGradient>
+        <radialGradient id="warmHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ff9a3c" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#ff9a3c" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- 天空背景 -->
+      <rect width="300" height="440" fill="url(#skyGrad)"/>
+
+      <!-- 星星 -->
+      <circle cx="40" cy="40" r="1.2" fill="#fff" opacity="0.9"/>
+      <circle cx="90" cy="22" r="0.9" fill="#fff" opacity="0.8"/>
+      <circle cx="160" cy="50" r="1" fill="#fff" opacity="0.85"/>
+      <circle cx="270" cy="40" r="1.1" fill="#fff" opacity="0.9"/>
+      <circle cx="200" cy="110" r="0.8" fill="#fff" opacity="0.7"/>
+      <circle cx="60" cy="100" r="0.9" fill="#fff" opacity="0.75"/>
+
+      <!-- 残月：左亮右暗，暗圆右偏 0.5r -->
+      <circle cx="230" cy="80" r="42" fill="url(#moonGlowP)"/>
+      <circle cx="230" cy="80" r="28" fill="#e8ecf5"/>
+      <circle cx="244" cy="80" r="28" fill="#0e0f26" clip-path="url(#posterMoonClip)"/>
+
+      <!-- 飘雪点缀 -->
+      <circle cx="30" cy="160" r="1.5" fill="#fff" opacity="0.6"/>
+      <circle cx="80" cy="180" r="1" fill="#fff" opacity="0.5"/>
+      <circle cx="220" cy="170" r="1.3" fill="#fff" opacity="0.55"/>
+      <circle cx="260" cy="200" r="1" fill="#fff" opacity="0.45"/>
+      <circle cx="120" cy="140" r="0.9" fill="#fff" opacity="0.5"/>
+
+      <!-- 屋檐（左上角，蜗牛挂处） -->
+      <rect x="10" y="195" width="80" height="5" fill="#4a2818"/>
+      <rect x="10" y="200" width="80" height="2" fill="#2a1408"/>
+
+      <!-- 屋檐下小蜗牛 -->
+      <g transform="translate(45, 215)">
+        <circle cx="0" cy="0" r="10" fill="#c9a878"/>
+        <circle cx="0" cy="0" r="6.5" fill="#a88858"/>
+        <circle cx="0" cy="0" r="3.5" fill="#886838"/>
+        <ellipse cx="10" cy="3" rx="11" ry="4.5" fill="#d8b890"/>
+        <line x1="18" y1="0" x2="22" y2="-5" stroke="#d8b890" stroke-width="1"/>
+        <circle cx="22" cy="-5" r="1" fill="#1a1a1a"/>
+        <circle cx="-2" cy="0" r="3" fill="#ff9a3c" opacity="0.5"/>
+      </g>
+
+      <!-- 地面雪地 -->
+      <ellipse cx="150" cy="440" rx="180" ry="80" fill="#1c2150" opacity="0.7"/>
+      <ellipse cx="150" cy="430" rx="160" ry="60" fill="#262b5e"/>
+
+      <!-- 暖晕（手炉发光氛围） -->
+      <circle cx="150" cy="290" r="95" fill="url(#warmHalo)"/>
+
+      <!-- 铜手炉主体（居中） -->
+      <g transform="translate(150, 290)">
+        <!-- 提手 -->
+        <path d="M -35,-32 Q 0,-70 35,-32" stroke="#8a5a20" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <!-- 炉盖 -->
+        <ellipse cx="0" cy="-32" rx="44" ry="10" fill="#9a6028"/>
+        <ellipse cx="0" cy="-34" rx="44" ry="8" fill="#c08140"/>
+        <!-- 盖上出气孔 -->
+        <circle cx="-16" cy="-33" r="2.2" fill="#2a1004"/>
+        <circle cx="0" cy="-34" r="2.2" fill="#2a1004"/>
+        <circle cx="16" cy="-33" r="2.2" fill="#2a1004"/>
+        <!-- 炉身 -->
+        <path d="M -44,-32 Q -47,32 -33,58 L 33,58 Q 47,32 44,-32 Z" fill="url(#furnaceGrad)"/>
+        <!-- 炉身花纹 -->
+        <path d="M -40,-10 Q 0,-5 40,-10" stroke="#5a2a08" stroke-width="1" fill="none" opacity="0.6"/>
+        <path d="M -42,18 Q 0,23 42,18" stroke="#5a2a08" stroke-width="1" fill="none" opacity="0.6"/>
+        <!-- 月牙炭火主光（盖孔透出的红光，呈月牙弧形） -->
+        <ellipse cx="-16" cy="-32" rx="5" ry="2.2" fill="url(#coalGlow)"/>
+        <ellipse cx="0" cy="-33" rx="5" ry="2.2" fill="url(#coalGlow)"/>
+        <ellipse cx="16" cy="-32" rx="5" ry="2.2" fill="url(#coalGlow)"/>
+        <path d="M -22,-30 Q 0,-23 22,-30" stroke="#ffb060" stroke-width="2" fill="none" opacity="0.9"/>
+        <!-- 底座 -->
+        <ellipse cx="0" cy="58" rx="34" ry="6" fill="#3a1808"/>
+      </g>
+
+      <!-- 暖气波纹 -->
+      <path d="M 128,245 Q 133,228 128,210" stroke="#ff9a3c" stroke-width="1.2" fill="none" opacity="0.45"/>
+      <path d="M 150,240 Q 155,222 150,205" stroke="#ffb060" stroke-width="1.4" fill="none" opacity="0.55"/>
+      <path d="M 172,245 Q 177,228 172,210" stroke="#ff9a3c" stroke-width="1.2" fill="none" opacity="0.45"/>
+
+      <!-- 左边小麻雀（贴炉取暖） -->
+      <g transform="translate(72, 350)">
+        <ellipse cx="0" cy="0" rx="18" ry="14" fill="#a08060"/>
+        <circle cx="-12" cy="-9" r="9" fill="#b09070"/>
+        <path d="M -20,-9 L -25,-8 L -20,-6 Z" fill="#d4a050"/>
+        <circle cx="-14" cy="-11" r="1.5" fill="#1a1a1a"/>
+        <path d="M 5,-3 Q 26,1 21,12 Q 8,10 5,5 Z" fill="#7a5a40"/>
+        <line x1="-3" y1="13" x2="-3" y2="20" stroke="#d4a050" stroke-width="1.5"/>
+        <line x1="7" y1="13" x2="7" y2="20" stroke="#d4a050" stroke-width="1.5"/>
+        <circle cx="2" cy="-3" r="2.5" fill="#ff9a3c" opacity="0.45"/>
+      </g>
+
+      <!-- 右边小猫（卷尾巴贴炉） -->
+      <g transform="translate(225, 380)">
+        <ellipse cx="0" cy="0" rx="22" ry="16" fill="#8a8a8a"/>
+        <circle cx="15" cy="-12" r="11" fill="#9a9a9a"/>
+        <path d="M 9,-22 L 7,-15 L 14,-18 Z" fill="#9a9a9a"/>
+        <path d="M 21,-22 L 23,-15 L 16,-18 Z" fill="#9a9a9a"/>
+        <path d="M 11,-13 Q 13,-15 15,-13" stroke="#1a1a1a" stroke-width="1" fill="none"/>
+        <path d="M 17,-13 Q 19,-15 21,-13" stroke="#1a1a1a" stroke-width="1" fill="none"/>
+        <path d="M 16,-9 L 14,-7 L 18,-7 Z" fill="#d08070"/>
+        <line x1="10" y1="-8" x2="3" y2="-9" stroke="#ddd" stroke-width="0.6"/>
+        <line x1="10" y1="-6" x2="3" y2="-5" stroke="#ddd" stroke-width="0.6"/>
+        <!-- 尾巴卷向炉子（左侧） -->
+        <path d="M -22,5 Q -48,-12 -42,16 Q -36,22 -30,13" stroke="#8a8a8a" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <circle cx="-16" cy="0" r="3.5" fill="#ff9a3c" opacity="0.45"/>
+      </g>
+
+      <!-- 底部标题文字 -->
+      <text x="150" y="422" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#cfd8e8" letter-spacing="3">小手炉的月牙暖</text>
+    </svg>
+  </div>
+
+  <div class="info-bar">
+    <div class="info-item">
+      <div class="info-label">今日月相</div>
+      <div class="info-value">农历十月廿五 · 残月🌘</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">主题</div>
+      <div class="info-value">炭火 · 分享 · 暖意</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">适合年龄</div>
+      <div class="info-value">3 - 8 岁</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">阅读时长</div>
+      <div class="info-value">约 5 分钟</div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <h2>故事正文</h2>
+    <p>冬天的夜里，风"呼呼"地刮着窗纸。老奶奶靠在藤椅上打瞌睡，膝上放着一只小小的铜手炉。炉里的炭火已经烧了很久，只剩下一弯红红的月牙，静静地卧在灰里。</p>
+    <p>窗外，一只小麻雀冻得"哆哆"地抖，毛都炸成了小球；墙角的小猫把尾巴卷了又卷，还是冰凉；屋檐下的小蜗牛，连壳都冻硬了，一动也不敢动。</p>
+    <p>铜手炉看见了，悄悄地从老奶奶膝上滑下来，"叮当"一声落在地上，又"咕噜咕噜"地滚出门槛，滚到了院子里。</p>
+    <p>它先来到小麻雀身边，把暖暖的盖子挨近小麻雀的翅膀。小麻雀"啾"地叫了一声，毛慢慢松了下来，把头埋进翅膀里，睡着了。</p>
+    <p>它又滚到墙角，让小猫把冰凉的尾巴贴在炉壁上。小猫"喵呜"一声，舒服地眯起眼睛，把尾巴卷成了一个软软的圈。</p>
+    <p>最后它滚到屋檐下，把月牙炭火挨着小蜗牛的壳。小蜗牛觉得壳里暖融融的，慢慢伸出小触角，探出小脑袋，甜甜地睡了。</p>
+    <p>可是月牙炭火越来越小，只剩一丁点红光了。铜手炉也凉了下来，"哎哟，我快没火啦。"这时候，天上那弯细细的残月从云后探出脸来，洒下一道银银的月光，落在手炉里。神奇的事发生了——月牙炭火又亮起来一点点，红红的，像一颗小星星。</p>
+    <p>月亮轻轻地说："你今晚做的事很暖。"铜手炉谢过月亮，"咕噜咕噜"地滚回屋里，跳回老奶奶的膝上。老奶奶翻了个身，梦里嘟囔着："真暖呀。"窗外的月亮也弯弯地笑了，照着这一夜小小的温暖。</p>
+  </div>
+
+  <div class="story-card moral">
+    <h2>藏在故事里的话</h2>
+    <p>一点点暖意分给别人，月亮也会悄悄帮你把火点亮。</p>
+  </div>
+
+  <div class="story-card goodnight">
+    <p>晚安，小宝贝。小手炉说，你今天也是个愿意把暖意分给别人的好孩子，该做一个甜甜的梦了。🌙🔥</p>
+  </div>
+
+  <footer class="footer">
+    <em>2026年12月03日 · 儿童睡前故事 · 由小虾米温柔生成</em>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var box=document.getElementById('audioBox'),audio=document.getElementById('storyAudio');
+  if(!box||!audio)return;
+  var btn=document.getElementById('audioBtn'),prog=document.getElementById('audioProgress'),track=document.getElementById('audioTrack'),time=document.getElementById('audioTime');
+  function fmt(s){if(!isFinite(s)||s<0)return'00:00';s=Math.floor(s);var m=Math.floor(s/60);return(m<10?'0':'')+m+':'+((s%60)<10?'0':'')+(s%60);}
+  audio.addEventListener('loadedmetadata',function(){time.textContent='00:00 / '+fmt(audio.duration);});
+  audio.addEventListener('timeupdate',function(){if(audio.duration){prog.style.width=(audio.currentTime/audio.duration*100)+'%';time.textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration);}});
+  audio.addEventListener('play',function(){btn.textContent='⏸';btn.classList.add('playing');});
+  audio.addEventListener('pause',function(){btn.textContent='▶';btn.classList.remove('playing');});
+  audio.addEventListener('ended',function(){btn.textContent='↻';btn.classList.remove('playing');prog.style.width='0%';});
+  btn.addEventListener('click',function(){if(audio.paused){audio.play().catch(function(){box.style.display='none';});}else{audio.pause();}});
+  track.addEventListener('click',function(e){if(!audio.duration)return;var r=track.getBoundingClientRect();audio.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*audio.duration;});
+  audio.addEventListener('error',function(){box.style.display='none';});
+})();
+</script>
+</body>
+</html>
