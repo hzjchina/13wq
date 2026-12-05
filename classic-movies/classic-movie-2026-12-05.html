@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大都会</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --card-border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #f0b429;
+    --accent2: #d29922;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 17px;
+    padding: 24px 16px 48px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 32px; }
+  .year {
+    display: inline-block;
+    font-size: 14px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 20px;
+    padding: 2px 14px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+  h1 {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 20px 0;
+  }
+  .meta span {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .meta b { color: var(--text); font-weight: 600; }
+  .rating-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 32px;
+  }
+  .rating {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 12px 22px;
+    text-align: center;
+  }
+  .rating .num { font-size: 28px; font-weight: 800; color: var(--accent); }
+  .rating .label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    padding-left: 12px;
+    border-left: 4px solid var(--accent);
+  }
+  p { color: #c9d1d9; margin-bottom: 12px; }
+  p:last-child { margin-bottom: 0; }
+  .quote {
+    font-style: italic;
+    color: var(--accent);
+    border-left: 3px solid var(--accent2);
+    padding: 8px 16px;
+    background: rgba(240, 180, 41, 0.06);
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .tag {
+    font-size: 13px;
+    color: var(--accent);
+    border: 1px solid var(--accent2);
+    border-radius: 14px;
+    padding: 3px 12px;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 32px;
+    letter-spacing: 1px;
+  }
+  @media (max-width: 480px) {
+    body { font-size: 16px; }
+    h1 { font-size: 32px; }
+    .card { padding: 20px; }
+    .rating .num { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="year">1927 · 德国 · 默片</span>
+    <h1>大都会</h1>
+    <div class="subtitle">Metropolis · 弗里茨·朗 导演</div>
+  </header>
+
+  <div class="meta">
+    <span>导演 <b>弗里茨·朗</b></span>
+    <span>主演 <b>布里吉特·赫尔姆</b></span>
+    <span>类型 <b>科幻 / 剧情</b></span>
+    <span>片长 <b>148 分钟</b></span>
+  </div>
+
+  <div class="rating-row">
+    <div class="rating"><div class="num">9.1</div><div class="label">豆瓣评分</div></div>
+    <div class="rating"><div class="num">8.3</div><div class="label">IMDb</div></div>
+    <div class="rating"><div class="num">Top 250</div><div class="label">IMDb 在榜</div></div>
+  </div>
+
+  <div class="card">
+    <h2>剧情梗概</h2>
+    <p>在一座等级森严的未来大都会里，城市被割裂为上下两个世界：地表是富人与统治者的享乐园，深埋地下则是昼夜轮班、操纵庞大机器的劳工阶层。统治者的儿子弗雷德，在一次偶然闯入地下后，被劳工的苦难深深震撼，也遇见了一位试图在压迫者与被压迫者之间架起桥梁的圣洁女子。</p>
+    <p>这座城市拥有一个近乎全能的发明家，他创造出一台足以替代真人的机器人。当权力之手把这台机器装扮成那位女子的模样，去煽动、去瓦解、去颠覆，整座城市的秩序与人心，都在一场漩涡中走向失控。弗雷德必须抉择：是站在父亲一边，还是追随内心，成为连接两个世界的"心与手的调解者"。</p>
+    <p>影片以恢弘的想象，追问着技术与阶级、人与机器、秩序与自由的永恒命题——在那个连"机器人"这个词都尚未普及的年代，弗里茨·朗已然勾勒出后世无数科幻的母题。</p>
+  </div>
+
+  <div class="card">
+    <h2>亮点所在</h2>
+    <p><b>科幻电影的开山鼻祖。</b>它是影史上第一部真正意义上的长片科幻巨制，机器人"玛丽亚"的金属造型，直接影响了《星球大战》里 C-3PO 的设计，其视觉语言至今仍是科幻美学的源头活水。</p>
+    <p><b>表现主义的巅峰美学。</b>夸张的几何建筑、明暗强烈的光影、千军万马的群像调度，每一帧都是一幅流动的德国表现主义版画。即便近百年过去，其视觉冲击力仍令人屏息。</p>
+    <p><b>主题的超越性。</b>"心与手的调解者"这个命题——技术与人文、资本与劳动如何和解——放在今天的 AI 时代，反而比当年更显锋利。它问的问题，我们至今仍在回答。</p>
+  </div>
+
+  <div class="card">
+    <h2>为什么值得一看</h2>
+    <p>看《大都会》，不只是在"补一部老片"，而是在触摸科幻这一整个类型最初的脉搏。你会发现，《银翼杀手》的霓虹都市、《黑客帝国》的机器世界，甚至今天所有关于 AI 的焦虑，早在一百年前就有人用默片讲到了尽头。</p>
+    <p>它没有对白，却比绝大多数有声片更有力量；它诞生于黑白，却比无数彩色大片更绚烂。当配乐响起、齿轮转动、那座高塔刺向天际，你会理解为什么它被联合国教科文组织列入《世界记忆遗产名录》——这是全人类共同的电影记忆。</p>
+    <div class="quote">"手和心之间的调解者，一定是大脑。"</div>
+    <div class="tags">
+      <span class="tag">科幻奠基</span>
+      <span class="tag">德国表现主义</span>
+      <span class="tag">世界记忆遗产</span>
+      <span class="tag">影史必看</span>
+    </div>
+  </div>
+
+  <footer>— 经典电影推荐 · 谨以此片致敬科幻百年 —</footer>
+</div>
+</body>
+</html>

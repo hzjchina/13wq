@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 情报日报 · 2026-12-05</title>
+<style>
+:root{
+  --bg:#070a12; --bg2:#0b1020; --card:#0f1526; --card2:#121a30;
+  --line:#1e2a44; --txt:#e6ecf7; --txt2:#9fb0cc; --txt3:#6b7a99;
+  --cyan:#22d3ee; --blue:#60a5fa; --purple:#a78bfa; --pink:#f472b6;
+  --green:#34d399; --amber:#fbbf24;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,Roboto,sans-serif;
+  line-height:1.6; min-height:100vh; overflow-x:hidden;
+}
+/* 网格背景 */
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    linear-gradient(rgba(96,165,250,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(96,165,250,.045) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+/* 霓虹光晕 */
+.glow{position:fixed;border-radius:50%;filter:blur(120px);z-index:0;pointer-events:none;opacity:.5}
+.glow1{width:520px;height:520px;background:radial-gradient(circle,rgba(34,211,238,.28),transparent 70%);top:-120px;left:-100px}
+.glow2{width:560px;height:560px;background:radial-gradient(circle,rgba(167,139,250,.24),transparent 70%);top:30%;right:-160px}
+.glow3{width:460px;height:460px;background:radial-gradient(circle,rgba(244,114,182,.2),transparent 70%);bottom:-140px;left:20%}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:48px 24px 80px}
+header{text-align:center;margin-bottom:40px}
+.kicker{display:inline-block;font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--cyan);
+  border:1px solid rgba(34,211,238,.35);padding:6px 16px;border-radius:20px;margin-bottom:18px;
+  background:rgba(34,211,238,.06)}
+h1{font-size:40px;font-weight:800;letter-spacing:.02em;
+  background:linear-gradient(120deg,#e6ecf7 0%,#7dd3fc 45%,#a78bfa 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sub{color:var(--txt2);margin-top:12px;font-size:15px}
+.meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.chip{font-size:12px;color:var(--txt2);border:1px solid var(--line);padding:5px 14px;border-radius:16px;background:var(--card)}
+.chip b{color:var(--cyan);font-weight:600}
+.legend{display:flex;justify-content:center;gap:22px;margin-top:14px;font-size:12px;color:var(--txt3);flex-wrap:wrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.d-c{background:var(--cyan)} .d-e{background:var(--purple)} .d-hot{background:var(--pink)}
+.section{margin-top:48px}
+.sec-title{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.sec-title .bar{width:4px;height:24px;background:linear-gradient(180deg,var(--cyan),var(--purple));border-radius:2px}
+.sec-title h2{font-size:20px;font-weight:700}
+.sec-title .cnt{font-size:12px;color:var(--txt3);background:var(--card);border:1px solid var(--line);padding:2px 10px;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.card{
+  background:linear-gradient(160deg,var(--card2),var(--card));
+  border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;
+  position:relative;transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+.card:hover{transform:translateY(-3px);border-color:rgba(96,165,250,.45);box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 0 1px rgba(96,165,250,.12)}
+.card .rank{position:absolute;top:-12px;left:16px;font-size:12px;font-weight:800;
+  background:linear-gradient(120deg,var(--cyan),var(--blue));color:#04121f;
+  padding:3px 11px;border-radius:12px;letter-spacing:.05em}
+.card .rank.r2{background:linear-gradient(120deg,var(--purple),var(--pink));color:#fff}
+.card .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.tag{font-size:11px;padding:3px 9px;border-radius:8px;white-space:nowrap;font-weight:600;flex-shrink:0}
+.t-selected{background:rgba(34,211,238,.14);color:var(--cyan);border:1px solid rgba(34,211,238,.3)}
+.t-embodied{background:rgba(167,139,250,.14);color:var(--purple);border:1px solid rgba(167,139,250,.3)}
+.t-notsel{background:rgba(251,191,36,.12);color:var(--amber);border:1px solid rgba(251,191,36,.28)}
+.card h3{font-size:16px;font-weight:700;line-height:1.45;margin-bottom:8px}
+.card h3 a{color:var(--txt);text-decoration:none;transition:color .15s}
+.card h3 a:hover{color:var(--cyan)}
+.src{font-size:12px;color:var(--txt3);margin-bottom:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.src .time{color:var(--txt2)}
+.card p{font-size:13.5px;color:var(--txt2)}
+.why{margin-top:12px;padding:10px 12px;background:rgba(96,165,250,.06);
+  border-left:3px solid var(--blue);border-radius:6px;font-size:12.5px;color:var(--txt2)}
+.why b{color:var(--cyan);font-weight:600}
+footer{margin-top:64px;text-align:center;color:var(--txt3);font-size:12px;line-height:2}
+footer a{color:var(--txt2);text-decoration:none}
+@media(max-width:640px){
+  h1{font-size:30px}
+  .wrap{padding:32px 14px 60px}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+<div class="glow glow3"></div>
+
+<div class="wrap">
+  <header>
+    <div class="kicker">AI Intelligence Daily</div>
+    <h1>AI 情报日报</h1>
+    <div class="sub">AI Coding 与具身智能方向 · 过去 24 小时要闻</div>
+    <div class="meta">
+      <span class="chip">📅 2026-12-05</span>
+      <span class="chip">🔥 收录 <b>20</b> 条</span>
+      <span class="chip">🤖 AI Coding <b>14</b></span>
+      <span class="chip">🦾 具身智能 <b>6</b></span>
+    </div>
+    <div class="legend">
+      <span><span class="dot d-c"></span>精选池</span>
+      <span><span class="dot d-e"></span>具身方向</span>
+      <span><span class="dot d-hot"></span>未进精选（全量池补充）</span>
+    </div>
+  </header>
+
+  <!-- AI Coding 主线 -->
+  <div class="section">
+    <div class="sec-title">
+      <span class="bar"></span><h2>AI Coding 主线</h2>
+      <span class="cnt">14 条</span>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <span class="rank">1</span>
+        <div class="top"><span class="tag t-selected">精选</span></div>
+        <h3><a href="https://aihot.news/items/irucqeu1dgjaxbuaz8s7hfq9c" target="_blank">纳德拉宣布 Copilot Fusion 登顶编码智能体指数</a></h3>
+        <div class="src"><span>Satya Nadella</span><span class="time">12-05 02:04</span></div>
+        <p>Copilot Fusion 登顶 Artificial Analysis 编码智能体指数，质量最高、单任务成本最多低 67%，Token 用量约为 Claude Opus 5.5（max）的一半，通过多模型家族编排请求。</p>
+        <div class="why"><b>看点</b>：编码智能体从"单模型拼质量"转向"多模型编排降本"，成本敏感成为竞争新维度。</div>
+      </div>
+
+      <div class="card">
+        <span class="rank">2</span>
+        <div class="top"><span class="tag t-selected">精选</span></div>
+        <h3><a href="https://aihot.news/items/ylb7j6indgsy8gdhk42eb28qu" target="_blank">Claude Code 用 tool_search_tool_bm25 削减 MCP 开销 85%</a></h3>
+        <div class="src"><span>Ado Kukic</span><span class="time">12-05 06:50</span></div>
+        <p>两行配置改动：添加 tool_search_tool_bm25 自然语言查询，对不常用工具设 defer_loading，将多 server MCP 定义开销削减 85% 以上。</p>
+        <div class="why"><b>看点</b>：企业级多 MCP 场景 token 成本优化，可直接迁移到自己的 Claude Code 工作流。</div>
+      </div>
+
+      <div class="card">
+        <span class="rank">3</span>
+        <div class="top"><span class="tag t-selected">精选</span></div>
+        <h3><a href="https://aihot.news/items/ih2qaor2jm39ytx1whcloy0cc" target="_blank">OpenRouter 排名 AI 编码智能体：Claude Code 居首</a></h3>
+        <div class="src"><span>OpenRouter</span><span class="time">12-04 08:00</span></div>
+        <p>依据 30 天真实 token 用量排名，Claude Code 以 44.69T token（占 22.3%、环比 +74%）居专用编码智能体首位，通用智能体 Hermes Agent 总量最多。</p>
+        <div class="why"><b>看点</b>：真实用量数据显示"换模型比换智能体更省"——成本优化杠杆在模型层而非框架层。</div>
+      </div>
+
+      <div class="card">
+        <span class="rank">4</span>
+        <div class="top"><span class="tag t-selected">精选</span></div>
+        <h3><a href="https://aihot.news/items/g7wvhko57mnad1e9ywaio0he8" target="_blank">OpenRouter 实测 4 种 Agent 跨会话记忆设计</a></h3>
+        <div class="src"><span>OpenRouter</span><span class="time">12-04 08:00</span></div>
+        <p>对比全量历史、摘要笔记、检索、笔记+检索四种设计，摘要笔记以不到 1% 的 token 追平全量历史的回忆表现。</p>
+        <div class="why"><b>看点</b>：给出 Agent 记忆的工程化取舍——记忆压缩的性价比远高于预期，是落地长期智能体的关键。</div>
+      </div>
+
+      <div class="card">
+        <span class="rank">5</span>
+        <div class="top"><span class="tag t-selected">精选</span></div>
+        <h3><a href="https://aihot.news/items/lthd6hlvvmt4m5lwj248kgdrk" target="_blank">Anthropic 员工讲解 Claude Code prompt hook 用法</a></h3>
+        <div class="src"><span>Ado Kukic</span><span class="time">12-05 03:04</span></div>
+        <p>当规则不是机械判断时，hook 输入加一句描述会发给一个小型 Claude 后台模型，返回 { ok, reason }，讲清 prompt hook 与 command hook 的分工。</p>
+        <div class="why"><b>看点</b>：编码 Agent 的"软规则"用小型模型兜底，是智能体编排的实用范式。</div>
+      </div>
+
+      <div class="card">
+        <span class="rank">6</span>
+        <div class="top"><span class="tag t-selected">精选</span></div>
+        <h3><a href="https://aihot.news/items/chy1pqqfkaza4gi6mqhzrbuaj" target="_blank">Berkeley 发布 FantasticML：48 任务评测智能体 ML 研究能力</a></h3>
+        <div class="src"><span>Berkeley RDI</span><span class="time">12-03 08:00</span></div>
+        <p>48 个专家验证的 ML 研究任务，覆盖预训练、机器人、AI for Science 等 7 个方向，用独立验证器隔离评分规则防作弊。</p>
+        <div class="why"><b>看点</b>：从"写代码"迈向"做研究"的硬核评测，量化智能体科研真实水平。</div>
+      </div>
+
+      <div class="card">
+        <span class="rank">7</span>
+        <div class="top"><span class="tag t-selected">精选</span></div>
+        <h3><a href="https://aihot.news/items/aluxkmd4dbekjysemas39mie5" target="_blank">BAIR 发布 FrontierCS 2：智能体须超越论文作者代码</a></h3>
+        <div class="src"><span>BAIR</span><span class="time">12-02 17:00</span></div>
+        <p>从 48 篇已发表论文仓库删除核心贡献，要求前沿智能体 5 小时内补写并全面超越作者原代码。</p>
+        <div class="why"><b>看点</b>：以"作者代码"而非平均分为基准，头部模型分数接近但仍有 1/3 任务无人通过，揭示真实差距。</div>
+      </div>
+
+      <div class="card">
+        <span class="rank">8</span>
+        <div class="top"><span class="tag t-selected">精选</span></div>
+        <h3><a href="https://aihot.news/items/xvlhbknjgzhvl3zpfxr3qsa0t" target="_blank">Cognition 完成 30 亿美元融资，估值 780 亿</a></h3>
+        <div class="src"><span>Cognition</span><span class="time">12-03 00:00</span></div>
+        <p>Founders Fund、General Catalyst 等领投，Devin 编码智能体业务增长数据同步披露。</p>
+        <div class="why"><b>看点</b>：编码智能体赛道天价估值，印证 Agent 在企业落地的资本热度与安全需求。</div>
+      </div>
+
+      <div class="card">
+        <span class="rank">9</span>
+        <div class="top"><span class="tag t-selected">精选</span></div>
+        <h3><a href="https://aihot.news/items/ggjutsnq1o0mtfu2i441hgt6i" target="_blank">MiniMax M4 发布：2.74T 参数、66B 激活、百万上下文</a></h3>
+        <div class="src"><span>MiniMax</span><span class="time">12-04 20:00</span></div>
+        <p>总参数 2.74 万亿、每 token 激活 660 亿、上下文 100 万，官方称在编码、领域知识、RSI、芯片设计等多任务处于前沿。</p>
+        <div class="why"><b>看点</b>：Artificial Analysis 评测得 47 分追平 Kimi K3.1 Pro 且成本不到一半，国产模型性价比再突破。</div>
+      </div>
+
+      <div class="card">
+        <span class="rank">10</span>
+        <div class="top"><span class="tag t-selected">精选</span></div>
+        <h3><a href="https://aihot.news/items/qstci8ya2akqdfr6xtc3nynqa" target="_blank">千问开源 Qwen4-35B-A3B，vLLM/SGLang 首日支持</a></h3>
+        <div class="src"><span>通义千问 / Qwen</span><span class="time">12-04 18:50</span></div>
+        <p>35B 总参数、3B 激活的原生多模态 MoE，1M token 上下文，Apache 2.0 开源；RTX 5090 解码达 512.1 tok/s，18GB 内存可本地运行。</p>
+        <div class="why"><b>看点</b>：本地编码场景的强劲开源底座，Unsloth 量化让消费级硬件即可部署。</div>
+      </div>
+
+      <div class="card">
+        <span class="rank">11</span>
+        <div class="top"><span class="tag t-selected">精选</span></div>
+        <h3><a href="https://aihot.news/items/uoe9i1e84aptoxgf8nhk6zp68" target="_blank">面壁智能开源 MiniCPM5-15B-A2.5B 端侧 Agent 模型</a></h3>
+        <div class="src"><span>面壁智能 OpenBMB</span><span class="time">12-03 21:30</span></div>
+        <p>总参数 15B、激活仅 2.5B 的端侧智能体基础模型，附端侧解码速度与本地 Agent 工具链。</p>
+        <div class="why"><b>看点</b>：Agent 向端侧下沉，为私有化、离线部署提供轻量底座。</div>
+      </div>
+
+      <div class="card">
+        <span class="rank">12</span>
+        <div class="top"><span class="tag t-selected">精选</span></div>
+        <h3><a href="https://aihot.news/items/xt73x4j0koi73h7h0za1i4rah" target="_blank">Comfy Agent 登陆 ComfyUI Desktop 本地版</a></h3>
+        <div class="src"><span>Comfy Blog</span><span class="time">12-05 00:35</span></div>
+        <p>本地桌面版上线与云端同款智能体，可基于本地 GPU、模型和自定义节点构建运行工作流。</p>
+        <div class="why"><b>看点</b>：创作类 Agent 从云端走向本地，硬件感知与私有化能力增强。</div>
+      </div>
+
+      <div class="card">
+        <span class="rank">13</span>
+        <div class="top"><span class="tag t-selected">精选</span></div>
+        <h3><a href="https://aihot.news/items/d25agm15tgin4tpsvvtrcga0l" target="_blank">抖音开放平台推出官方 CLI 工具，接入 AI Agent 代发内容</a></h3>
+        <div class="src"><span>IT之家·人工智能</span><span class="time">12-04 19:15</span></div>
+        <p>抖音开放平台推出官方 CLI 工具，支持接入 AI Agent 代发内容。</p>
+        <div class="why"><b>看点</b>：国内内容平台首次官方开放 Agent 代发通道，Agent 应用场景向内容生态延伸。</div>
+      </div>
+
+      <div class="card">
+        <span class="rank">14</span>
+        <div class="top"><span class="tag t-selected">精选</span></div>
+        <h3><a href="https://aihot.news/items/kgvvkphh87ei8sz8ucd2dfiap" target="_blank">Ai2 发布 MolmoWeb 2 开源视觉网页智能体</a></h3>
+        <div class="src"><span>Ai2 / Allen AI</span><span class="time">12-02 16:00</span></div>
+        <p>4B 到 27B 三种规模权重、训练数据与代码全开源，用 RL 提升长程网页浏览能力。</p>
+        <div class="why"><b>看点</b>：视觉网页智能体的完整开源配方，推动 GUI Agent 可复现性。</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 具身智能方向 -->
+  <div class="section">
+    <div class="sec-title">
+      <span class="bar"></span><h2>具身智能方向</h2>
+      <span class="cnt">6 条</span>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <span class="rank r2">15</span>
+        <div class="top"><span class="tag t-selected">精选</span></div>
+        <h3><a href="https://aihot.news/items/dkcn21py7fowx9fcu7elnyfor" target="_blank">Ai2 发布 Molmo 3：3D 理解与空间定位能力</a></h3>
+        <div class="src"><span>Ai2 / Allen AI</span><span class="time">12-03 16:00</span></div>
+        <p>开放权重、数据和代码的视觉语言模型家族（4B/8B），将场景几何理解、3D 定位与空间和具身推理结合。</p>
+        <div class="why"><b>看点</b>：具身智能的"空间理解底座"走向开放，3D 定位能力是机器人导航抓取的关键。</div>
+      </div>
+
+      <div class="card">
+        <span class="rank r2">16</span>
+        <div class="top"><span class="tag t-notsel">未进精选</span></div>
+        <h3><a href="https://aihot.news/items/xn3oqqpw1uharm8e4gfeqfyry" target="_blank">NVIDIA 发布人形机器人开放模型、安全认证芯片与 Agile ONE SN</a></h3>
+        <div class="src"><span>NVIDIA Blog</span><span class="time">12-02 09:19</span></div>
+        <p>GTC Washington 发布人形机器人与导航开放模型、通过 TÜV Rheinland 安全认证的 IGX Thor 芯片，及 2027 年初交付的 Agile ONE SN 研究人形。</p>
+        <div class="why"><b>看点</b>：芯片+模型+本体全栈布局，安全认证芯片标志人形机器人迈向合规商用。</div>
+      </div>
+
+      <div class="card">
+        <span class="rank r2">17</span>
+        <div class="top"><span class="tag t-notsel">未进精选</span></div>
+        <h3><a href="https://aihot.news/items/chu9haao6s37l82gyylk9niml" target="_blank">人形机器人公司 Foundation 濒临崩溃</a></h3>
+        <div class="src"><span>Ars Technica</span><span class="time">12-05 04:37</span></div>
+        <p>解雇联合创始人、连续拖欠工资后陷入危机，其 Phantom MK-1 机器人此前仅靠宣传短片示人，几乎无公开硬件与软件能力证据。</p>
+        <div class="why"><b>看点</b>：人形机器人泡沫的警示样本——"PPT 机器人"难以为继，行业进入去伪存真阶段。</div>
+      </div>
+
+      <div class="card">
+        <span class="rank r2">18</span>
+        <div class="top"><span class="tag t-notsel">未进精选</span></div>
+        <h3><a href="https://aihot.news/items/y9lwx2si7elho2j07sv469vas" target="_blank">a16z：医疗机器人迎来"无限之手"时刻</a></h3>
+        <div class="src"><span>a16z</span><span class="time">12-04 02:30</span></div>
+        <p>约 1/6 膝关节置换手术已有机器人参与，FDA 刚批准首台采血机器人；但 2025 年机器人融资 280 亿美元中医疗仅占 7%。</p>
+        <div class="why"><b>看点</b>：具身智能最确定的落地场景之一，医疗机器人商业化进程与资本关注度错位。</div>
+      </div>
+
+      <div class="card">
+        <span class="rank r2">19</span>
+        <div class="top"><span class="tag t-notsel">未进精选</span></div>
+        <h3><a href="https://aihot.news/items/q33mut22b70qce1beb2bdgv0x" target="_blank">人形机器人左右手偏好测试（AA-Robotics-Sim v0.1）</a></h3>
+        <div class="src"><span>Artificial Analysis</span><span class="time">12-04 07:55</span></div>
+        <p>在 AA-Robotics-Sim v0.1 上测试人形机器人模型是"左撇子还是右撇子"。</p>
+        <div class="why"><b>看点</b>：机器人基础模型开始有标准化仿真评测，具身智能进入可度量阶段。</div>
+      </div>
+
+      <div class="card">
+        <span class="rank r2">20</span>
+        <div class="top"><span class="tag t-notsel">未进精选</span></div>
+        <h3><a href="https://aihot.news/items/wesqeq5d99qybhxm74pbv45ar" target="_blank">Bill Gates 警告 AI 网络攻击浪潮将先于 AI 代码修复</a></h3>
+        <div class="src"><span>The Decoder</span><span class="time">12-04 23:18</span></div>
+        <p>AI 生成代码预计五六年内取代不安全的人工代码，此前银行、医院等关键基础设施将面临无法完全阻止的 AI 攻击。</p>
+        <div class="why"><b>看点</b>：AI 编码与安全的双重时间线——攻击先行、防御滞后，安全成为 Agent 落地的前置约束。</div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div>数据来源：AI HOT（aihot.news）· 过去 24 小时 · 北京时间</div>
+    <div>侧重方向：AI Coding 与具身智能 | 具身智能精选池稀缺，已用全量池补充并标注「未进精选」</div>
+    <div>标题与摘要来自第三方信源，仅供资料参考 · 生成于 2026-12-05</div>
+  </footer>
+</div>
+</body>
+</html>
