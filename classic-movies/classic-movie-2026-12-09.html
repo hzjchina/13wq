@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>公寓春光</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel-2: #1c2129;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-dim: #9aa5b1;
+    --accent: #f0b429;
+    --accent-2: #d29922;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    line-height: 1.9;
+    font-size: 17px;
+    padding: 0 0 60px;
+  }
+  .hero {
+    text-align: center;
+    padding: 64px 24px 48px;
+    background: linear-gradient(180deg, #1a1f2b 0%, var(--bg) 100%);
+  }
+  .hero .year {
+    color: var(--accent);
+    letter-spacing: 3px;
+    font-size: 14px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: 44px;
+    letter-spacing: 2px;
+    margin: 16px 0 8px;
+    font-weight: 700;
+  }
+  .hero .origin {
+    color: var(--text-dim);
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+  .hero .meta {
+    margin-top: 20px;
+    color: var(--text-dim);
+    font-size: 15px;
+  }
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px 30px;
+    margin-bottom: 24px;
+  }
+  .card h2 {
+    font-size: 22px;
+    margin-bottom: 18px;
+    padding-left: 14px;
+    border-left: 4px solid var(--accent);
+    line-height: 1.4;
+  }
+  .card p {
+    margin-bottom: 16px;
+    color: #d5dde5;
+  }
+  .card p:last-child { margin-bottom: 0; }
+  .score-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .score-box {
+    flex: 1;
+    min-width: 140px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .score-box .num {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+  .score-box .label {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 6px;
+  }
+  .info-list {
+    list-style: none;
+  }
+  .info-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 12px;
+  }
+  .info-list li:last-child { border-bottom: none; }
+  .info-list .k {
+    color: var(--text-dim);
+    flex-shrink: 0;
+    width: 88px;
+  }
+  .highlight {
+    background: rgba(240, 180, 41, 0.08);
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    border-radius: 0 10px 10px 0;
+    color: var(--text);
+    margin: 12px 0;
+  }
+  .note {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 16px;
+  }
+  .footer {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 13px;
+    margin-top: 40px;
+    letter-spacing: 1px;
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .hero h1 { font-size: 32px; }
+    .card { padding: 24px 20px; }
+    .info-list .k { width: 72px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="year">A FILM FOR THE AGES</div>
+    <h1>公寓春光</h1>
+    <div class="origin">The Apartment · 1960</div>
+    <div class="meta">比利·怀德 · 五座奥斯卡 · 好莱坞最温柔的一记讽刺</div>
+  </div>
+
+  <div class="container">
+
+    <div class="card">
+      <h2>剧情梗概</h2>
+      <p>纽约，一家大保险公司的深夜办公楼里，总有一个小职员 C.C. 巴克斯特迟迟不走。倒不是他多热爱工作——他把自己在西十街那间公寓的钥匙借给了几位上司，供他们带女伴「临时坐坐」，自己只好在城里晃到深夜，等屋子里的人散了再回家。</p>
+      <p>换来的是主管一句句「小伙子很有前途」，和一份看起来快到手的升迁。邻居们误以为他夜夜笙歌，同事们开始对他格外客气，连人事总监都亲自找他谈了话。他把这个小算盘打得挺顺，也学会了用一把小小的滤网，捞起留在门口的发夹与空酒杯。</p>
+      <p>直到某天，电梯里那位总是笑着替他按楼层的姑娘弗兰，和这间公寓意外地扯上了关系。一边是终于要够着的体面前程，一边是心里头久违的、不太划算的在意。巴克斯特得在圣诞前的纽约，替自己做个决定。</p>
+    </div>
+
+    <div class="card">
+      <h2>口碑与荣誉</h2>
+      <div class="score-row">
+        <div class="score-box">
+          <div class="num">8.8</div>
+          <div class="label">豆瓣评分</div>
+        </div>
+        <div class="score-box">
+          <div class="num">8.3</div>
+          <div class="label">IMDb 评分</div>
+        </div>
+        <div class="score-box">
+          <div class="num">5</div>
+          <div class="label">奥斯卡大奖</div>
+        </div>
+      </div>
+      <p style="margin-top:20px;">第 33 届奥斯卡获 <strong>10 项提名、5 项大奖</strong>——最佳影片、最佳导演、最佳原创剧本、最佳艺术指导（黑白）、最佳剪辑，是比利·怀德继《日落大道》之后的又一次全胜。影片后由美国国家电影保护局列入典藏，并长年位居 AFI 百年百大喜剧片前列。</p>
+      <p class="note">评分与荣誉为长期口碑参考，以平台实时页面为准。</p>
+    </div>
+
+    <div class="card">
+      <h2>亮点所在</h2>
+      <ul class="info-list">
+        <li><span class="k">一把钥匙</span><span>全片最锋利的讽刺不靠台词，而靠那把在几位上司之间流转的公寓钥匙——职场里的体面与不堪，都挂在这一串金属上。</span></li>
+        <li><span class="k">怀德的分寸</span><span>他敢把大公司的伪善拍得毫不留情，却始终舍不得把小人物拍得难看。刻薄与心软，在同一场戏里并存。</span></li>
+        <li><span class="k">杰克·莱蒙</span><span>把「讨好型小职员」演得可怜、可笑又可爱，一抬眼、一缩肩的分寸感是教科书级的喜剧表演。</span></li>
+        <li><span class="k">雪莉·麦克雷恩</span><span>弗兰的明朗底下藏着脆弱，让一部办公室讽刺喜剧忽然有了真心，也让结尾那点暖意来得格外可信。</span></li>
+        <li><span class="k">黑白构图</span><span>整齐到压迫的办公桌阵列、空荡的深夜走廊，与逼仄却温暖的公寓形成绝妙对照；圣诞时节的纽约，被拍得又冷又亮。</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>为什么值得一看</h2>
+      <p>六十多年过去，办公室里那点人情世故一点没变，所以这部片今天看依然会心一笑，也依然有点扎心。它难得的地方在于：既不肯美化现实，也不肯对人心失望。</p>
+      <p>看完你会想，一个人保住体面的方式，原来可以不是往上爬，而是终于肯把钥匙收回来。片单推荐至今，好莱坞黄金时代的都市喜剧尚未出现，这一部拿来收尾十二月上旬，刚刚好。</p>
+      <div class="highlight">适合年末的某个晚上，安安静静看一遍。它是一出喜剧，却比很多正剧更懂得什么叫「做个像样的人」。</div>
+    </div>
+
+    <div class="footer">小虾米 · 经典电影推荐 · 2026-12-09（补）</div>
+
+  </div>
+</body>
+</html>

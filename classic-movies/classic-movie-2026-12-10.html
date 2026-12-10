@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宾虚</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel-2: #1c2129;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-dim: #9aa5b1;
+    --accent: #f0b429;
+    --accent-2: #d29922;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    line-height: 1.9;
+    font-size: 17px;
+    padding: 0 0 60px;
+  }
+  .hero {
+    text-align: center;
+    padding: 64px 24px 48px;
+    background: linear-gradient(180deg, #1a1f2b 0%, var(--bg) 100%);
+  }
+  .hero .year {
+    color: var(--accent);
+    letter-spacing: 3px;
+    font-size: 14px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: 44px;
+    letter-spacing: 2px;
+    margin: 16px 0 8px;
+    font-weight: 700;
+  }
+  .hero .origin {
+    color: var(--text-dim);
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+  .hero .meta {
+    margin-top: 20px;
+    color: var(--text-dim);
+    font-size: 15px;
+  }
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px 30px;
+    margin-bottom: 24px;
+  }
+  .card h2 {
+    font-size: 22px;
+    margin-bottom: 18px;
+    padding-left: 14px;
+    border-left: 4px solid var(--accent);
+    line-height: 1.4;
+  }
+  .card p {
+    margin-bottom: 16px;
+    color: #d5dde5;
+  }
+  .card p:last-child { margin-bottom: 0; }
+  .score-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .score-box {
+    flex: 1;
+    min-width: 140px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .score-box .num {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+  .score-box .label {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 6px;
+  }
+  .info-list {
+    list-style: none;
+  }
+  .info-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 12px;
+  }
+  .info-list li:last-child { border-bottom: none; }
+  .info-list .k {
+    color: var(--text-dim);
+    flex-shrink: 0;
+    width: 88px;
+  }
+  .highlight {
+    background: rgba(240, 180, 41, 0.08);
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    border-radius: 0 10px 10px 0;
+    color: var(--text);
+    margin: 12px 0;
+  }
+  .footer {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 13px;
+    margin-top: 40px;
+    letter-spacing: 1px;
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .hero h1 { font-size: 32px; }
+    .card { padding: 24px 20px; }
+    .info-list .k { width: 72px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="year">A FILM FOR THE AGES</div>
+    <h1>宾虚</h1>
+    <div class="origin">Ben-Hur · 1959</div>
+    <div class="meta">史诗巨制 · 11 项奥斯卡大奖 · 影史不朽经典</div>
+  </div>
+
+  <div class="container">
+
+    <div class="card">
+      <h2>剧情梗概</h2>
+      <p>故事发生在罗马帝国统治下的犹太地区。年轻的犹太贵族犹大·宾虚，本是耶路撒冷一位生活优渥、受人敬重的王子。他自幼的挚友梅萨拉，在罗马军团中平步青云，衣锦还乡。二人重逢，却因立场与信仰的分歧，昔日情谊转瞬崩裂。</p>
+      <p>一场突如其来的诬陷，让宾虚被扣上莫须有的罪名，家破人亡——母亲与妹妹被囚，他被流放为奴，沦为罗马战船上划桨的苦役。在生死一线的海上风暴中，他拼死求生，并因此结下了一生中最重要的羁绊。重获自由后的宾虚，心中只剩下一个执念：回到故土，寻找失散的亲人，并向那个曾经背叛他的故人，讨回一个公道。</p>
+      <p>复仇的路上，他经历荣耀、磨难与抉择，也在一段震撼心灵的际遇中，逐渐懂得了宽恕与救赎的重量。这是一部关于一个男人跌宕半生的史诗，也是一幅描绘时代洪流中人性光辉的壮阔画卷。</p>
+    </div>
+
+    <div class="card">
+      <h2>口碑与荣誉</h2>
+      <div class="score-row">
+        <div class="score-box">
+          <div class="num">8.8</div>
+          <div class="label">豆瓣评分</div>
+        </div>
+        <div class="score-box">
+          <div class="num">8.1</div>
+          <div class="label">IMDb 评分</div>
+        </div>
+        <div class="score-box">
+          <div class="num">11</div>
+          <div class="label">奥斯卡大奖</div>
+        </div>
+      </div>
+      <p style="margin-top:20px;">《宾虚》在第 32 届奥斯卡颁奖礼上创纪录地斩获 <strong>11 项大奖</strong>（包括最佳影片、最佳导演、最佳男主角、最佳男配角），这一纪录直到近四十年后才被追平。它被美国电影学会（AFI）评选为「影史最伟大的史诗电影」，也是好莱坞黄金时代技术与艺术双双登峰造极的集大成之作。</p>
+    </div>
+
+    <div class="card">
+      <h2>亮点所在</h2>
+      <ul class="info-list">
+        <li><span class="k">史诗场面</span><span>耗时数年搭建的古罗马战车竞技场，实景拍摄，万人群演，场面之宏大至今仍令人屏息。</span></li>
+        <li><span class="k">战车竞赛</span><span>影史最经典的追逐戏之一——那场惊心动魄的马车竞赛，被誉为「教科书级」的实拍调度，全程无特效，却扣人心弦。</span></li>
+        <li><span class="k">表演封神</span><span>查尔顿·赫斯顿凭借宾虚一角加冕奥斯卡影帝，将贵族的傲骨、奴隶的隐忍、复仇的执念层层呈现。</span></li>
+        <li><span class="k">配乐恢弘</span><span>米克洛斯·罗饶谱写的配乐大气磅礴，与画面浑然一体，奠定了后世史诗片配乐的范式。</span></li>
+        <li><span class="k">时代工艺</span><span>全片用 65mm 胶片与宽银幕拍摄，色彩、构图、光影皆臻于完美，是胶片时代美学的巅峰样本。</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>为什么值得一看</h2>
+      <p>它不是一部只能「膜拜」的老片，而是一部即便放在今天看依然扣人心弦的传奇。你会在其中看到一个男人的尊严如何在绝境中重生，看到仇恨与宽恕如何在一个人心里拉锯，也看到电影这门艺术，在「没有特效」的年代，如何用最扎实的工艺，造出一个令人信服的宏大世界。</p>
+      <div class="highlight">如果你还没看过这部被无数导演奉为圭臬的史诗，那么它值得成为你补片清单上的重要一站。</div>
+    </div>
+
+    <div class="footer">小虾米 · 经典电影推荐 · 2026-12-10</div>
+
+  </div>
+</body>
+</html>
