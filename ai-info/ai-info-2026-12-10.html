@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 情报日报 · 2026-12-10</title>
+<style>
+:root{
+  --bg:#07090f;
+  --bg2:#0b0e18;
+  --card:#10141f;
+  --card-hover:#151a29;
+  --line:#1e2436;
+  --txt:#dbe2f0;
+  --txt-dim:#8b95ab;
+  --accent:#4fd1ff;
+  --accent2:#7c5cff;
+  --pink:#ff5ca8;
+  --green:#3ddc97;
+  --gold:#ffc857;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--bg);
+  color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.6;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+}
+/* 网格背景 */
+body::before{
+  content:"";
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(120,140,200,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(120,140,200,.05) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 80%);
+}
+/* 霓虹光晕 */
+body::after{
+  content:"";
+  position:fixed;z-index:0;pointer-events:none;
+  width:700px;height:700px;top:-250px;left:50%;transform:translateX(-50%);
+  background:radial-gradient(circle,rgba(79,209,255,.16),rgba(124,92,255,.10) 40%,transparent 70%);
+  filter:blur(20px);
+}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:32px 20px 60px}
+/* 头部 */
+header{margin-bottom:28px}
+.tag-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.badge{
+  font-size:12px;letter-spacing:.12em;font-weight:600;
+  padding:4px 12px;border-radius:20px;border:1px solid;
+}
+.badge.date{border-color:rgba(79,209,255,.4);color:var(--accent);background:rgba(79,209,255,.08)}
+.badge.hot{border-color:rgba(255,92,168,.4);color:var(--pink);background:rgba(255,92,168,.08)}
+.badge.src{border-color:rgba(61,220,151,.4);color:var(--green);background:rgba(61,220,151,.08)}
+h1{
+  font-size:clamp(26px,4.5vw,40px);font-weight:800;letter-spacing:.02em;
+  background:linear-gradient(100deg,#4fd1ff 0%,#7c5cff 50%,#ff5ca8 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:8px;
+}
+.sub{color:var(--txt-dim);font-size:14px}
+.sub b{color:var(--txt);font-weight:600}
+/* 概览条 */
+.overview{
+  display:flex;gap:14px;flex-wrap:wrap;margin:22px 0 30px;
+}
+.ov-card{
+  flex:1 1 180px;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:16px 18px;position:relative;overflow:hidden;
+}
+.ov-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));}
+.ov-num{font-size:30px;font-weight:800;line-height:1}
+.ov-label{font-size:12px;color:var(--txt-dim);margin-top:8px;letter-spacing:.05em}
+/* 网格卡片 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:20px;position:relative;overflow:hidden;
+  transition:transform .25s,border-color .25s,background .25s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-4px);border-color:rgba(79,209,255,.45);background:var(--card-hover)}
+.card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  opacity:0;transition:opacity .25s;
+}
+.card:hover::before{opacity:1}
+.rank{
+  position:absolute;top:14px;right:16px;font-size:34px;font-weight:800;line-height:1;
+  color:rgba(120,140,200,.14);font-variant-numeric:tabular-nums;
+}
+.cat{
+  display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;
+  padding:3px 9px;border-radius:12px;margin-bottom:12px;align-self:flex-start;
+}
+.cat.coding{background:rgba(79,209,255,.14);color:var(--accent);border:1px solid rgba(79,209,255,.3)}
+.cat.embody{background:rgba(255,92,168,.14);color:var(--pink);border:1px solid rgba(255,92,168,.3)}
+.cat.industry{background:rgba(255,200,87,.14);color:var(--gold);border:1px solid rgba(255,200,87,.3)}
+.cat.product{background:rgba(61,220,151,.14);color:var(--green);border:1px solid rgba(61,220,151,.3)}
+.cat.paper{background:rgba(124,92,255,.16);color:#a795ff;border:1px solid rgba(124,92,255,.35)}
+.cat.model{background:rgba(61,220,151,.14);color:var(--green);border:1px solid rgba(61,220,151,.3)}
+h3{font-size:16px;font-weight:700;margin-bottom:10px;line-height:1.45;padding-right:40px}
+h3 a{color:var(--txt);text-decoration:none}
+h3 a:hover{color:var(--accent)}
+.desc{font-size:13.5px;color:var(--txt-dim);flex:1}
+.desc b{color:var(--txt)}
+.meta{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap;font-size:11.5px;color:var(--txt-dim)}
+.meta .dot{width:4px;height:4px;border-radius:50%;background:var(--accent)}
+.tag-nfs{
+  font-size:10.5px;color:#ffb86b;border:1px solid rgba(255,184,107,.35);
+  padding:2px 7px;border-radius:10px;background:rgba(255,184,107,.08);
+}
+.src-link{color:var(--accent);text-decoration:none;border-bottom:1px dotted rgba(79,209,255,.4)}
+.src-link:hover{border-bottom-style:solid}
+/* 图例 */
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 4px;font-size:12px;color:var(--txt-dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.lg-dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--txt-dim);font-size:12px;text-align:center}
+@media(max-width:640px){
+  .grid{grid-template-columns:1fr}
+  h3{font-size:15px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="tag-row">
+      <span class="badge date">2026-12-10 · 周四</span>
+      <span class="badge hot">过去 24 小时</span>
+      <span class="badge src">AIHOT 数据源</span>
+    </div>
+    <h1>AI 情报日报</h1>
+    <div class="sub">侧重 <b>AI Coding</b> 与 <b>具身智能</b> 两大方向 · 20 条高价值动态 · 按热度降序</div>
+  </header>
+
+  <div class="overview">
+    <div class="ov-card"><div class="ov-num" style="color:var(--accent)">14</div><div class="ov-label">AI CODING 方向</div></div>
+    <div class="ov-card"><div class="ov-num" style="color:var(--pink)">6</div><div class="ov-label">具身智能方向</div></div>
+    <div class="ov-card"><div class="ov-num" style="color:var(--gold)">20</div><div class="ov-label">精选动态总数</div></div>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <span class="rank">01</span>
+      <span class="cat product">产品 · 热榜第2</span>
+      <h3><a href="https://aihot.news/items/jtlb30g27wqyt8d2ost34n8b6" target="_blank">Google AI Ultra 试点接入 7 款第三方编码 Agent，直接用 Gemini 4</a></h3>
+      <div class="desc">Google 推出试点：AI Ultra 订阅者可获独立月度额度，在 <b>Amp、fx、OpenClaw、OpenCode、Pi</b> 等 7 款第三方编码 Agent 中直接调用 Gemini 4 模型，无需 API key，试点持续至 2027 年 1 月 9 日。</div>
+      <div class="meta"><span>Google Blog</span><span class="dot"></span><span>12-10 06:30</span><a class="src-link" href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/" target="_blank">原文</a></div>
+    </div>
+
+    <div class="card">
+      <span class="rank">02</span>
+      <span class="cat product">产品 · 热榜第5</span>
+      <h3><a href="https://aihot.news/items/xewg81umh2zcxcz81e6yjieky" target="_blank">Claude 上线 Explore 应用商店，共享并改编 Artifacts</a></h3>
+      <div class="desc">Anthropic 推出 Claude artifacts 应用商店 <b>Explore</b>，同事用 Claude 做的仪表盘、计算器等工件可直接使用，或通过 "Make your own" 复制修改，无需写代码。改变团队内 artifacts 的复用方式。</div>
+      <div class="meta"><span>Claude Blog</span><span class="dot"></span><span>12-09</span><a class="src-link" href="https://claude.com/resources/articles/explore-artifacts" target="_blank">原文</a></div>
+    </div>
+
+    <div class="card">
+      <span class="rank">03</span>
+      <span class="cat model">模型 · 热榜第7</span>
+      <h3><a href="https://aihot.news/items/t4ph7ttikklrnxeku0mdrsh6q" target="_blank">Meta 发布 Muse Ember 1.1：能力提升，单任务成本砍半</a></h3>
+      <div class="desc">Meta 发布 <b>Muse Ember 1.1</b>，在智能体、编码和多模态任务上较 1.0 更强，每任务成本约一半。Artificial Analysis Intelligence Index v5.0.2 得分 40.8、每任务成本 <b>$0.077</b>，效率前沿再推进。</div>
+      <div class="meta"><span>Meta AI Research</span><span class="dot"></span><span>12-08 15:00</span><a class="src-link" href="https://research.meta.ai/blog/muse-ember-1-1" target="_blank">原文</a></div>
+    </div>
+
+    <div class="card">
+      <span class="rank">04</span>
+      <span class="cat industry">行业</span>
+      <h3><a href="https://aihot.news/items/ns0qkwq67kdj88r8bbihrw7ip" target="_blank">英伟达补交 10-Q：风险因素从 3 项暴增至 11 项</a></h3>
+      <div class="desc">英伟达延迟提交季度 10-Q，风险因素从上季度 3 项增至 11 项：出口合规罚款可能重大、1180 亿美元担保、H200 对华业务计提 4 亿美元亏损、非上市证券约 18 亿美元减值，并首次警告收购 Hugging Face 交易可能受反开源游说影响。</div>
+      <div class="meta"><span>TechCrunch</span><span class="dot"></span><span>12-10 08:38</span><a class="src-link" href="https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/" target="_blank">原文</a></div>
+    </div>
+
+    <div class="card">
+      <span class="rank">05</span>
+      <span class="cat product">产品</span>
+      <h3><a href="https://aihot.news/items/f0cqclcxeaqzrww0s0sucjdc6" target="_blank">Anthropic 推出 Claude 电子表格编辑 Beta，支持 250+ 函数</a></h3>
+      <div class="desc">Claude 新增电子表格编辑功能：公式保留在单元格中、每次改动轮廓高亮可单独撤销，支持 250+ 函数与 Excel/CSV/Google Sheets 导入。面向 Pro/Max/Ultra/Team/Enterprise 用户。</div>
+      <div class="meta"><span>Ado Kukic</span><span class="dot"></span><span>12-10 08:41</span><a class="src-link" href="https://x.com/adocomplete/status/2130825320840434089" target="_blank">原文</a></div>
+    </div>
+
+    <div class="card">
+      <span class="rank">06</span>
+      <span class="cat coding">AI Coding · 精选</span>
+      <h3><a href="https://aihot.news/items/mubutyih473hx06juaj7ii87n" target="_blank">Anthropic：PR 每 45 天翻倍后，代码审查如何跟上</a></h3>
+      <div class="desc">Anthropic 工程师复盘：合并 PR 数 23 周增长超 12 倍（周合并量 3,099 → 38,876）。用 <b>Claude Approvals</b> 与 Code Review 把人工审批降到极低，给出回退率与可用性数据，是 AI 大规模写码团队的工程范本。</div>
+      <div class="meta"><span>Claude.dev</span><span class="dot"></span><span>12-08 20:00</span><a class="src-link" href="https://claude.dev/blog/our-prs-doubled-every-45-days/" target="_blank">原文</a></div>
+    </div>
+
+    <div class="card">
+      <span class="rank">07</span>
+      <span class="cat coding">AI Coding · 精选</span>
+      <h3><a href="https://aihot.news/items/s8gkkfb024qfp3chqtkcgly37" target="_blank">Anthropic 发布 harness-audit / prompt-audit，量化 Agent 反模式代价</a></h3>
+      <div class="desc">Anthropic 总结拖累新版 Claude 的 harness 反模式（验证仪式、冗余评审、强制子智能体分工等），量化代价：逐次工具调用评审使单票成本升约 <b>89%</b>、强制委派专家升约 55%。附带可直接运行的审计命令。</div>
+      <div class="meta"><span>Claude.dev</span><span class="dot"></span><span>12-08 20:00</span><a class="src-link" href="https://claude.dev/blog/unhobbling-agent-harnesses/" target="_blank">原文</a></div>
+    </div>
+
+    <div class="card">
+      <span class="rank">08</span>
+      <span class="cat coding">AI Coding · 精选</span>
+      <h3><a href="https://aihot.news/items/na6pfpf0ggs7mvbuoe3x0hv4i" target="_blank">NVIDIA 详解在 Vera Rubin / Blackwell 上高吞吐部署 Amazon Ergo</a></h3>
+      <div class="desc">NVIDIA 工程团队为 <b>Amazon Ergo</b>（1.1T 总参、55B 激活、1M 上下文的开放权重编码模型）优化推理，覆盖投机解码、MegaMoE 跨 GPU 专家通信、分层 KV 缓存复用，给出 SGLang/vLLM/NIM 实测吞吐。</div>
+      <div class="meta"><span>NVIDIA Tech Blog</span><span class="dot"></span><span>12-08</span><a class="src-link" href="https://developer.nvidia.com/blog/scale-coding-agents-with-amazon-ergo-on-nvidia-vera-rubin-and-nvidia-blackwell/" target="_blank">原文</a></div>
+    </div>
+
+    <div class="card">
+      <span class="rank">09</span>
+      <span class="cat model">模型 · 精选</span>
+      <h3><a href="https://aihot.news/items/gnjll4lo85c8hxwj1woamnk0n" target="_blank">Zyphra 开源 ZAYA1.5-8B-Diffusion：自投机扩散解码提速 2.1 倍</a></h3>
+      <div class="desc">Zyphra 发布开源扩散语言模型（8.8B 总参、1.3B 激活），单次前向用 masked diffusion 起草 token 块并自回归验证，解码最快提速 <b>2.1 倍</b>，为小模型批量 Agent 任务提供新解法。</div>
+      <div class="meta"><span>Zyphra Research</span><span class="dot"></span><span>12-09</span><a class="src-link" href="https://www.zyphra.com/our-work/zaya1.5-8b-diffusion" target="_blank">原文</a></div>
+    </div>
+
+    <div class="card">
+      <span class="rank">10</span>
+      <span class="cat coding">AI Coding · 精选</span>
+      <h3><a href="https://aihot.news/items/epnqso52z4jkqo0i3k600wrkf" target="_blank">Upstage 发布 Solar Mini 4.5：34B 总参、激活 3B 的智能体模型</a></h3>
+      <div class="desc">Upstage 发布紧凑型智能体模型 Solar Mini 4.5，可跨长文档工作并编写、修改、测试代码，已上 OpenRouter，12 月 15 日前两平台 <b>90% 折扣</b>，小模型编码性价比值得关注。</div>
+      <div class="meta"><span>Upstage</span><span class="dot"></span><span>12-08 08:00</span><a class="src-link" href="https://www.upstage.ai/blog/en/solar-mini-4-5" target="_blank">原文</a></div>
+    </div>
+
+    <div class="card">
+      <span class="rank">11</span>
+      <span class="cat coding">AI Coding · 精选</span>
+      <h3><a href="https://aihot.news/items/dcjw829my3jxnydmqasa48162" target="_blank">Trail of Bits 基于 500+ 已合并修复发布开源补丁 playbook</a></h3>
+      <div class="desc">Trail of Bits 基于 Patch the Planet 项目 500 多个已合并修复经验，发布覆盖 PHP、Node.js、SQLite、OpenSSL 等的补丁构建/测试/审查 playbook，含威胁模型与回归检查，可复用价值高。</div>
+      <div class="meta"><span>Trail of Bits</span><span class="dot"></span><span>12-08 20:00</span><a class="src-link" href="https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/" target="_blank">原文</a></div>
+    </div>
+
+    <div class="card">
+      <span class="rank">12</span>
+      <span class="cat industry">行业 · 精选</span>
+      <h3><a href="https://aihot.news/items/p0kc5raw1ywuj4e5has79rbld" target="_blank">Vercel 发布 AI Gateway 2026 年度生产 AI 报告</a></h3>
+      <div class="desc">Vercel 基于 2025.12–2026.11 全年付费团队真实流量，复盘生产端 AI 使用格局——模型选择、成本与 Agent 占比的实际变化，是观察生产 AI 落地趋势的一手数据。</div>
+      <div class="meta"><span>Vercel</span><span class="dot"></span><span>12-09 13:00</span><a class="src-link" href="https://vercel.com/blog/the-state-of-production-ai-in-2026" target="_blank">原文</a></div>
+    </div>
+
+    <div class="card">
+      <span class="rank">13</span>
+      <span class="cat coding">AI Coding · 精选</span>
+      <h3><a href="https://aihot.news/items/h0vjq2ogi3wrfrya4jbqn58gp" target="_blank">卡兹克开源 Agent Cast：让 Claude/GPT/Gemini 互相派活协同</a></h3>
+      <div class="desc">开源 Skill（MIT），在 Claude Code、Codex、Antigravity 等原有 Agent 客户端中用一句话调用其他 Agent 协同，无需切换窗口复制粘贴，给出五种多模型协同场景与完整安装方式。</div>
+      <div class="meta"><span>数字生命卡兹克</span><span class="dot"></span><span>12-10 07:56</span><a class="src-link" href="https://github.com/KKKKhazix/khazix-skills/tree/main/agent-cast" target="_blank">原文</a></div>
+    </div>
+
+    <div class="card">
+      <span class="rank">14</span>
+      <span class="cat coding">AI Coding · 精选</span>
+      <h3><a href="https://aihot.news/items/sn59cjcw6fhpxaeobr1owdcxy" target="_blank">OpenClaw 12.6+ 支持 Google AI Ultra 订阅直连 Gemini 4</a></h3>
+      <div class="desc">OpenClaw 12.6+ 正式支持在产品内直接使用 Google AI Ultra 订阅，获 GoogleDeepMind 官方支持，Sign in with Google 即可用 Gemini 4 模型，无需 API key，以 pilot 形式提供。</div>
+      <div class="meta"><span>OpenClaw</span><span class="dot"></span><span>12-10 06:34</span><a class="src-link" href="https://x.com/openclaw/status/2130793311766233305" target="_blank">原文</a></div>
+    </div>
+
+    <div class="card">
+      <span class="rank">15</span>
+      <span class="cat embody">具身智能 · 精选</span>
+      <h3><a href="https://aihot.news/items/gmbsi2teefdno16j5cz29bezn" target="_blank">Skild AI 发布 FlowDPG：机器人用 RL 后训练从真实经验持续改进</a></h3>
+      <div class="desc">Skild AI 发布 <b>FlowDPG</b>，面向流匹配策略的强化学习方法，让机器人从真实操作经验改进策略，<b>无需 DAgger 人工纠偏数据</b>。机器人把执行经验变成可靠性的关键一步。</div>
+      <div class="meta"><span>Skild AI</span><span class="dot"></span><span>12-09 08:00</span><a class="src-link" href="https://www.skild.ai/blogs/self-improvement-physical-world" target="_blank">原文</a></div>
+    </div>
+
+    <div class="card">
+      <span class="rank">16</span>
+      <span class="cat embody">具身智能 · 精选</span>
+      <h3><a href="https://aihot.news/items/za17kiaftocbs0wl194xy35pd" target="_blank">World Labs 发布 Atlas：自回归视角合成统一 3D 重建与生成</a></h3>
+      <div class="desc">World Labs 发布 <b>Atlas</b> 技术报告：14B 参数自回归扩散模型，通过视角合成统一 3D 重建与生成，逐帧生成并以所有先前帧为条件，原生上下文 128 帧、1280×720，是空间智能底座的重要进展。</div>
+      <div class="meta"><span>World Labs</span><span class="dot"></span><span>12-08 08:00</span><a class="src-link" href="https://worldlabs.ai/blog/atlas-paper" target="_blank">原文</a></div>
+    </div>
+
+    <div class="card">
+      <span class="rank">17</span>
+      <span class="cat embody">具身智能</span>
+      <h3><a href="https://aihot.news/items/zyhwgljgihq4k4bl9v5kd20e9" target="_blank">World Mechanics 获 3000 万美元融资，用可解释性透视机器人 AI</a></h3>
+      <div class="desc">前 Meta AI 研究员 Sonia Joseph 创办的 World Mechanics 亮相，<b>a16z 领投 3000 万美元 pre-seed</b>，把大语言模型的可解释性研究应用于控制机器人的物理 AI。<span class="tag-nfs">未进精选</span></div>
+      <div class="meta"><span>TechCrunch</span><span class="dot"></span><span>12-10 05:17</span><a class="src-link" href="https://techcrunch.com/2026/12/09/world-mechanics-launches-with-30-million-to-peer-inside-the-ai-that-powers-robots/" target="_blank">原文</a></div>
+    </div>
+
+    <div class="card">
+      <span class="rank">18</span>
+      <span class="cat embody">具身智能</span>
+      <h3><a href="https://aihot.news/items/nygxxoge893p0egaq1czzm9z4" target="_blank">机器人的 ChatGPT 时刻会先出现在中国吗？</a></h3>
+      <div class="desc">中国具身智能热潮分析：2026 上半年投资 <b>93.5 亿元</b>（322 笔，同比增五倍），全球人形机器人出货约 19,100 台、中国厂商占 <b>97%</b>。但 55.5% 已披露合同流向高校科研，人形机器人日租金跌超八成。<span class="tag-nfs">未进精选</span></div>
+      <div class="meta"><span>Recode China AI</span><span class="dot"></span><span>12-07 21:10</span><a class="src-link" href="https://www.recodechinaai.com/p/will-robotics-chatgpt-moment-come" target="_blank">原文</a></div>
+    </div>
+
+    <div class="card">
+      <span class="rank">19</span>
+      <span class="cat embody">具身智能</span>
+      <h3><a href="https://aihot.news/items/f0q0qbo9ybu330wx2ngib6njb" target="_blank">NVIDIA 在 NeurIPS 开放 Nemotron-Labs-Sigma、GR00T 2 等模型与工具</a></h3>
+      <div class="desc">NVIDIA 集中开放多款模型与工具：14B 的 Nemotron-Cascade 编码超 DeepSeek-R1-0528、8B 扩散式文本模型 Nemotron-Labs-Sigma 每步可写超 16 token，含机器人 <b>GR00T 2</b> 相关开放。<span class="tag-nfs">未进精选</span></div>
+      <div class="meta"><span>NVIDIA Blog</span><span class="dot"></span><span>12-08 06:09</span><a class="src-link" href="https://blogs.nvidia.com/blog/neurips-open-models-research/" target="_blank">原文</a></div>
+    </div>
+
+    <div class="card">
+      <span class="rank">20</span>
+      <span class="cat embody">具身智能</span>
+      <h3><a href="https://aihot.news/items/dkcn21py7fowx9fcu7elnyfor" target="_blank">Ai2 开源 Molmo 3：视觉语言模型带来 3D 理解与空间定位</a></h3>
+      <div class="desc">Ai2 发布开放权重/数据/代码的 VLM 家族 Molmo 3（4B、8B），把场景几何理解、3D 定位与空间和具身推理结合，是开放模型在 3D 空间理解上的重要标杆。</div>
+      <div class="meta"><span>Allen AI</span><span class="dot"></span><span>12-03 16:00</span><a class="src-link" href="https://allenai.org/blog/molmo3" target="_blank">原文</a></div>
+    </div>
+
+  </div>
+
+  <div class="legend">
+    <span><i class="lg-dot" style="background:var(--accent)"></i>AI Coding</span>
+    <span><i class="lg-dot" style="background:var(--pink)"></i>具身智能</span>
+    <span><i class="lg-dot" style="background:var(--gold)"></i>行业</span>
+    <span><i class="lg-dot" style="background:var(--green)"></i>产品/模型</span>
+    <span><i class="lg-dot" style="background:#a795ff"></i>论文</span>
+    <span style="color:#ffb86b">「未进精选」= 全量池补充</span>
+  </div>
+
+  <footer>数据来源：AIHOT（aihot.news）· 过去 24 小时 · 由小虾米自动生成 · 2026-12-10</footer>
+</div>
+</body>
+</html>

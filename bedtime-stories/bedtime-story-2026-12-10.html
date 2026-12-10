@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小炊烟的蛾眉月 — 儿童睡前故事</title>
+<style>
+  :root {
+    --bg1: #0e0f26;
+    --bg2: #1c1f4a;
+    --bg3: #232a5c;
+    --card: rgba(30, 34, 74, 0.78);
+    --text: #f0ecdd;
+    --sub: #a3a8d0;
+    --accent: #7ec8e3;
+    --silver: #cfd8e8;
+    --note: #f5d76e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 55%, var(--bg3) 100%);
+    color: var(--text);
+    font: 17px/1.9 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+
+  .star { position: absolute; border-radius: 50%; background: #fff; animation: twinkle 4s ease-in-out infinite; }
+  @keyframes twinkle { 0%,100% { opacity: 0.9; transform: scale(1);} 50% { opacity: 0.3; transform: scale(0.8);} }
+
+  .meteor {
+    position: absolute; width: 110px; height: 2px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.9), transparent);
+    border-radius: 2px; transform: rotate(-32deg);
+    animation: shoot 9s linear infinite;
+  }
+  @keyframes shoot {
+    0% { transform: translate(0,0) rotate(-32deg); opacity: 0; }
+    8% { opacity: 1; }
+    30% { transform: translate(340px, 215px) rotate(-32deg); opacity: 0; }
+    100% { transform: translate(340px, 215px) rotate(-32deg); opacity: 0; }
+  }
+
+  /* 冬夜雪花粒子 */
+  .snow {
+    position: absolute; width: 4px; height: 4px; border-radius: 50%;
+    background: rgba(255,255,255,0.7);
+    animation: snowfall 14s ease-in-out infinite;
+  }
+  @keyframes snowfall {
+    0%   { transform: translate(0, -20px); opacity: 0; }
+    10%  { opacity: 0.6; }
+    50%  { transform: translate(18px, 120px); opacity: 0.5; }
+    90%  { opacity: 0.3; }
+    100% { transform: translate(35px, 260px); opacity: 0; }
+  }
+
+  .moon {
+    position: absolute; top: 6%; right: 10%;
+    z-index: 0; pointer-events: none;
+  }
+  .moon svg { display: block; }
+
+  .wrap { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; padding: 34px 20px 50px; }
+
+  .header { text-align: center; margin-bottom: 24px; }
+  .header h1 {
+    font-size: clamp(28px, 6vw, 42px); font-weight: 700;
+    color: var(--silver); letter-spacing: 0.06em;
+    text-shadow: 0 0 32px rgba(207, 216, 232, 0.35);
+  }
+  .meta { color: var(--sub); font-size: 14px; margin-top: 10px; letter-spacing: 0.12em; }
+
+  .poster { text-align: center; margin: 20px 0 26px; }
+  .poster svg {
+    width: min(300px, 78vw); height: auto;
+    filter: drop-shadow(0 12px 34px rgba(0,0,0,0.5));
+    border-radius: 16px;
+  }
+
+  .info-bar { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 26px; }
+  .info-item {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 13px 8px; text-align: center;
+  }
+  .info-label { font-size: 12px; color: var(--sub); margin-bottom: 5px; letter-spacing: 0.1em; }
+  .info-value { font-size: 15px; font-weight: 500; }
+
+  .story-card {
+    background: var(--card); border: 1px solid rgba(126, 200, 227, 0.14);
+    border-radius: 20px; padding: 28px 24px; margin-bottom: 18px;
+    backdrop-filter: blur(6px); box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  }
+  .story-card h2 {
+    font-size: 18px; color: var(--accent); margin-bottom: 16px; letter-spacing: 0.1em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .story-card h2::before {
+    content: ""; width: 4px; height: 18px; background: var(--accent); border-radius: 2px;
+  }
+  .story-card p { margin-bottom: 14px; text-indent: 2em; }
+  .story-card p:last-child { margin-bottom: 0; }
+
+  .goodnight {
+    margin-top: 8px; padding: 16px 18px; text-align: center;
+    background: rgba(126, 200, 227, 0.1); border: 1px dashed rgba(126, 200, 227, 0.4);
+    border-radius: 14px; color: #d8ecf5; font-size: 16px; letter-spacing: 0.04em;
+  }
+  .goodnight p { text-indent: 0; margin: 0; }
+
+  .moral { color: var(--sub); font-size: 15px; }
+  .moral p { text-indent: 0; text-align: center; font-style: italic; }
+
+  .footer { text-align: center; margin-top: 30px; color: var(--sub); font-size: 12px; opacity: 0.7; }
+
+  @media (max-width: 480px) {
+    .wrap { padding: 24px 14px 38px; }
+    .story-card { padding: 20px 16px; }
+    .info-bar { grid-template-columns: repeat(2,1fr); }
+    body { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sky">
+  <span class="star" style="top:7%; left:14%; width:3px; height:3px;"></span>
+  <span class="star" style="top:13%; left:76%; width:2px; height:2px; animation-delay:1s;"></span>
+  <span class="star" style="top:22%; left:52%; width:2.5px; height:2.5px; animation-delay:2s;"></span>
+  <span class="star" style="top:9%; left:40%; width:2px; height:2px; animation-delay:0.5s;"></span>
+  <span class="star" style="top:28%; left:86%; width:3px; height:3px; animation-delay:1.6s;"></span>
+  <span class="star" style="top:31%; left:24%; width:2px; height:2px; animation-delay:2.4s;"></span>
+  <div class="meteor" style="top:9%; left:54%;"></div>
+  <!-- 蛾眉月（waxing_crescent，illumination 0.05，右侧极细弯钩） -->
+  <div class="moon">
+    <svg width="120" height="120" viewBox="0 0 120 120">
+      <defs><clipPath id="bgMoonClip"><circle cx="60" cy="60" r="38"/></clipPath></defs>
+      <!-- 月晕 -->
+      <circle cx="60" cy="60" r="48" fill="#7ec8e3" opacity="0.06"/>
+      <circle cx="60" cy="60" r="42" fill="#7ec8e3" opacity="0.08"/>
+      <!-- 亮盘 -->
+      <circle cx="60" cy="60" r="38" fill="#e8ecf5" opacity="0.95"/>
+      <!-- 暗圆偏移0.3r=11.4，放在左侧，留右侧极细弯钩亮（蛾眉月） -->
+      <circle cx="48.6" cy="60" r="38" fill="#0e0f26" clip-path="url(#bgMoonClip)"/>
+    </svg>
+  </div>
+  <!-- 冬夜雪花粒子 -->
+  <span class="snow" style="top:5%; left:18%; animation-delay:0s;"></span>
+  <span class="snow" style="top:15%; left:62%; animation-delay:3s; width:3px; height:3px;"></span>
+  <span class="snow" style="top:8%; left:38%; animation-delay:6s; width:3px; height:3px;"></span>
+  <span class="snow" style="top:20%; left:80%; animation-delay:4.5s;"></span>
+  <span class="snow" style="top:12%; left:50%; animation-delay:8s; width:3px; height:3px;"></span>
+</div>
+
+<div class="wrap">
+  <header class="header">
+    <h1>小炊烟的蛾眉月</h1>
+    <p class="meta">🌒 冬夜里最细的一缕温柔 · 3-8 岁睡前故事</p>
+  </header>
+
+  <div class="poster">
+    <svg viewBox="0 0 300 440" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0e0f26"/>
+          <stop offset="45%" stop-color="#1c1f4a"/>
+          <stop offset="100%" stop-color="#232a5c"/>
+        </linearGradient>
+        <clipPath id="posterMoonClip"><circle cx="232" cy="52" r="20"/></clipPath>
+        <radialGradient id="windowGlow" cx="0.5" cy="0.5" r="0.6">
+          <stop offset="0%" stop-color="#f5d76e" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#f5d76e" stop-opacity="0.3"/>
+        </radialGradient>
+      </defs>
+
+      <!-- 天空背景 -->
+      <rect width="300" height="440" fill="url(#skyGrad)" rx="16"/>
+
+      <!-- 星星 -->
+      <circle cx="35" cy="28" r="1.5" fill="#fff" opacity="0.9"/>
+      <circle cx="78" cy="48" r="1" fill="#fff" opacity="0.7"/>
+      <circle cx="115" cy="22" r="1.2" fill="#fff" opacity="0.8"/>
+      <circle cx="168" cy="42" r="1" fill="#fff" opacity="0.65"/>
+      <circle cx="200" cy="20" r="1.3" fill="#fff" opacity="0.85"/>
+      <circle cx="265" cy="28" r="1" fill="#fff" opacity="0.7"/>
+      <circle cx="145" cy="68" r="0.8" fill="#fff" opacity="0.5"/>
+      <circle cx="55" cy="65" r="0.9" fill="#fff" opacity="0.55"/>
+
+      <!-- 蛾眉月（与背景月亮形态一致：右侧极细弯钩） -->
+      <circle cx="232" cy="52" r="24" fill="#7ec8e3" opacity="0.05"/>
+      <circle cx="232" cy="52" r="20" fill="#e8ecf5" opacity="0.92"/>
+      <circle cx="226" cy="52" r="20" fill="#0e0f26" clip-path="url(#posterMoonClip)"/>
+
+      <!-- 雪地 -->
+      <path d="M0,385 Q75,368 150,378 Q225,366 300,382 L300,440 L0,440 Z" fill="#e8ecf5" opacity="0.07"/>
+      <path d="M0,395 Q80,382 150,388 Q220,380 300,392 L300,440 L0,440 Z" fill="#e8ecf5" opacity="0.05"/>
+
+      <!-- 远处的松树 -->
+      <path d="M45,360 L33,318 L42,318 L30,300 L39,300 L27,282 L48,282 L36,300 L45,300 L33,318 L42,318 L45,360 Z" fill="#15234a" opacity="0.85"/>
+      <path d="M255,360 L243,320 L252,320 L240,302 L249,302 L237,286 L258,286 L246,302 L255,302 L243,320 L252,320 L255,360 Z" fill="#15234a" opacity="0.85"/>
+
+      <!-- 小屋 -->
+      <!-- 屋身 -->
+      <rect x="108" y="298" width="84" height="72" fill="#262a54" rx="2"/>
+      <!-- 屋顶 -->
+      <path d="M96,300 L150,256 L204,300 Z" fill="#363a6a"/>
+      <!-- 屋顶积雪 -->
+      <path d="M96,300 L150,256 L204,300 Q180,297 150,295 Q120,297 96,300 Z" fill="#e8ecf5" opacity="0.18"/>
+      <!-- 烟囱 -->
+      <rect x="164" y="266" width="12" height="22" fill="#262a54"/>
+      <rect x="162" y="264" width="16" height="4" fill="#e8ecf5" opacity="0.2" rx="1"/>
+
+      <!-- 窗户（暖光） -->
+      <rect x="118" y="312" width="20" height="20" fill="url(#windowGlow)" rx="2"/>
+      <rect x="118" y="312" width="20" height="20" fill="none" stroke="#f5d76e" stroke-width="0.8" opacity="0.5" rx="2"/>
+      <line x1="128" y1="312" x2="128" y2="332" stroke="#f5d76e" stroke-width="0.5" opacity="0.4"/>
+      <line x1="118" y1="322" x2="138" y2="322" stroke="#f5d76e" stroke-width="0.5" opacity="0.4"/>
+
+      <rect x="162" y="312" width="20" height="20" fill="url(#windowGlow)" rx="2"/>
+      <rect x="162" y="312" width="20" height="20" fill="none" stroke="#f5d76e" stroke-width="0.8" opacity="0.5" rx="2"/>
+      <line x1="172" y1="312" x2="172" y2="332" stroke="#f5d76e" stroke-width="0.5" opacity="0.4"/>
+      <line x1="162" y1="322" x2="182" y2="322" stroke="#f5d76e" stroke-width="0.5" opacity="0.4"/>
+
+      <!-- 门 -->
+      <rect x="136" y="338" width="16" height="32" fill="#1a1d3e" rx="2"/>
+      <circle cx="148" cy="354" r="1" fill="#f5d76e" opacity="0.6"/>
+
+      <!-- 炊烟：从烟囱蜿蜒飘向月亮 -->
+      <path d="M170,266 Q162,248 172,232 Q184,216 168,200 Q152,184 166,166 Q180,148 172,128 Q166,108 180,92 Q192,78 184,62"
+            stroke="#a3a8d0" stroke-width="3.5" fill="none" opacity="0.35" stroke-linecap="round" stroke-dasharray="0"/>
+      <path d="M170,266 Q162,248 172,232 Q184,216 168,200 Q152,184 166,166 Q180,148 172,128 Q166,108 180,92 Q192,78 184,62"
+            stroke="#cfd8e8" stroke-width="1.5" fill="none" opacity="0.2" stroke-linecap="round"/>
+      <!-- 炊烟粒子 -->
+      <circle cx="172" cy="232" r="4" fill="#a3a8d0" opacity="0.2"/>
+      <circle cx="168" cy="200" r="5" fill="#a3a8d0" opacity="0.15"/>
+      <circle cx="172" cy="128" r="3.5" fill="#a3a8d0" opacity="0.18"/>
+      <circle cx="184" cy="62" r="3" fill="#a3a8d0" opacity="0.22"/>
+
+      <!-- 底部标题 -->
+      <text x="150" y="422" text-anchor="middle" fill="#cfd8e8" font-size="15" font-family="-apple-system, PingFang SC, sans-serif" letter-spacing="3" opacity="0.9">小炊烟的蛾眉月</text>
+    </svg>
+  </div>
+
+  <div class="info-bar">
+    <div class="info-item">
+      <div class="info-label">今日月相</div>
+      <div class="info-value">农历冬月初二 · 蛾眉月🌒</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">主题</div>
+      <div class="info-value">微光陪伴 · 冬夜温柔</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">适合年龄</div>
+      <div class="info-value">3 - 8 岁</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">阅读时长</div>
+      <div class="info-value">约 5 分钟</div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <h2>故事正文</h2>
+    <p>冬月初二的夜里，村子里的小屋顶上，升起了一缕细细的炊烟。</p>
+    <p>炊烟是这家人灶膛里飘出来的，暖融融的，带着一点儿松柴的香味。它歪歪扭扭地往上爬，爬过屋脊，爬过烟囱口，爬到比屋檐还高的地方，才停下喘了口气。</p>
+    <p>"今晚的天空好干净呀。"炊烟抬头一看，星星像撒了一把碎米，一颗一颗亮晶晶的。可是月亮呢？炊烟找了半天，才在星星缝里发现一弯细细的、比眉毛还窄的小月牙儿。</p>
+    <p>"你在吗？"炊烟小声问。</p>
+    <p>"在呀。"月亮的声音比炊烟还细，"我是蛾眉月，才刚刚长出来两天，细细的一道弯钩，好多人抬头都找不到我呢。"</p>
+    <p>炊烟听了，心里有点儿心疼。它想：这么小的一弯月亮，孤零零挂在那么大的夜空里，一定很冷吧？</p>
+    <p>"我陪你待一会儿吧。"炊烟说。</p>
+    <p>可是风来了。风"呼——"地一吹，炊烟就被推得东倒西歪，怎么也直不起腰。它使劲往月亮那边够，够啊够，可总是差那么一点点。</p>
+    <p>星星们看见了，悄悄眨了眨眼。一颗最亮的小星星从天上滑下来，停在炊烟身边，轻轻托了它一下。</p>
+    <p>"加油呀，"小星星说，"你是最暖的那缕烟，月亮一定很想见到你。"</p>
+    <p>炊烟鼓起劲儿，借着小星星这一托，又往上飘了一截。这回，它终于够到了月亮旁边。</p>
+    <p>月亮看见炊烟，开心极了，细细的弯钩往上翘了翘，像弯起了一道小眉毛在笑。</p>
+    <p>"谢谢你来看我，"月亮说，"虽然我又小又细，但我知道，只要一点点光亮，也能给抬头的人指一个方向。"</p>
+    <p>炊烟在月亮旁边绕了一个软软的小圈儿，像给它围了一条灰蓝色的围脖。月亮不冷了，炊烟也安心了。它慢慢地散开，变成一片薄薄的云，盖在小村庄的头顶上，把月亮和星星都暖在了怀里。</p>
+    <p>村里的小孩子翻了个身，梦见天上有弯弯的月亮在对他笑。</p>
+  </div>
+
+  <div class="story-card moral">
+    <h2>藏在故事里的话</h2>
+    <p>一点点微光也是光，一点点陪伴就是整个暖。🌙</p>
+  </div>
+
+  <div class="story-card goodnight">
+    <p>晚安，小宝贝。小炊烟说，你今天也是个好孩子，该做一个甜甜的梦了。🌒</p>
+  </div>
+
+  <footer class="footer">
+    <em>2026年12月10日 · 儿童睡前故事 · 由小虾米温柔生成</em>
+  </footer>
+</div>
+
+</body>
+</html>
