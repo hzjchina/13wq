@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 情报日报 · 2026-12-12</title>
+<style>
+  :root{
+    --bg:#05070d;
+    --bg2:#0a0f1c;
+    --card:#0d1424;
+    --card2:#111a2e;
+    --line:rgba(80,140,255,.18);
+    --line2:rgba(120,180,255,.08);
+    --txt:#dbe6ff;
+    --txt-dim:#8fa3c4;
+    --txt-weak:#5c6f8f;
+    --cyan:#38e1ff;
+    --blue:#4d8dff;
+    --purple:#a06bff;
+    --green:#37f0b0;
+    --amber:#ffb84d;
+    --red:#ff5d7a;
+    --grad:linear-gradient(135deg,#38e1ff 0%,#4d8dff 45%,#a06bff 100%);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(77,141,255,.16), transparent 60%),
+      radial-gradient(1000px 500px at 85% 0%, rgba(160,107,255,.14), transparent 55%),
+      radial-gradient(800px 500px at 50% 110%, rgba(56,225,255,.10), transparent 55%),
+      var(--bg);
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+  /* 网格线 */
+  body::before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      linear-gradient(rgba(80,140,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(80,140,255,.05) 1px, transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(ellipse at 50% 0%, #000 30%, transparent 78%);
+    -webkit-mask-image:radial-gradient(ellipse at 50% 0%, #000 30%, transparent 78%);
+  }
+  .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:48px 24px 72px;}
+
+  /* 头部 */
+  header{text-align:center;margin-bottom:40px;}
+  .badge{
+    display:inline-block;font-size:12px;letter-spacing:.14em;color:var(--cyan);
+    border:1px solid var(--line);background:rgba(56,225,255,.06);
+    padding:6px 14px;border-radius:999px;margin-bottom:20px;
+  }
+  h1{
+    font-size:clamp(28px,5vw,46px);font-weight:800;letter-spacing:.02em;line-height:1.2;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .sub{margin-top:12px;color:var(--txt-dim);font-size:14px;letter-spacing:.03em;}
+  .meta{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .chip{
+    font-size:12px;color:var(--txt-dim);padding:5px 12px;border-radius:8px;
+    border:1px solid var(--line2);background:rgba(255,255,255,.02);
+  }
+  .chip b{color:var(--txt);font-weight:600;}
+
+  /* 分区标题 */
+  .section{margin-top:52px;}
+  .section-head{display:flex;align-items:center;gap:12px;margin-bottom:22px;}
+  .section-head .dot{width:10px;height:10px;border-radius:3px;background:var(--grad);box-shadow:0 0 14px var(--blue);}
+  .section-head h2{font-size:20px;font-weight:700;letter-spacing:.02em;}
+  .section-head .tag{
+    font-size:11px;color:var(--txt-dim);padding:3px 10px;border-radius:6px;
+    border:1px solid var(--line2);background:rgba(255,255,255,.02);
+  }
+  .section-head .tag.warn{color:var(--amber);border-color:rgba(255,184,77,.3);background:rgba(255,184,77,.07);}
+
+  /* 卡片网格 */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;}
+  .card{
+    position:relative;background:linear-gradient(180deg,var(--card),var(--bg2));
+    border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;
+    overflow:hidden;transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(120,180,255,.4);
+    box-shadow:0 12px 40px -12px rgba(56,140,255,.35);
+  }
+  .card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:2px;
+    background:var(--grad);opacity:.55;
+  }
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px;}
+  .rank{
+    font-size:22px;font-weight:800;line-height:1;flex-shrink:0;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .rank.top3{text-shadow:none;}
+  .card .cat{
+    font-size:11px;padding:3px 9px;border-radius:6px;flex-shrink:0;white-space:nowrap;
+    border:1px solid;font-weight:600;
+  }
+  .cat.ai{color:var(--cyan);border-color:rgba(56,225,255,.35);background:rgba(56,225,255,.08);}
+  .cat.emb{color:var(--green);border-color:rgba(55,240,176,.35);background:rgba(55,240,176,.08);}
+  .cat.ind{color:var(--purple);border-color:rgba(160,107,255,.35);background:rgba(160,107,255,.08);}
+  .cat.sec{color:var(--red);border-color:rgba(255,93,122,.35);background:rgba(255,93,122,.08);}
+  .card h3{font-size:15.5px;font-weight:700;line-height:1.45;margin-bottom:10px;}
+  .card h3 a{color:var(--txt);text-decoration:none;}
+  .card h3 a:hover{color:var(--cyan);}
+  .desc{font-size:13px;line-height:1.7;color:var(--txt-dim);flex:1;}
+  .reason{
+    margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--txt-weak);
+    padding:10px 12px;border-radius:9px;background:rgba(255,255,255,.025);
+    border-left:2px solid var(--line);
+  }
+  .reason b{color:var(--txt-dim);}
+  .src{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+  .src .from{font-size:11.5px;color:var(--txt-weak);}
+  .src .time{font-size:11px;color:var(--txt-weak);font-variant-numeric:tabular-nums;}
+  .flag{
+    font-size:10.5px;color:var(--amber);padding:2px 7px;border-radius:5px;
+    border:1px solid rgba(255,184,77,.3);background:rgba(255,184,77,.06);
+  }
+
+  footer{
+    margin-top:64px;text-align:center;color:var(--txt-weak);font-size:12px;line-height:1.8;
+    border-top:1px solid var(--line2);padding-top:24px;
+  }
+  footer .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:600;}
+
+  @media(max-width:640px){
+    .wrap{padding:32px 16px 56px;}
+    .grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">AI INTELLIGENCE DAILY · 2026-12-12</div>
+    <h1>AI 情报日报</h1>
+    <p class="sub">当日 AI 圈大事件 · 侧重 AI Coding 与具身智能</p>
+    <div class="meta">
+      <span class="chip">数据源 <b>AI HOT</b>（过去 24 小时）</span>
+      <span class="chip">收录 <b>20 条</b></span>
+      <span class="chip">生成时间 <b>2026-12-12 22:19</b></span>
+    </div>
+  </header>
+
+  <!-- AI Coding 主线 -->
+  <div class="section">
+    <div class="section-head">
+      <span class="dot"></span>
+      <h2>AI Coding 与智能体</h2>
+      <span class="tag">14 条 · 精选池</span>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-top"><span class="rank">1</span><span class="cat ai">AI Coding</span></div>
+        <h3><a href="https://aihot.news/items/zvkv52vzc923gbdhfjmmabp83" target="_blank" rel="noopener">OpenAI 发布 GPT-6.3 Astra：单任务成本大降，新增 24 小时持久推理与原生音视频</a></h3>
+        <p class="desc">OpenAI 成立 11 周年当天发布旗舰模型 GPT-6.3 Astra，定位编码、专业工作与设计。API 定价与 6.2 持平但速度提升约 25%，新增最长 24 小时持久推理、原生音视频理解，多档订阅用量增至 3 倍。</p>
+        <div class="reason"><b>关注理由：</b>当日最重磅模型更新，编码定位 + 持久模式直接改写 AI coding 工作流，多项基准领先同期前沿模型。</div>
+        <div class="src"><span class="from">Latent Space</span><span class="time">12-12 12:30</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="rank">2</span><span class="cat ai">AI Coding</span></div>
+        <h3><a href="https://aihot.news/items/ijrofyu8r934qmeocy5r371aq" target="_blank" rel="noopener">OpenAI 为 Codex 与 API 推出持久模式，可不间断执行长时任务</a></h3>
+        <p class="desc">Codex 与 API 新增 persistent mode，可设截止时间或让模型不间断工作到任务完成。官方用例包括迁移大型代码库、模拟数千种用户使用场景，承接原本需通宵反复 prompt 的项目，无需 /goal。</p>
+        <div class="reason"><b>关注理由：</b>长时任务无需人工续 prompt，是 AI coding 从「交互式」迈向「自主长跑」的关键一步。</div>
+        <div class="src"><span class="from">OpenAI Developers</span><span class="time">12-12 03:15</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="rank">3</span><span class="cat ai">AI Coding</span></div>
+        <h3><a href="https://aihot.news/items/wh2o9rnwu6cwffg9pmlw568nk" target="_blank" rel="noopener">Anthropic 演示 Claude 后台 computer use：桌面应用后台工作不打扰前台</a></h3>
+        <p class="desc">Advent of Claude 2026 第 11 天，Claude 可在 macOS 15+ 上于后台窗口操作桌面应用，不干扰前台指针键盘，接触每个新应用前先征询用户同意。</p>
+        <div class="reason"><b>关注理由：</b>Agent 从「终端/浏览器」扩展到「真实桌面 GUI」，是 computer use 落地生产力的重要形态。</div>
+        <div class="src"><span class="from">Ado Kukic（Anthropic）</span><span class="time">12-12 04:00</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="rank">4</span><span class="cat ai">AI Coding</span></div>
+        <h3><a href="https://aihot.news/items/iyvpsavu7ei1gk00zwr297h7x" target="_blank" rel="noopener">AMD MOAT 项目用 AI 编码智能体完成 127 个 CUDA→ROCm 移植</a></h3>
+        <p class="desc">AMD 复盘 MOAT（自动化迁移编排），用 Claude Code / Codex 等编码智能体驱动 CUDA→HIP 移植，截至 11 月 30 日完成 127 个移植，向上游提交 119 个 PR、合并 38 个，并公开可复用的 moat-cuda-to-rocm 技能。</p>
+        <div class="reason"><b>关注理由：</b>大规模真实代码迁移的落地案例，证明编码智能体在异构计算移植上的工程价值。</div>
+        <div class="src"><span class="from">AMD ROCm Blog</span><span class="time">12-11 08:00</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="rank">5</span><span class="cat ai">AI Coding</span></div>
+        <h3><a href="https://aihot.news/items/hgjxjp042aoe5ymopprwcytv1" target="_blank" rel="noopener">Claude Code 内置 computer-use MCP 服务器：开启与工具调用顺序</a></h3>
+        <p class="desc">Claude Code 内置一个默认关闭的 computer-use MCP 服务器，运行 /mcp 启用并授权辅助功能与屏幕录制。工具调用顺序为：MCP server 优先 → Bash → Chrome → 最后才屏幕操作。</p>
+        <div class="reason"><b>关注理由：</b>官方说明工具优先级与开启方式，帮助开发者合理配置 Claude Code 的 GUI 自动化能力。</div>
+        <div class="src"><span class="from">Ado Kukic（Anthropic）</span><span class="time">12-12 03:00</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="rank">6</span><span class="cat ai">AI Coding</span></div>
+        <h3><a href="https://aihot.news/items/r7fvv9qzg0g94mzh7n2cxmmjx" target="_blank" rel="noopener">GPT-6.3 Astra 上线 OpenRouter，Terminal-Bench 67.3%、代码迁移 89.6%</a></h3>
+        <p class="desc">OpenRouter 上线 GPT-6.3 Astra，速度较 6.2 快 25%。官方报告 Terminal-Bench 4.1 得分 67.3%（高于 Gemini 4 Neon、Claude Fable 5.2），Vals Code Migration 达 89.6% 新高。</p>
+        <div class="reason"><b>关注理由：</b>给出可量化的编码基准分数，便于开发者评估是否切换模型。</div>
+        <div class="src"><span class="from">OpenRouter</span><span class="time">12-12 03:18</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="rank">7</span><span class="cat ai">AI Coding</span></div>
+        <h3><a href="https://aihot.news/items/mz54uur4c8h4i2f5qi6j6zn5d" target="_blank" rel="noopener">OpenAI 官方：GPT-6.3 Astra 每任务成本约为 Fable 的十分之一</a></h3>
+        <p class="desc">OpenAI 官网发布 GPT-6.3 Astra，面向编码、视觉设计与专业工程，Terminal-Bench 4.1 得分高于 Gemini 4 Neon 与 Claude Fable 5.2，每任务成本约为 Fable 的 1/10。</p>
+        <div class="reason"><b>关注理由：</b>「性能领先 + 成本 1/10」的组合可能重塑编码模型的性价比选型。</div>
+        <div class="src"><span class="from">OpenAI</span><span class="time">12-12 03:00</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="rank">8</span><span class="cat ai">AI Coding</span></div>
+        <h3><a href="https://aihot.news/items/re03nlhbtsufdsbsxm12854u8" target="_blank" rel="noopener">Anthropic 研究：219 组情景推演 2028 年 AI 能力增速或翻倍，AECI 超 300</a></h3>
+        <p class="desc">Anthropic 与经济学家合作，用研究投入、想法变难、自动化、弱链四通道模型推演能力加速，219 组情景显示 2028 年底 AECI 或超 300，对应完成软件任务时长从约一周跃升至 10 万年以上。</p>
+        <div class="reason"><b>关注理由：</b>量化推演 AI 能力加速的可持续性，直接影响 AI coding 的长期预期。</div>
+        <div class="src"><span class="from">Anthropic Research</span><span class="time">12-10</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="rank">9</span><span class="cat ai">AI Coding</span></div>
+        <h3><a href="https://aihot.news/items/vzn83235ldeqnp9bwwzvq7mld" target="_blank" rel="noopener">OpenRouter 教程：三模型协作生成落地页（Gemini 4 Neon + Nano Banana 3 + Fable 5.2）</a></h3>
+        <p class="desc">OpenRouter 演示通过 MCP 编排三个模型生成实体产品落地页：Gemini 4 Neon 做竞品研究与文案，Nano Banana 3 生成透明产品图，Claude Fable 5.2 负责设计与前端构建。</p>
+        <div class="reason"><b>关注理由：</b>可复用的多模型编排分工，展示「编码 + 设计 + 图像」组合的前端生产新范式。</div>
+        <div class="src"><span class="from">OpenRouter</span><span class="time">12-10 08:00</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="rank">10</span><span class="cat ai">AI Coding</span></div>
+        <h3><a href="https://aihot.news/items/cbntyjcnhbjj5174qxir719by" target="_blank" rel="noopener">Thinking Machines Lab 开源 Inkling 2 Mini Base 基础模型</a></h3>
+        <p class="desc">发布 Inkling 2 Mini 后训练之前的预训练基础检查点，权重以 Apache 2.0 许可在 Hugging Face 开放，可采样或做 LoRA 微调，供研究者做角色训练与后训练实验。</p>
+        <div class="reason"><b>关注理由：</b>开源编码模型生态的重要补充，开放 Base 权重降低研究门槛。</div>
+        <div class="src"><span class="from">Thinking Machines Lab</span><span class="time">12-11 15:00</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="rank">11</span><span class="cat ai">AI Coding</span></div>
+        <h3><a href="https://aihot.news/items/l838nwkh4c0nd0x9o15ws8vl4" target="_blank" rel="noopener">作者为 GPT-6.3 Astra 持久模式手搓「自我打分」提示语</a></h3>
+        <p class="desc">作者为 Persistent Mode 编写提示词，要求模型开工前确认红线/及格线/止损线，进入自我打回循环，逐项核查未通过就改到通过，最终按成品、自检证据、待复核事项三部分交卷。</p>
+        <div class="reason"><b>关注理由：</b>把自我打分、返工止损写成可复用流程，为长时自主 coding 提供工程化提示词模板。</div>
+        <div class="src"><span class="from">卡尔的 AI 沃茨</span><span class="time">12-12 11:26</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="rank">12</span><span class="cat ai">AI Coding</span></div>
+        <h3><a href="https://aihot.news/items/ta7rvstzvsicvx64u69gu3054" target="_blank" rel="noopener">GPT-6.3 Astra 实测：105 万 Token 上下文、订阅用量提升 3 倍</a></h3>
+        <p class="desc">作者通宵实测新模型的 3D 视觉与持续模式，用清明上河图等案例展示长时间自主迭代效果。上下文窗口 105 万 Token，价格不变，生成速度提升 25%。</p>
+        <div class="reason"><b>关注理由：</b>真实体验验证 3D 视觉与持续模式的实际效果，供工程选型参考。</div>
+        <div class="src"><span class="from">数字生命卡兹克</span><span class="time">12-12 08:02</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="rank">13</span><span class="cat ai">AI Coding</span></div>
+        <h3><a href="https://aihot.news/items/osf1vxi7amwf5gh5h9njgwk2p" target="_blank" rel="noopener">GPT-6.3 Astra 上架 Arena，Agent Arena 真实长程任务评分将出炉</a></h3>
+        <p class="desc">GPT-6.3 Astra 进入 Agent Arena，通过全球数百万真实长程智能体任务评测，模型可调用网页搜索、文件系统与终端工具，用因果追踪方法按结果衡量表现。</p>
+        <div class="reason"><b>关注理由：</b>基于真实长程智能体任务的公开评测，是检验编码 Agent 能力的硬指标。</div>
+        <div class="src"><span class="from">Arena</span><span class="time">12-12 03:14</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="rank">14</span><span class="cat sec">安全</span></div>
+        <h3><a href="https://aihot.news/items/f3sc75a437naq0c3l7o6bdwh2" target="_blank" rel="noopener">PostHog 遭链式攻击，329 个第三方 AI 提供商密钥泄露</a></h3>
+        <p class="desc">12 月 6-8 日攻击者利用 MCP 服务器漏洞、SQL 注入与权限校验缺陷链式入侵 PostHog 内部系统，窃取 OpenAI/Anthropic/Google 等 AI 推理密钥共 329 个，查看 321 名客户姓名邮箱。</p>
+        <div class="reason"><b>关注理由：</b>直指 MCP 服务器与明文密钥风险，AI coding 工具链安全的一次典型反面案例。</div>
+        <div class="src"><span class="from">Hacker News / PostHog</span><span class="time">12-11</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 具身智能 -->
+  <div class="section">
+    <div class="section-head">
+      <span class="dot"></span>
+      <h2>具身智能</h2>
+      <span class="tag warn">6 条 · 未进精选（全量池补充）</span>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-top"><span class="rank">15</span><span class="cat emb">具身智能</span></div>
+        <h3><a href="https://aihot.news/items/ndki35dobxlmdb19uoka21xxj" target="_blank" rel="noopener">星海图发布 G0.7 世界动作模型：5 小时演示数据真机成功率 90%</a></h3>
+        <p class="desc">星海图 WAM G0.7 登陆 LEMO 双臂平台，用滑动窗口 KV cache 保留最长 5 分钟观测历史以持续跟踪折叠序列。仅 5 小时演示数据，真机成功率 90%、任务进度 95%；Fast 模式单张 RTX 5090 上每个动作块 60ms。</p>
+        <div class="reason"><b>关注理由：</b>「少样本演示 + 高成功率」的具身基础模型，中国厂商在操作智能上的领先信号。</div>
+        <div class="src"><span class="from">星海图 Galaxea</span><span class="time">12-10 22:00</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="rank">16</span><span class="cat emb">具身智能</span></div>
+        <h3><a href="https://aihot.news/items/v7vg05na8s61tukwvjvtihlzs" target="_blank" rel="noopener">Black Forest Labs 收购苏黎世机器人公司 mimic robotics，组建机器人部门</a></h3>
+        <p class="desc">Black Forest Labs 收购约 60 人的苏黎世机器人学习公司 mimic robotics，组建 Black Forest Labs Robotics 部门，团队超 175 人，苏黎世成为第三中心，FLUX-mimic 在实际部署与基准上已有进展。</p>
+        <div class="reason"><b>关注理由：</b>图像/视频生成巨头（FLUX 团队）向物理世界延伸，具身智能与生成模型的融合信号。</div>
+        <div class="src"><span class="from">Black Forest Labs</span><span class="time">12-10</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="rank">17</span><span class="cat emb">具身智能</span></div>
+        <h3><a href="https://aihot.news/items/gmbsi2teefdno16j5cz29bezn" target="_blank" rel="noopener">Skild AI 发布 FlowDPG：用 RL 后训练让机器人从真实操作中持续改进</a></h3>
+        <p class="desc">Skild AI 发布 FlowDPG，一种面向流匹配策略的强化学习方法，让机器人从真实操作经验中改进策略，无需 DAgger 人工纠偏数据，并给出真实任务成功率数据。</p>
+        <div class="reason"><b>关注理由：</b>摆脱人工纠偏数据的自学习路径，是机器人策略从「数据堆料」转向「经验自进化」的关键。</div>
+        <div class="src"><span class="from">Skild AI</span><span class="time">12-09 08:00</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="rank">18</span><span class="cat emb">具身智能</span></div>
+        <h3><a href="https://aihot.news/items/za17kiaftocbs0wl194xy35pd" target="_blank" rel="noopener">World Labs 发布 Atlas 技术报告：自回归视角合成统一 3D 重建与生成</a></h3>
+        <p class="desc">World Labs 发布 Atlas——14B 参数自回归扩散模型，通过视角合成统一 3D 重建与生成，逐帧生成并以所有先前帧为条件，原生上下文 128 帧、1280×720。</p>
+        <div class="reason"><b>关注理由：</b>世界模型核心能力（统一重建与生成），为机器人环境理解与仿真提供底层支撑。</div>
+        <div class="src"><span class="from">World Labs</span><span class="time">12-08 08:00</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="rank">19</span><span class="cat emb">具身智能</span></div>
+        <h3><a href="https://aihot.news/items/zyhwgljgihq4k4bl9v5kd20e9" target="_blank" rel="noopener">World Mechanics 获 3000 万美元 pre-seed，用可解释性透视机器人 AI</a></h3>
+        <p class="desc">前 Meta AI 研究员 Sonia Joseph 联合创办的 World Mechanics 亮相，将原本用于大语言模型的可解释性研究应用到控制机器人的物理 AI，获 a16z 领投、Radical Ventures 等参投的 3000 万美元 pre-seed。</p>
+        <div class="reason"><b>关注理由：</b>把 LLM 可解释性方法迁移到物理 AI，a16z 背书显示资本对「机器人可信」方向下注。</div>
+        <div class="src"><span class="from">TechCrunch</span><span class="time">12-10 05:17</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="rank">20</span><span class="cat emb">具身智能</span></div>
+        <h3><a href="https://aihot.news/items/f1famye8v96145ue6kamlg93o" target="_blank" rel="noopener">智元精灵 G2 在西门子德国工厂完成工业上料验证</a></h3>
+        <p class="desc">智元、均普智能与西门子三方在西门子德国安贝格工厂完成具身智能工业概念验证，机器人 I-Bot 2.0 本体为智元精灵 G2，实现继电器生产中连接器触片与塑料外壳两环节多 SKU 自动化，配备 3D 相机与激光雷达融合感知。</p>
+        <div class="reason"><b>关注理由：</b>中国具身智能企业出海落地欧洲顶级工厂的真实产线验证，商业化里程碑。</div>
+        <div class="src"><span class="from">AGIBOT 智元</span><span class="time">12-08 17:06</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div>数据来源：<span class="grad">AI HOT</span>（aihot.news）· 过去 24 小时精选池 + 全量池补充</div>
+    <div>「未进精选」标注的条目来自全量公开动态池，不代表 AIHOT 精选推荐</div>
+    <div>标题与摘要来自第三方信源，仅供资料参考，重要事实请回原文核对</div>
+    <div style="margin-top:8px;">🦐 小虾米 · 2026-12-12 生成</div>
+  </footer>
+</div>
+</body>
+</html>
