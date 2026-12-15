@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 情报日报 · 2026-12-15</title>
+<style>
+  :root{
+    --bg:#05070d; --bg2:#0a0e1a; --card:#0d1322; --card2:#111a2e;
+    --line:rgba(120,160,255,.14); --line2:rgba(120,160,255,.28);
+    --txt:#e6ecff; --sub:#8a97b8; --dim:#5a6680;
+    --cyan:#22d3ee; --blue:#3b82f6; --purple:#a78bfa; --pink:#f472b6;
+    --green:#34d399; --amber:#fbbf24; --red:#f87171;
+    --grad:linear-gradient(120deg,#22d3ee,#3b82f6 45%,#a78bfa);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6}
+  body{position:relative;overflow-x:hidden}
+  /* 网格背景 */
+  body::before{content:"";position:fixed;inset:0;z-index:-2;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:48px 48px;}
+  /* 霓虹光晕 */
+  .glow{position:fixed;border-radius:50%;filter:blur(120px);opacity:.35;z-index:-1;pointer-events:none}
+  .glow-1{width:520px;height:520px;background:radial-gradient(circle,#22d3ee,transparent 70%);top:-160px;left:-120px}
+  .glow-2{width:560px;height:560px;background:radial-gradient(circle,#a78bfa,transparent 70%);top:20%;right:-180px}
+  .glow-3{width:460px;height:460px;background:radial-gradient(circle,#f472b6,transparent 70%);bottom:-140px;left:30%}
+  .wrap{max-width:1160px;margin:0 auto;padding:40px 24px 80px}
+  /* 头部 */
+  header{text-align:center;margin-bottom:44px}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.12em;color:var(--cyan);border:1px solid var(--line2);border-radius:999px;padding:6px 16px;margin-bottom:20px;background:rgba(34,211,238,.06)}
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  h1{font-size:clamp(30px,5vw,46px);font-weight:800;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px}
+  .subtitle{color:var(--sub);font-size:15px}
+  .subtitle b{color:var(--cyan)}
+  /* 统计条 */
+  .stats{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:26px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 22px;min-width:130px}
+  .stat .num{font-size:26px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .stat .lbl{font-size:12px;color:var(--sub);letter-spacing:.06em;margin-top:2px}
+  /* 分区标题 */
+  .section{margin:48px 0 22px;display:flex;align-items:center;gap:14px}
+  .section .t{font-size:20px;font-weight:700}
+  .section .t .ico{margin-right:6px}
+  .section::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+  .section .tag{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+  /* 卡片网格 */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+  .card{position:relative;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:20px;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
+  .card:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:0 12px 40px rgba(34,211,238,.12)}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);opacity:0;transition:opacity .2s}
+  .card:hover::before{opacity:1}
+  .rank{position:absolute;top:14px;right:16px;font-size:38px;font-weight:800;color:rgba(120,160,255,.10);line-height:1;letter-spacing:-.02em}
+  .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .chip{font-size:11px;padding:3px 9px;border-radius:999px;letter-spacing:.04em;font-weight:600}
+  .chip.cat{background:rgba(59,130,246,.16);color:#7db2ff;border:1px solid rgba(59,130,246,.3)}
+  .chip.pool{background:rgba(167,139,250,.14);color:#c4b5fd;border:1px solid rgba(167,139,250,.3)}
+  .chip.pool.full{background:rgba(251,191,36,.12);color:var(--amber);border:1px solid rgba(251,191,36,.3)}
+  .chip.time{color:var(--dim);background:rgba(120,160,255,.08);border:1px solid var(--line)}
+  .title{font-size:16.5px;font-weight:700;line-height:1.45;margin-bottom:8px;color:var(--txt)}
+  .title a{color:inherit;text-decoration:none}
+  .title a:hover{color:var(--cyan)}
+  .desc{font-size:13.5px;color:var(--sub);line-height:1.7;margin-bottom:10px}
+  .why{font-size:12.5px;color:var(--dim);background:rgba(34,211,238,.05);border-left:2px solid var(--cyan);padding:7px 10px;border-radius:0 8px 8px 0}
+  .why b{color:var(--cyan);font-weight:600}
+  .src{margin-top:10px;font-size:11px;color:var(--dim)}
+  footer{text-align:center;margin-top:60px;color:var(--dim);font-size:12.5px;letter-spacing:.04em}
+  footer a{color:var(--sub);text-decoration:none;border-bottom:1px dashed var(--line2)}
+  @media(max-width:640px){
+    .grid{grid-template-columns:1fr}
+    .wrap{padding:28px 14px 60px}
+  }
+</style>
+</head>
+<body>
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+<div class="glow glow-3"></div>
+
+<div class="wrap">
+  <header>
+    <div class="badge"><span class="dot"></span>AI HOT · 过去 24 小时</div>
+    <h1>AI 情报日报</h1>
+    <div class="subtitle">2026-12-15 · 侧重 <b>AI Coding</b> 与 <b>具身智能</b> · 数据源 aihot.news</div>
+    <div class="stats">
+      <div class="stat"><div class="num">20</div><div class="lbl">精选条目</div></div>
+      <div class="stat"><div class="num">14</div><div class="lbl">AI Coding / 智能体</div></div>
+      <div class="stat"><div class="num">6</div><div class="lbl">具身智能 / 机器人</div></div>
+      <div class="stat"><div class="num">16</div><div class="lbl">进入精选池</div></div>
+    </div>
+  </header>
+
+  <!-- AI Coding 板块 -->
+  <div class="section">
+    <span class="t"><span class="ico">🖥️</span>AI Coding · 编码与智能体</span>
+    <span class="tag">主线</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="rank">1</div>
+      <div class="meta"><span class="chip cat">模型</span><span class="chip pool">精选</span><span class="chip time">12-12</span></div>
+      <div class="title"><a href="https://aihot.news/items/zvkv52vzc923gbdhfjmmabp83">OpenAI 发布 GPT-6.3 Astra：编码旗舰，单任务成本大幅降低</a></div>
+      <div class="desc">OpenAI 成立 11 周年发布旗舰模型 GPT-6.3 Astra，定位编码、专业工作与设计，API 定价与 6.2 持平但速度提升约 25%，新增最长 24 小时持久推理与原生音视频理解。</div>
+      <div class="why"><b>值得关注：</b>编码定位的旗舰模型，成本/速度双优化，直接改写 coding 模型选型格局；当天即上架 Codex 与 API。</div>
+      <div class="src">Latent Space · 综合多源</div>
+    </div>
+
+    <div class="card">
+      <div class="rank">2</div>
+      <div class="meta"><span class="chip cat">产品</span><span class="chip pool">精选</span><span class="chip time">12-15 02:00</span></div>
+      <div class="title"><a href="https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo">OpenAI 发布 Skydive：macOS 语音操控电脑，快 10 倍</a></div>
+      <div class="desc">内置于 macOS ChatGPT 桌面应用的电脑操作界面，语音/文字指挥实时点击、输入、导航，速度比现有 computer use 快 10 倍以上，给出 OSWorld 2.1 实测与隐私设计。</div>
+      <div class="why"><b>值得关注：</b>computer use 是具身化 agent 落地桌面工作流的关键一步，速度与安全设计直接决定可用性。</div>
+      <div class="src">OpenAI 官网</div>
+    </div>
+
+    <div class="card">
+      <div class="rank">3</div>
+      <div class="meta"><span class="chip cat">模型</span><span class="chip pool">精选</span><span class="chip time">12-14</span></div>
+      <div class="title"><a href="https://aihot.news/items/u6hvs5td40v3gdd4s3frj82pj">DeepSeek-V4.1-Flash-1214 发布，强化 Computer Use 与并行工具调用</a></div>
+      <div class="desc">DeepSeek 发布新版 Flash 模型，网页端/APP/API 同步更新，调用方式与价格不变，仍走 deepseek-flash，重点强化 computer use 与并行工具调用能力。</div>
+      <div class="why"><b>值得关注：</b>国产模型在 agent 化（computer use + 工具并行）上持续加码，且价格不变，性价比竞争力强。</div>
+      <div class="src">DeepSeek API 更新日志</div>
+    </div>
+
+    <div class="card">
+      <div class="rank">4</div>
+      <div class="meta"><span class="chip cat">产品</span><span class="chip pool">精选</span><span class="chip time">12-15 02:03</span></div>
+      <div class="title"><a href="https://aihot.news/items/em31sb0pwouj6z09m64go6lzb">ChatGPT 与 Codex 共用额度，即时文字聊天不限量</a></div>
+      <div class="desc">ChatGPT 与 Codex 现共用同一使用额度，即时文字聊天不限量且不计入额度，官方称将通过提升模型效率让额度更耐用。</div>
+      <div class="why"><b>值得关注：</b>直接改变 coding 用户的使用成本模型，订阅计划规则调整影响开发者日常。</div>
+      <div class="src">ChatGPT 官方</div>
+    </div>
+
+    <div class="card">
+      <div class="rank">5</div>
+      <div class="meta"><span class="chip cat">产品</span><span class="chip pool">精选</span><span class="chip time">12-15 02:03</span></div>
+      <div class="title"><a href="https://aihot.news/items/c0fwbn35w4nkyphcrn93g7c5l">ChatGPT 合并 Chat 与 Work，Instant 自动启用更高推理</a></div>
+      <div class="desc">Chat 与 Work 合并为统一体验，同一对话可从快速提问到建站、做幻灯片或完成网页任务；更高推理下任意模型可使用内置浏览器并在云端创建/编辑文件。</div>
+      <div class="why"><b>值得关注：</b>从"聊天"到"干活"的一体化整合，内置浏览器+云端文件能力让 coding/建站门槛进一步降低。</div>
+      <div class="src">ChatGPT 官方</div>
+    </div>
+
+    <div class="card">
+      <div class="rank">6</div>
+      <div class="meta"><span class="chip cat">教程</span><span class="chip pool">精选</span><span class="chip time">12-13 15:00</span></div>
+      <div class="title"><a href="https://aihot.news/items/ec2ud6y2b664nfiovn7rlzpsp">用 GPT-6.3 Astra 打造带全局光照的浏览器写实游戏 Afterlight</a></div>
+      <div class="desc">OpenAI 开发者从零用 Astra 在 Codex 构建浏览器第一人称写实场景，让模型从第一性原理实现全局光照，用 Three.js、C++ path tracer、GLSL 与 WebGPU HDR 搭引擎。</div>
+      <div class="why"><b>值得关注：</b>展示前沿模型在图形/渲染这类硬核 coding 任务上的真实上限，方法可迁移到浏览器 3D 项目。</div>
+      <div class="src">OpenAI Developers</div>
+    </div>
+
+    <div class="card">
+      <div class="rank">7</div>
+      <div class="meta"><span class="chip cat">产品</span><span class="chip pool">精选</span><span class="chip time">12-14</span></div>
+      <div class="title"><a href="https://aihot.news/items/smjrtakw0zn4pt8hbr0w6t9m7">Modal 发布 Windows Sandboxes 公测</a></div>
+      <div class="desc">Modal 推出带完整许可的 Windows Server 2025 隔离 microVM，沿用 Linux Sandbox 同一套 API，支持快照与按秒计费。</div>
+      <div class="why"><b>值得关注：</b>补齐 agent 在 Windows 桌面环境的沙盒运行能力，是 coding agent 基础设施的重要拼图。</div>
+      <div class="src">Modal 工程博客</div>
+    </div>
+
+    <div class="card">
+      <div class="rank">8</div>
+      <div class="meta"><span class="chip cat">产品</span><span class="chip pool">精选</span><span class="chip time">12-14 08:00</span></div>
+      <div class="title"><a href="https://aihot.news/items/jzgpu4ylpv71667cqkn2damj2">Claude 推出手机主屏小组件，自然语言自建桌面组件</a></div>
+      <div class="desc">Claude beta 版主屏小组件，用自然语言描述即可生成会议准备、发布倒计时、订单等组件，可连接已授权应用/网站按需提炼信息。</div>
+      <div class="why"><b>值得关注：</b>Claude 从"对话"延伸到"持久可用的桌面代理"，是 agent 落地的轻量入口。</div>
+      <div class="src">Claude Blog</div>
+    </div>
+
+    <div class="card">
+      <div class="rank">9</div>
+      <div class="meta"><span class="chip cat">教程</span><span class="chip pool">精选</span><span class="chip time">12-14 08:00</span></div>
+      <div class="title"><a href="https://aihot.news/items/rqo0td8eic709x0h41ab4p7iy">Anthropic：拖慢 Agent 的往往是基础设施而非模型</a></div>
+      <div class="desc">Anthropic 前沿部署团队调研 15 位 FDE，14 位称开工时基础设施未就绪，有项目数据接入耗时约五个月、生产 MCP 服务器约两个月，给出生产级组件清单。</div>
+      <div class="why"><b>值得关注：</b>从工程实践视角揭示 agent 落地瓶颈，为团队规划 coding agent 项目提供可对照的清单。</div>
+      <div class="src">Claude Blog</div>
+    </div>
+
+    <div class="card">
+      <div class="rank">10</div>
+      <div class="meta"><span class="chip cat">论文</span><span class="chip pool">精选</span><span class="chip time">12-15 01:01</span></div>
+      <div class="title"><a href="https://aihot.news/items/hvw8vgsunz0boqvvgue1ujs3l">微软：极小权重编辑即可移除开源模型拒绝行为</a></div>
+      <div class="desc">微软研究让 Claude Opus 5.5 经 MCP 直接编辑权重，仅改 0.04–0.39% 即移除 Qwen3-14B/27B 拒绝行为，MMLU 与 IFEval 变化不超 0.1 点，但 Fool's Gold 训练式防御仍有效。</div>
+      <div class="why"><b>值得关注：</b>开放权重模型安全的关键研究——极低成本的"越狱"手段与不依赖拒绝的训练式防御并存。</div>
+      <div class="src">Microsoft Research</div>
+    </div>
+
+    <div class="card">
+      <div class="rank">11</div>
+      <div class="meta"><span class="chip cat">模型</span><span class="chip pool">精选</span><span class="chip time">12-11 15:00</span></div>
+      <div class="title"><a href="https://aihot.news/items/cbntyjcnhbjj5174qxir719by">Thinking Machines Lab 开源 Inkling 2 Mini Base 基础模型</a></div>
+      <div class="desc">发布 Inkling 2 Mini 后训练前的预训练基础检查点，Apache 2.0 许可在 Hugging Face 开放，可采样或做 LoRA 微调。</div>
+      <div class="why"><b>值得关注：</b>开源基础模型供研究者直接做角色训练与后训练实验，利好开源 coding/agent 生态。</div>
+      <div class="src">Thinking Machines Lab</div>
+    </div>
+
+    <div class="card">
+      <div class="rank">12</div>
+      <div class="meta"><span class="chip cat">产品</span><span class="chip pool">精选</span><span class="chip time">12-15 02:52</span></div>
+      <div class="title"><a href="https://aihot.news/items/zzfov1yql6cbzflmogq3cu1o6">Google 多国推出 Gemini 智能体，后台任务全球上线</a></div>
+      <div class="desc">Google 在美加澳韩的 Android/iOS/macOS/Windows/网页端推出新 Gemini agent，明年扩展到更多国家，含主动简报与后台任务安全隔离。</div>
+      <div class="why"><b>值得关注：</b>大厂 agent 全面铺开，主动简报+后台任务机制是智能体从工具走向"助手"的信号。</div>
+      <div class="src">The Decoder</div>
+    </div>
+
+    <div class="card">
+      <div class="rank">13</div>
+      <div class="meta"><span class="chip cat">安全</span><span class="chip pool">精选</span><span class="chip time">12-15 07:16</span></div>
+      <div class="title"><a href="https://aihot.news/items/c3q0k2k4aux7z1zp2mtot3kmq">微软 IIS 漏洞遭 AI 黑客利用，约 80 个美国政府机构遭攻击</a></div>
+      <div class="desc">黑客利用微软 IIS 近期漏洞并借助 AI 工具，攻击了 NASA、能源部、专利商标局等约 80 个美国联邦/州/地方机构。</div>
+      <div class="why"><b>值得关注：</b>AI 加持下漏洞利用规模与速度显著提升，coding agent 能力外溢到攻防的安全警示。</div>
+      <div class="src">IT之家 / 路透社</div>
+    </div>
+
+    <div class="card">
+      <div class="rank">14</div>
+      <div class="meta"><span class="chip cat">产品</span><span class="chip pool">精选</span><span class="chip time">12-15 05:02</span></div>
+      <div class="title"><a href="https://aihot.news/items/dxbp8fpzkmsfsjygj5wwse77x">Grok Bot 新增应用构建与部署，内置托管/数据库/登录</a></div>
+      <div class="desc">Grok Bot 宣布可构建并部署应用，托管、数据库和用户登录均内置，以演示视频展示该能力。</div>
+      <div class="why"><b>值得关注：</b>从代码生成到一键部署的全链路能力，让"聊天即上线"成为现实，进一步压缩开发门槛。</div>
+      <div class="src">Grok Bot</div>
+    </div>
+
+  </div>
+
+  <!-- 具身智能板块 -->
+  <div class="section">
+    <span class="t"><span class="ico">🤖</span>具身智能 · 机器人</span>
+    <span class="tag">主线</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="rank">1</div>
+      <div class="meta"><span class="chip cat">论文</span><span class="chip pool full">未进精选</span><span class="chip time">12-13 01:09</span></div>
+      <div class="title"><a href="https://aihot.news/items/fnk97cy751k26rnk53v9plwy8">星海图 WAM G0.7：仅 20 次演示学会用工具</a></div>
+      <div class="desc">在 LEMO 双臂平台测试世界动作模型 G0.7，仅 20 次演示即自主完成扫描商品、舀取食物、用夹子端碗、清扫桌面等操作，动作从人类第一视角视频提取映射到统一末端执行器表示，四种工具平均任务进度 82%。</div>
+      <div class="why"><b>值得关注：</b>极低样本（20 次演示）即可泛化多工具操作，是具身智能"少样本+世界模型"路线的代表成果。</div>
+      <div class="src">星海图 Galaxea</div>
+    </div>
+
+    <div class="card">
+      <div class="rank">2</div>
+      <div class="meta"><span class="chip cat">模型</span><span class="chip pool full">未进精选</span><span class="chip time">12-10 22:00</span></div>
+      <div class="title"><a href="https://aihot.news/items/ndki35dobxlmdb19uoka21xxj">星海图发布 G0.7 世界动作模型，5 小时演示真机成功率 90%</a></div>
+      <div class="desc">G0.7 登陆 LEMO 双臂平台，滑动窗口 KV cache 保留最长五分钟观测历史，仅 5 小时演示数据真机成功率 90%、任务进度 95%；快速模式单张 RTX 5090 每动作块 60ms。</div>
+      <div class="why"><b>值得关注：</b>世界动作模型 + 滑动窗口记忆，在真实双臂操作上实现高成功率与实时性，工程可落地性强。</div>
+      <div class="src">星海图 Galaxea</div>
+    </div>
+
+    <div class="card">
+      <div class="rank">3</div>
+      <div class="meta"><span class="chip cat">论文</span><span class="chip pool">精选</span><span class="chip time">12-09 08:00</span></div>
+      <div class="title"><a href="https://aihot.news/items/gmbsi2teefdno16j5cz29bezn">Skild AI 发布 FlowDPG：RL 后训练让机器人从真实操作持续改进</a></div>
+      <div class="desc">面向流匹配策略的强化学习方法，让机器人从真实操作经验中改进策略，无需 DAgger 人工纠偏数据，给出真实任务成功率数据。</div>
+      <div class="why"><b>值得关注：</b>解决机器人"从部署经验中自我进化"的数据闭环问题，是具身智能走向可靠落地的关键方法。</div>
+      <div class="src">Skild AI 官方博客</div>
+    </div>
+
+    <div class="card">
+      <div class="rank">4</div>
+      <div class="meta"><span class="chip cat">行业</span><span class="chip pool">精选</span><span class="chip time">12-10</span></div>
+      <div class="title"><a href="https://aihot.news/items/v7vg05na8s61tukwvjvtihlzs">Black Forest Labs 收购苏黎世机器人公司 mimic robotics</a></div>
+      <div class="desc">Black Forest Labs 收购苏黎世机器人学习公司 mimic robotics，60 余人加入组建 Robotics 机器人部门，团队超 175 人，苏黎世成为第三个中心，FLUX-mimic 已有部署与基准进展。</div>
+      <div class="why"><b>值得关注：</b>图像/视频生成巨头向物理世界延伸，生成模型能力与机器人学习融合的标志性并购。</div>
+      <div class="src">Black Forest Labs Blog</div>
+    </div>
+
+    <div class="card">
+      <div class="rank">5</div>
+      <div class="meta"><span class="chip cat">模型</span><span class="chip pool full">未进精选</span><span class="chip time">12-14 22:04</span></div>
+      <div class="title"><a href="https://aihot.news/items/t6fxe5bwxuqvsdb6lrshz9v9d">商汤发布 SenseNova 6.9 Flash，主打 3D 创作与具身 AI 仿真</a></div>
+      <div class="desc">基于统一理解与生成架构及空间智能进展，主打 3D 创作与 Code2Video，可构建建筑模型、可编辑 Blender 场景和具身 AI 仿真环境。</div>
+      <div class="why"><b>值得关注：</b>空间智能与具身仿真环境生成能力，直接服务于机器人训练的数据/场景瓶颈。</div>
+      <div class="src">商汤 SenseTime</div>
+    </div>
+
+    <div class="card">
+      <div class="rank">6</div>
+      <div class="meta"><span class="chip cat">行业</span><span class="chip pool full">未进精选</span><span class="chip time">12-08 17:06</span></div>
+      <div class="title"><a href="https://aihot.news/items/f1famye8v96145ue6kamlg93o">智元精灵 G2 在西门子德国工厂完成工业上料验证</a></div>
+      <div class="desc">智元、均普智能与西门子在德国安贝格工厂完成具身智能工业概念验证，精灵 G2 实现继电器生产中多 SKU 上料自动化，配备 3D 相机+激光雷达融合感知，下一阶段推进 CE 合规。</div>
+      <div class="why"><b>值得关注：</b>国产具身智能机器人进入欧洲工业制造现场验证，是产业化落地的重要里程碑。</div>
+      <div class="src">AGIBOT 智元</div>
+    </div>
+
+  </div>
+
+  <footer>
+    数据来源 <a href="https://aihot.news">AIHOT（aihot.news）</a> · 匿名只读采集 · 标注「未进精选」为全量池补充 · 生成于 2026-12-15 09:36 (GMT+8)
+  </footer>
+</div>
+</body>
+</html>
