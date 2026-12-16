@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>猫鼠游戏</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --card: #1a1d24;
+    --card-2: #232733;
+    --text: #e6e8ee;
+    --muted: #9aa1b0;
+    --accent: #f5b942;
+    --accent-2: #4da3ff;
+    --line: #2c303c;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.85;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 60px;
+  }
+  .hero {
+    padding: 48px 24px 36px;
+    text-align: center;
+    background: linear-gradient(180deg, #1b2030 0%, var(--bg) 100%);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero .tag {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    padding: 4px 16px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .hero .sub {
+    color: var(--muted);
+    font-size: 16px;
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 22px;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 28px 0 8px;
+  }
+  .meta span {
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 6px 14px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .meta span b { color: var(--text); font-weight: 600; }
+  section {
+    margin-top: 40px;
+  }
+  h2 {
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding-left: 14px;
+    border-left: 4px solid var(--accent);
+  }
+  p { color: #c9ced9; margin-bottom: 14px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+  .card p:last-child { margin-bottom: 0; }
+  .hl-list {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+  }
+  .hl-list li {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .hl-list li b { color: var(--accent-2); }
+  .score {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .score div {
+    flex: 1;
+    min-width: 120px;
+    background: var(--card-2);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+  .score .num { font-size: 28px; font-weight: 700; color: var(--accent); }
+  .score .lbl { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .quote {
+    margin-top: 40px;
+    background: linear-gradient(135deg, #232735 0%, #1a1d24 100%);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 14px;
+    padding: 24px;
+    font-style: italic;
+    color: #d8dbe3;
+    font-size: 17px;
+  }
+  .foot {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 48px;
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .hero h1 { font-size: 30px; }
+    .meta span { font-size: 13px; }
+    h2 { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <span class="tag">公认经典 · 真人真事改编</span>
+    <h1>猫鼠游戏</h1>
+    <div class="sub">Catch Me If You Can · 2002</div>
+    <div class="meta">
+      <span>导演：<b>史蒂文·斯皮尔伯格</b></span>
+      <span>主演：<b>莱昂纳多·迪卡普里奥 / 汤姆·汉克斯</b></span>
+      <span>类型：<b>传记 / 犯罪 / 剧情</b></span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section>
+      <h2>剧情梗概</h2>
+      <div class="card">
+        <p>上世纪六十年代，一个年仅 16 岁的少年弗兰克·阿巴格纳尔，因家庭变故离家出走，凭借超凡的头脑、过人的胆识和令人咋舌的模仿天赋，先后冒充飞行员、医生、律师等多种身份，伪造的支票骗过半个美国的银行，一路游走于体制的夹缝之间，成了史上最年轻的通缉犯之一。</p>
+        <p>与此同时，一名锲而不舍的 FBI 探员卡尔·汉拉蒂穷追不舍，两人一逃一追，展开了一场横跨数年的智慧与心理博弈。而在这一场场惊心动魄的骗局背后，其实藏着一个少年对破碎家庭最深的眷恋与失落。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>亮点所在</h2>
+      <ul class="hl-list">
+        <li><b>真人真事改编</b> —— 原型弗兰克·阿巴格纳尔的人生堪称传奇，其真实经历比电影还要离奇，影片忠实还原了这一惊天骗局。</li>
+        <li><b>双影帝对决</b> —— 莱昂纳多·迪卡普里奥的青涩灵动，与汤姆·汉克斯的沉稳老练相得益彰，一追一逃的火花贯穿全片。</li>
+        <li><b>斯皮尔伯格的叙事功力</b> —— 节奏张弛有度，把一个犯罪故事讲得既紧张刺激又幽默温情，几乎零尿点。</li>
+        <li><b>复古时代质感</b> —— 六十年代的美术、服装、配乐精准还原，仿佛把人拉回那个纸醉金迷的黄金年代。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>为什么值得一看</h2>
+      <div class="card">
+        <p>它不止是一部酣畅淋漓的高智商犯罪片，更是一个关于「寻找自我」与「成长」的故事。那个游走于谎言与身份之间的少年，本质上只是一个渴望被爱、渴望家庭完整的孩子。影片在紧张刺激的追捕之下，埋藏着一层温柔的人性底色，让人在惊叹之余，又忍不住心头一软。</p>
+        <p>无论你是想看一场精彩的智力博弈，还是想感受一个温暖治愈的成长寓言，它都不会让你失望。</p>
+      </div>
+      <div class="score">
+        <div><div class="num">9.1</div><div class="lbl">豆瓣评分</div></div>
+        <div><div class="num">8.1</div><div class="lbl">IMDb 评分</div></div>
+        <div><div class="num">2002</div><div class="lbl">上映年份</div></div>
+      </div>
+    </section>
+
+    <div class="quote">
+      「有时候，我们追逐的并非猎物本身，而是藏在谎言背后的那一份真实。」
+    </div>
+
+    <div class="foot">— 每日一部经典，献给热爱电影的你 —</div>
+  </div>
+</body>
+</html>
