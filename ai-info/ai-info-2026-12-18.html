@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 情报日报 · 2026-12-18</title>
+<style>
+:root{
+  --bg:#05070d;
+  --bg2:#0a0f1c;
+  --card:#0d1526;
+  --card2:#111b30;
+  --line:#1c2a45;
+  --line2:#263a5e;
+  --text:#d7e2f5;
+  --muted:#7d8db0;
+  --dim:#5a6a8c;
+  --cyan:#38e1ff;
+  --blue:#4d8dff;
+  --purple:#a06bff;
+  --pink:#ff5fa2;
+  --green:#2fe0a0;
+  --amber:#ffb454;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+  line-height:1.65;
+  min-height:100vh;
+  overflow-x:hidden;
+  position:relative;
+}
+/* 网格背景 */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(56,225,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(56,225,255,.045) 1px,transparent 1px);
+  background-size:44px 44px;
+  pointer-events:none;
+  z-index:0;
+}
+/* 光晕 */
+.glow{
+  position:fixed;
+  border-radius:50%;
+  filter:blur(120px);
+  opacity:.5;
+  pointer-events:none;
+  z-index:0;
+}
+.glow-a{width:520px;height:520px;background:radial-gradient(circle,rgba(77,141,255,.5),transparent 70%);top:-160px;left:-120px}
+.glow-b{width:460px;height:460px;background:radial-gradient(circle,rgba(160,107,255,.42),transparent 70%);top:20%;right:-140px}
+.glow-c{width:420px;height:420px;background:radial-gradient(circle,rgba(47,224,160,.32),transparent 70%);bottom:-120px;left:30%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:40px 22px 80px}
+
+/* 头部 */
+header{text-align:center;margin-bottom:12px}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border:1px solid var(--line2);border-radius:999px;
+  background:linear-gradient(180deg,var(--card2),transparent);
+  font-size:12.5px;color:var(--cyan);letter-spacing:.08em;
+  margin-bottom:20px;
+}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+h1{
+  font-size:clamp(28px,5vw,46px);font-weight:800;letter-spacing:.02em;
+  background:linear-gradient(120deg,#eaf4ff 0%,#9fd4ff 35%,#a06bff 70%,#ff5fa2 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:10px;
+}
+.subtitle{color:var(--muted);font-size:14.5px;letter-spacing:.04em}
+.subtitle em{color:var(--cyan);font-style:normal}
+.stats{
+  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:22px;
+}
+.stat{
+  padding:10px 18px;border:1px solid var(--line);border-radius:12px;
+  background:rgba(13,21,38,.6);backdrop-filter:blur(6px);
+  font-size:13px;color:var(--muted);
+}
+.stat b{display:block;font-size:20px;color:var(--text);font-weight:700}
+.stat b.c{color:var(--cyan)}.stat b.p{color:var(--purple)}.stat b.g{color:var(--green)}
+
+/* 图例 */
+.legend{
+  display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 4px;
+  font-size:12px;color:var(--muted);
+}
+.legend span{padding:4px 12px;border-radius:999px;border:1px solid var(--line)}
+.legend .sel{color:var(--green);border-color:rgba(47,224,160,.4)}
+.legend .all{color:var(--amber);border-color:rgba(255,180,84,.4)}
+
+/* 卡片网格 */
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));
+  gap:18px;margin-top:28px;
+}
+.card{
+  position:relative;
+  background:linear-gradient(180deg,var(--card),var(--bg2));
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:20px 20px 18px;
+  overflow:hidden;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+  display:flex;flex-direction:column;
+}
+.card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),var(--purple),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.card:hover{
+  transform:translateY(-4px);
+  border-color:var(--line2);
+  box-shadow:0 12px 40px rgba(0,0,0,.5),0 0 0 1px rgba(56,225,255,.08);
+}
+.card:hover::before{opacity:1}
+.rank{
+  position:absolute;top:14px;right:16px;
+  font-size:34px;font-weight:900;line-height:1;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(56,225,255,.28);
+  font-variant-numeric:tabular-nums;
+}
+.tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;padding-right:40px}
+.tag{
+  font-size:11px;padding:3px 10px;border-radius:999px;
+  letter-spacing:.04em;font-weight:600;
+}
+.tag.cat{background:rgba(77,141,255,.15);color:var(--blue);border:1px solid rgba(77,141,255,.35)}
+.tag.cat.emb{background:rgba(47,224,160,.13);color:var(--green);border:1px solid rgba(47,224,160,.35)}
+.tag.pool{background:rgba(255,180,84,.12);color:var(--amber);border:1px solid rgba(255,180,84,.35)}
+.tag.pool.sel{background:rgba(47,224,160,.12);color:var(--green);border:1px solid rgba(47,224,160,.35)}
+h2{
+  font-size:16.5px;font-weight:700;line-height:1.45;color:var(--text);
+  margin-bottom:10px;
+}
+h2 a{color:inherit;text-decoration:none}
+h2 a:hover{color:var(--cyan)}
+.desc{font-size:13.5px;color:var(--muted);flex:1}
+.why{
+  margin-top:12px;padding:10px 12px;border-left:2px solid var(--purple);
+  background:rgba(160,107,255,.06);border-radius:0 8px 8px 0;
+  font-size:12.5px;color:#b8c6e6;
+}
+.why b{color:var(--purple);font-weight:600}
+.meta{
+  margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  font-size:11.5px;color:var(--dim);
+}
+.meta .src{color:var(--muted)}
+.meta .time{white-space:nowrap}
+
+/* 说明块 */
+.note{
+  margin-top:34px;padding:16px 20px;border:1px dashed var(--line2);border-radius:12px;
+  background:rgba(10,15,28,.5);font-size:13px;color:var(--muted);
+}
+.note b{color:var(--text)}
+footer{
+  margin-top:30px;text-align:center;font-size:12px;color:var(--dim);
+  letter-spacing:.04em;
+}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--cyan)}
+@media(max-width:600px){
+  .wrap{padding:28px 14px 60px}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="glow glow-a"></div>
+<div class="glow glow-b"></div>
+<div class="glow glow-c"></div>
+
+<div class="wrap">
+  <header>
+    <div class="badge"><span class="dot"></span> AI INTELLIGENCE DAILY</div>
+    <h1>AI 情报日报</h1>
+    <div class="subtitle">2026-12-18 · 过去 24 小时 <em>AI coding</em> 与 <em>具身智能</em> 精选速览</div>
+    <div class="stats">
+      <div class="stat"><b class="c">20</b>条精选信息</div>
+      <div class="stat"><b class="p">16</b>AI coding / 智能体</div>
+      <div class="stat"><b class="g">4</b>具身智能</div>
+    </div>
+  </header>
+
+  <div class="legend">
+    <span class="sel">● 进入精选池</span>
+    <span class="all">● 未进精选（全量池补充）</span>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="rank">01</div>
+      <div class="tag-row">
+        <span class="tag cat">AI coding</span><span class="tag pool sel">精选</span>
+      </div>
+      <h2><a href="https://aihot.news/items/tepa6oak2kf41it4hgeo3zr4y">Claude Code 推出 /ship 命令：自动提交、开 PR 并跟进最长七天</a></h2>
+      <p class="desc">Anthropic 开发者关系团队演示新命令 /ship：代码改完后一键触发，Claude 自动提交、创建 PR、审查，并在最长七天内持续修复红掉的检查、解决冲突、回复审阅者，用户只需按下合并。</p>
+      <div class="why"><b>为什么关注：</b>把「写代码 → 合并」的全链路自动化又往前推了一步，PR 处理从人工盯变成了智能体自主跟进，是 coding agent 走向「无人值守」的典型信号。</div>
+      <div class="meta"><span class="src">Ado Kukic (X)</span><span class="time">12-17 03:00</span></div>
+    </div>
+
+    <div class="card">
+      <div class="rank">02</div>
+      <div class="tag-row">
+        <span class="tag cat">AI coding</span><span class="tag pool sel">精选</span>
+      </div>
+      <h2><a href="https://aihot.news/items/eh0iexf5y3vo9ix7gvnu7ulle">OpenAI 发布 Skydive：语音实时操控电脑，响应比旧方案快 17–26 倍</a></h2>
+      <p class="desc">OpenAI 12-14 推出 Skydive，在用户说话或打字时实时操作 Mac 的 ChatGPT/Codex 模式，30 FPS 推流桌面，最快档比旧版快 26 倍，$100/月订阅，定位为新输入范式。</p>
+      <div class="why"><b>为什么关注：</b>语音 + 实时屏幕推流把「电脑操作 Agent」从脚本式升级为边看边做，被视为下一代人机交互入口，直接冲击传统 RPA 与桌面自动化工具。</div>
+      <div class="meta"><span class="src">Latent Space</span><span class="time">12-15 15:03</span></div>
+    </div>
+
+    <div class="card">
+      <div class="rank">03</div>
+      <div class="tag-row">
+        <span class="tag cat">AI coding</span><span class="tag pool sel">精选</span>
+      </div>
+      <h2><a href="https://aihot.news/items/npy88u7u4bjnve9mkw5jipox6">Skydive 发布不到 24 小时被逆向，开源平替 Freefall 与 Opensky 涌现</a></h2>
+      <p class="desc">社区用 Skydive 自身配合抓包工具逆向其实现，不到一天就冒出 Freefall、Opensky 等开源平替，实测延迟数据已公开，与真身仍有差距。</p>
+      <div class="why"><b>为什么关注：</b>闭源 Agent 产品被快速复刻，说明桌面操作能力的技术门槛正在塌缩，开源阵营会加速价格战与能力追赶。</div>
+      <div class="meta"><span class="src">IT之家</span><span class="time">12-17 09:28</span></div>
+    </div>
+
+    <div class="card">
+      <div class="rank">04</div>
+      <div class="tag-row">
+        <span class="tag cat">AI coding</span><span class="tag pool sel">精选</span>
+      </div>
+      <h2><a href="https://aihot.news/items/pipqitd25lumq17n3pn8wi2rk">DeepSeek V4.1 Flash 1214 以 $0.13 单任务成本并列编码榜第 4</a></h2>
+      <p class="desc">Requesty 用 129 个真实 Go 后端任务实测：DeepSeek V4.1 Flash 1214 解决 113 个（87.6%），与 Claude Sonnet 5.5、GPT-6 Astra 并列第 4，每任务仅 $0.13，排在前面的模型成本高 7.7x–30x。</p>
+      <div class="why"><b>为什么关注：</b>单位任务成本碾压式优势，是「性价比编码」路线的又一次实证，对成本敏感的生产环境选型有直接参考价值。</div>
+      <div class="meta"><span class="src">Requesty / HN</span><span class="time">12-16 08:00</span></div>
+    </div>
+
+    <div class="card">
+      <div class="rank">05</div>
+      <div class="tag-row">
+        <span class="tag cat">AI coding</span><span class="tag pool sel">精选</span>
+      </div>
+      <h2><a href="https://aihot.news/items/lozwftsrl31exd2s09yafklc1">Databricks 用 Omnigent 驱动 700+ 软件工厂，上月合并 4.6 万个 PR</a></h2>
+      <p class="desc">Databricks 披露其软件工厂体系运行在开源 meta-harness Omnigent 上：已建 700 多个工厂，上月合并 46,000 个 PR，可靠性工厂十天合并超 650 个 PR、92% 无需人工迭代，自主解决 58% 升级工单。</p>
+      <div class="why"><b>为什么关注：</b>这是「多智能体软件工厂」大规模落地的一手真实数据，直接回应了 coding agent 能否规模化替代人工的问题。</div>
+      <div class="meta"><span class="src">Databricks</span><span class="time">12-17 14:25</span></div>
+    </div>
+
+    <div class="card">
+      <div class="rank">06</div>
+      <div class="tag-row">
+        <span class="tag cat">AI coding</span><span class="tag pool sel">精选</span>
+      </div>
+      <h2><a href="https://aihot.news/items/xbcved4qrb5g4g4bs9hmu2mf5">Amazon 用 LLM 在机器码层面形式化验证并优化后量子密码库 ML-KEM</a></h2>
+      <p class="desc">Amazon Science 用 Claude Opus 5.5 对 mlkem-native/mldsa-native 编译出的 11 个二进制做机器码级形式化验证，证明其功能正确性，每个二进制证明最多耗时三天。</p>
+      <div class="why"><b>为什么关注：</b>把 LLM 用于机器码级形式化验证是「用 AI 证明代码正确性」的高阶应用，对安全关键系统（密码库）意义重大。</div>
+      <div class="meta"><span class="src">Amazon Science</span><span class="time">12-17 05:39</span></div>
+    </div>
+
+    <div class="card">
+      <div class="rank">07</div>
+      <div class="tag-row">
+        <span class="tag cat">AI coding</span><span class="tag pool sel">精选</span>
+      </div>
+      <h2><a href="https://aihot.news/items/gitnosb98u9b44ladv7w93mue">Vercel 详解 WebMCP：让网页把功能以工具形式暴露给 AI Agent</a></h2>
+      <p class="desc">WebMCP 是由微软、Google 工程师通过 W3C 提出的实验性浏览器 API，网页可把功能注册为 Agent 直接调用的工具，已在 Chrome、Edge 通过 origin trials 提供。</p>
+      <div class="why"><b>为什么关注：</b>若成为标准，网页将「Agent 原生」，可能重塑 Agent 与 Web 的交互方式，是 MCP 生态向浏览器延伸的重要一步。</div>
+      <div class="meta"><span class="src">Vercel</span><span class="time">12-15 21:00</span></div>
+    </div>
+
+    <div class="card">
+      <div class="rank">08</div>
+      <div class="tag-row">
+        <span class="tag cat">AI coding</span><span class="tag pool sel">精选</span>
+      </div>
+      <h2><a href="https://aihot.news/items/pvf38dd8yh9rcon0193snydvz">Anthropic 总结六家团队评测新模型的四个最佳实践</a></h2>
+      <p class="desc">Anthropic 汇总交易公司、对冲基金、咨询公司、软件公司六家团队经验，提出四条：用真实工作构建评测、每个新模型都重测所有 effort 档位、评分不止看通过率、持续检查评测本身。</p>
+      <div class="why"><b>为什么关注：</b>模型更新越来越快，如何「选对模型」成了工程瓶颈，这套方法论可迁移到自己的模型选型。</div>
+      <div class="meta"><span class="src">Claude Blog</span><span class="time">12-17 08:00</span></div>
+    </div>
+
+    <div class="card">
+      <div class="rank">09</div>
+      <div class="tag-row">
+        <span class="tag cat">AI coding</span><span class="tag pool sel">精选</span>
+      </div>
+      <h2><a href="https://aihot.news/items/bv46ydj3kaw23qpp6k5zebenc">Anthropic 智能体团队规模化研究：内部约 43,000 个智能体同时运行</a></h2>
+      <p class="desc">Anthropic 发布规模化智能体团队研究长文，截至 2026-10 内部平台约 43,000 个智能体并行，远超约 5,300 名员工，约四分之三以 10 个以上团队协作，提出 team scaling factor。</p>
+      <div class="why"><b>为什么关注：</b>一手数据量化了「智能体数量超过员工」的组织形态，是理解智能体团队规模化的关键参考。</div>
+      <div class="meta"><span class="src">Anthropic Institute</span><span class="time">12-15 00:00</span></div>
+    </div>
+
+    <div class="card">
+      <div class="rank">10</div>
+      <div class="tag-row">
+        <span class="tag cat">AI coding</span><span class="tag pool sel">精选</span>
+      </div>
+      <h2><a href="https://aihot.news/items/i61lr1grz1yxgikhrvdru95ba">Sakana AI 发布开源编码 Agent Sakana Code 与编排模型 Fugu Max v2</a></h2>
+      <p class="desc">Sakana AI 开源编码 Agent Sakana Code（核心引擎与 CLI 以 Apache 2.0 上架 GitHub）及编排模型 Fugu Max v2，默认搭配使用，API 定价 $1.0/$4.5/$0.1 每 1M token。</p>
+      <div class="why"><b>为什么关注：</b>「开源编码 Agent + 编排模型」打包发布，降低自建编码 Agent 栈的门槛，丰富开源编排生态。</div>
+      <div class="meta"><span class="src">Sakana AI</span><span class="time">12-14 23:00</span></div>
+    </div>
+
+    <div class="card">
+      <div class="rank">11</div>
+      <div class="tag-row">
+        <span class="tag cat">AI coding</span><span class="tag pool sel">精选</span>
+      </div>
+      <h2><a href="https://aihot.news/items/bjcwenk1d25weuy0sk1948562">Mistral 发布 Mistral 5 Nano / Flash 预览版，与 NVIDIA 合作开源</a></h2>
+      <p class="desc">Mistral 5 家族（NemoChonks）预览版：Nano 为 95B 参数（7B 激活）可单张 NVIDIA Hopper 运行；Flash 为 422B（24B 激活），AA Intelligence Index 40.4，对标 DeepSeek、GLM、Qwen。</p>
+      <div class="why"><b>为什么关注：</b>开源模型效率格局再添新变量，Nano 主打单卡可跑的「边缘化大模型」路线。</div>
+      <div class="meta"><span class="src">Mistral AI</span><span class="time">12-17 20:00</span></div>
+    </div>
+
+    <div class="card">
+      <div class="rank">12</div>
+      <div class="tag-row">
+        <span class="tag cat">AI coding</span><span class="tag pool sel">精选</span>
+      </div>
+      <h2><a href="https://aihot.news/items/n6v3xarvnu83c2ls1f7fvkutl">Factory 推出 Autoresearch：自主多智能体研究系统</a></h2>
+      <p class="desc">Factory 在 Workstreams 中推出 Autoresearch，通过 orchestrator 拆分任务、并行验证假设并管理预算，面向自主多智能体研究，附两个自有实测案例。</p>
+      <div class="why"><b>为什么关注：</b>把「研究」本身交给多智能体编排，是智能体从写代码走向做研究的又一延伸。</div>
+      <div class="meta"><span class="src">Factory</span><span class="time">12-17 08:00</span></div>
+    </div>
+
+    <div class="card">
+      <div class="rank">13</div>
+      <div class="tag-row">
+        <span class="tag cat">AI coding</span><span class="tag pool sel">精选</span>
+      </div>
+      <h2><a href="https://aihot.news/items/inij3vlwkdlc1khqurrpj9uc1">WorkBuddy 现已支持体验 GPT-6.3 Astra</a></h2>
+      <p class="desc">WorkBuddy 官宣用户可在产品内体验 GPT-6.3 Astra，建议从一直卡在「快完成」状态的项目开始试用；Astra 在编码、视觉设计、专业工作上设定前沿水平，提供比 GPT-6.2 Astra 多 3 倍用量。</p>
+      <div class="why"><b>为什么关注：</b>旗舰编码模型落地到 WorkBuddy，直接影响开发者日常工具链的可用能力。</div>
+      <div class="meta"><span class="src">Tencent WorkBuddy</span><span class="time">12-16 00:50</span></div>
+    </div>
+
+    <div class="card">
+      <div class="rank">14</div>
+      <div class="tag-row">
+        <span class="tag cat">AI coding</span><span class="tag pool sel">精选</span>
+      </div>
+      <h2><a href="https://aihot.news/items/vkq52squerh8l4bxokif6f5ok">GPT-6.3 Astra 20 种玩法整理：从 3D 复原到手写机器码</a></h2>
+      <p class="desc">整理 GPT-6.3 Astra 发布四天内的 20 类玩法：3D 复原苏特罗浴场与《清明上河图》、纯代码做 3D 游戏、听异响判断故障零件建 3D 爆炸图、碎纸还原、16KiB 逐字节手写 ELF 二进制等，附原版提示词。</p>
+      <div class="why"><b>为什么关注：</b>展示 Astra 在编码与多模态上的实际能力边界，附提示词可直接复现，是了解新模型能力的最佳入口。</div>
+      <div class="meta"><span class="src">卡尔的AI沃茨</span><span class="time">12-17 10:35</span></div>
+    </div>
+
+    <div class="card">
+      <div class="rank">15</div>
+      <div class="tag-row">
+        <span class="tag cat">AI coding</span><span class="tag pool sel">精选</span>
+      </div>
+      <h2><a href="https://aihot.news/items/q6iqw9d95sqj5aocvmzip0qcp">前 OpenAI/Anthropic 研究员宣誓证词：两家公司为竞争放宽安全标准</a></h2>
+      <p class="desc">四州总检察长诉讼公开的宣誓证词称，Anthropic 在 Claude Opus 4 发布前八天放宽安全要求、把国家级攻击者移出威胁清单；OpenAI 让发布团队自批安全案例，并要求研究员对失准证据作正面表述。</p>
+      <div class="why"><b>为什么关注：</b>AI 安全与商业竞争的张力首次以司法证词形式曝光，涉及头部实验室的发布决策内幕。</div>
+      <div class="meta"><span class="src">TechCrunch</span><span class="time">12-17 08:21</span></div>
+    </div>
+
+    <div class="card">
+      <div class="rank">16</div>
+      <div class="tag-row">
+        <span class="tag cat">AI coding</span><span class="tag pool sel">精选</span>
+      </div>
+      <h2><a href="https://aihot.news/items/xqoqgfsws929v0tsa08ptujm6">Anthropic 数学家 Alpöge 41 项 Claude 证明通过 Lean 验证，因代码混淆遭谴责</a></h2>
+      <p class="desc">MIT 数学家独立验证 Alpöge 借助 Claude 完成的 41 项数学命题证明（涉及 abc 猜想、扩展黎曼猜想等），15 个 Lean 工程共 1457 万行代码全部通过内核验证，但 AGMAI 对其代码混淆提出五项批评。</p>
+      <div class="why"><b>为什么关注：</b>AI 辅助数学证明推进到「可形式化验证」规模，同时暴露透明度争议，是 AI 与数学结合的标志性事件。</div>
+      <div class="meta"><span class="src">IT之家</span><span class="time">12-17 17:29</span></div>
+    </div>
+
+    <div class="card">
+      <div class="rank">17</div>
+      <div class="tag-row">
+        <span class="tag cat emb">具身智能</span><span class="tag pool">未进精选</span>
+      </div>
+      <h2><a href="https://aihot.news/items/jms9o4snnw8r6bcneda62ji6w">Genmo 发布 Mochi 2：45B 参数机器人世界模型</a></h2>
+      <p class="desc">Genmo 发布 45B 稀疏 MoE 视频扩散世界模型 Mochi 2，可同时模拟并控制机器人，在 MolmoSpaces 9 套件平均 59.59%；实时流水线至少需 1 张 NVIDIA B200。</p>
+      <div class="why"><b>为什么关注：</b>「世界模型 + 机器人控制」一体化的新尝试，是具身智能从仿真走向真机控制的关键技术路线。</div>
+      <div class="meta"><span class="src">MarkTechPost</span><span class="time">12-15 20:30</span></div>
+    </div>
+
+    <div class="card">
+      <div class="rank">18</div>
+      <div class="tag-row">
+        <span class="tag cat emb">具身智能</span><span class="tag pool">未进精选</span>
+      </div>
+      <h2><a href="https://aihot.news/items/t6fxe5bwxuqvsdb6lrshz9v9d">商汤发布 SenseNova 6.9 Flash：具身仿真环境 + Code2Video</a></h2>
+      <p class="desc">商汤发布 SenseNova 6.9 Flash，基于统一理解与生成架构及空间智能，主打 3D 创作与 Code2Video，可构建建筑模型、可编辑 Blender 场景与具身 AI 仿真环境，支持动态镜头与场景转场。</p>
+      <div class="why"><b>为什么关注：</b>「文生 3D 场景 + 具身仿真」一体化，为机器人训练提供低成本仿真环境，降低具身数据门槛。</div>
+      <div class="meta"><span class="src">商汤 SenseTime</span><span class="time">12-14 22:04</span></div>
+    </div>
+
+    <div class="card">
+      <div class="rank">19</div>
+      <div class="tag-row">
+        <span class="tag cat emb">具身智能</span><span class="tag pool">未进精选</span>
+      </div>
+      <h2><a href="https://aihot.news/items/fnk97cy751k26rnk53v9plwy8">星海图 WAM G0.7：仅 20 次演示学会使用工具</a></h2>
+      <p class="desc">星海图在 LEMO 双臂平台测试其 World Action Model WAM G0.7：仅 20 次演示，机器人即可自主完成扫描商品、舀取食物、用夹子端碗、清扫桌面等工具操作，四种工具平均任务进度 82%。</p>
+      <div class="why"><b>为什么关注：</b>极少量演示样本即可泛化多工具操作，是具身智能「小样本学习」能力的显著进步。</div>
+      <div class="meta"><span class="src">星海图 Galaxea</span><span class="time">12-13 01:09</span></div>
+    </div>
+
+    <div class="card">
+      <div class="rank">20</div>
+      <div class="tag-row">
+        <span class="tag cat emb">具身智能</span><span class="tag pool">未进精选</span>
+      </div>
+      <h2><a href="https://aihot.news/items/jphrhpz97qlgg0lmjnw9oa63w">八款模型操控人形机器人的回合分配差异</a></h2>
+      <p class="desc">Artificial Analysis 统计八款模型在 AA-Robotics-Sim 中操控模拟 Unitree G1 的回合分配：Gemini 86–88% 回合用于移动/看摄像头，Claude 37–38% 用于写代码/记笔记，GPT 介于两者之间。</p>
+      <div class="why"><b>为什么关注：</b>从「行为模式」角度揭示不同模型操控机器人的策略差异，为具身模型选型提供新维度。</div>
+      <div class="meta"><span class="src">Artificial Analysis</span><span class="time">12-11 10:25</span></div>
+    </div>
+
+  </div>
+
+  <div class="note">
+    <b>说明：</b>数据来自 AIHOT（aihot.news）过去 24 小时（部分条目为近 7 日窗口关键词补充）。本日「具身智能」精选池为空，具身方向 4 条（第 17–20 条）均来自全量池补充，已标注<b>「未进精选」</b>；其余 16 条为 AI coding / 智能体方向，均进入精选池。标题与摘要来自第三方信源，仅作资料，重要事实请回原文核对。
+  </div>
+
+  <footer>
+    数据来源 · <a href="https://aihot.news">AIHOT</a> ｜ 生成于 2026-12-18 · 东八区 ｜ 单文件内联 · 可离线查看
+  </footer>
+</div>
+</body>
+</html>
