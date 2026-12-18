@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小瓦猫的守月 — 儿童睡前故事</title>
+<style>
+  :root {
+    --bg1: #0e0f26;
+    --bg2: #1c1f4a;
+    --bg3: #232a5c;
+    --card: rgba(30, 34, 74, 0.78);
+    --text: #f0ecdd;
+    --sub: #a3a8d0;
+    --accent: #7ec8e3;
+    --silver: #cfd8e8;
+    --note: #f5d76e;
+    --tile: #b06a3a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 55%, var(--bg3) 100%);
+    color: var(--text);
+    font: 17px/1.9 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+
+  .star { position: absolute; border-radius: 50%; background: #fff; animation: twinkle 4s ease-in-out infinite; }
+  @keyframes twinkle { 0%,100% { opacity: 0.9; transform: scale(1);} 50% { opacity: 0.3; transform: scale(0.8);} }
+
+  .meteor {
+    position: absolute; width: 110px; height: 2px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.9), transparent);
+    border-radius: 2px; transform: rotate(-32deg);
+    animation: shoot 9s linear infinite;
+  }
+  @keyframes shoot {
+    0% { transform: translate(0,0) rotate(-32deg); opacity: 0; }
+    8% { opacity: 1; }
+    30% { transform: translate(340px, 215px) rotate(-32deg); opacity: 0; }
+    100% { transform: translate(340px, 215px) rotate(-32deg); opacity: 0; }
+  }
+
+  /* 主题装饰粒子：屋脊飘雪 + 月光尘 + 瓦猫吐出的小光晕 */
+  .snow {
+    position: absolute; color: #d8ecf5; font-size: 14px; opacity: 0;
+    animation: snowfall 8s linear infinite;
+    text-shadow: 0 0 6px rgba(216, 236, 245, 0.5);
+  }
+  @keyframes snowfall {
+    0%   { transform: translate(0, -10px) rotate(0); opacity: 0; }
+    15%  { opacity: 0.85; }
+    80%  { opacity: 0.6; }
+    100% { transform: translate(20px, 200px) rotate(40deg); opacity: 0; }
+  }
+
+  .moonGlow {
+    position: absolute; width: 8px; height: 8px; border-radius: 50%;
+    background: #d8ecf5; box-shadow: 0 0 12px 3px rgba(216, 236, 245, 0.7);
+    animation: drift 10s ease-in-out infinite;
+  }
+  @keyframes drift {
+    0%,100% { transform: translate(0,0); opacity: 0.9; }
+    50% { transform: translate(24px, -36px); opacity: 0.4; }
+  }
+
+  .tileDust {
+    position: absolute; width: 3px; height: 3px; border-radius: 50%;
+    background: #c9a27a; opacity: 0.4;
+    animation: floatDust 12s ease-in-out infinite;
+  }
+  @keyframes floatDust {
+    0%,100% { transform: translate(0,0); opacity: 0.3; }
+    50% { transform: translate(-15px, -25px); opacity: 0.6; }
+  }
+
+  /* 月亮：按农历月相绘制，禁止每天同一个圆月 */
+  .moon {
+    position: absolute; top: 6%; right: 10%;
+    z-index: 0; pointer-events: none;
+  }
+  .moon svg { display: block; }
+
+  .wrap { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; padding: 34px 20px 50px; }
+
+  .header { text-align: center; margin-bottom: 24px; }
+  .header h1 {
+    font-size: clamp(28px, 6vw, 42px); font-weight: 700;
+    color: var(--silver); letter-spacing: 0.06em;
+    text-shadow: 0 0 32px rgba(207, 216, 232, 0.35);
+  }
+  .meta { color: var(--sub); font-size: 14px; margin-top: 10px; letter-spacing: 0.12em; }
+
+  .poster { text-align: center; margin: 20px 0 26px; }
+  .poster svg {
+    width: min(300px, 78vw); height: auto;
+    filter: drop-shadow(0 12px 34px rgba(0,0,0,0.5));
+    border-radius: 16px;
+  }
+
+  .info-bar { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 26px; }
+  .info-item {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 13px 8px; text-align: center;
+  }
+  .info-label { font-size: 12px; color: var(--sub); margin-bottom: 5px; letter-spacing: 0.1em; }
+  .info-value { font-size: 15px; font-weight: 500; }
+
+  .story-card {
+    background: var(--card); border: 1px solid rgba(126, 200, 227, 0.14);
+    border-radius: 20px; padding: 28px 24px; margin-bottom: 18px;
+    backdrop-filter: blur(6px); box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  }
+  .story-card h2 {
+    font-size: 18px; color: var(--accent); margin-bottom: 16px; letter-spacing: 0.1em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .story-card h2::before {
+    content: ""; width: 4px; height: 18px; background: var(--accent); border-radius: 2px;
+  }
+  .story-card p { margin-bottom: 14px; text-indent: 2em; }
+  .story-card p:last-child { margin-bottom: 0; }
+
+  .goodnight {
+    margin-top: 8px; padding: 16px 18px; text-align: center;
+    background: rgba(126, 200, 227, 0.1); border: 1px dashed rgba(126, 200, 227, 0.4);
+    border-radius: 14px; color: #d8ecf5; font-size: 16px; letter-spacing: 0.04em;
+  }
+  .goodnight p { text-indent: 0; margin: 0; }
+
+  .moral { color: var(--sub); font-size: 15px; }
+  .moral p { text-indent: 0; text-align: center; font-style: italic; }
+
+  .footer { text-align: center; margin-top: 30px; color: var(--sub); font-size: 12px; opacity: 0.7; }
+
+  @media (max-width: 480px) {
+    .wrap { padding: 24px 14px 38px; }
+    .story-card { padding: 20px 16px; }
+    .info-bar { grid-template-columns: repeat(2,1fr); }
+    body { font-size: 16px; }
+  }
+  /* === 音频播放器（generate.py 注入） === */
+  .audio-box{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:14px 18px;background:rgba(255,225,160,.08);border:1px solid rgba(255,225,160,.22);border-radius:16px}
+  .audio-btn{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:none;background:linear-gradient(135deg,#ffd98a,#b48cff);color:#2a1f4d;font-size:17px;cursor:pointer;box-shadow:0 0 16px rgba(255,220,150,.35);transition:transform .2s;display:flex;align-items:center;justify-content:center;padding:0}
+  .audio-btn:hover{transform:scale(1.08)}
+  .audio-btn.playing{animation:audioPulse 1.8s ease-in-out infinite}
+  @keyframes audioPulse{0%,100%{box-shadow:0 0 10px 2px rgba(255,220,150,.3)}50%{box-shadow:0 0 24px 9px rgba(255,220,150,.55)}}
+  .audio-meta{flex:1;min-width:0}
+  .audio-title{font-size:13px;color:#ffe9b0;letter-spacing:2px;margin-bottom:7px}
+  .audio-track{height:5px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden;cursor:pointer}
+  .audio-progress{height:100%;width:0;background:linear-gradient(90deg,#ffd98a,#b48cff);border-radius:3px;transition:width .2s linear}
+  .audio-time{font-size:11px;color:#9d8fc7;margin-top:5px;text-align:right;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+
+<div class="sky">
+  <!-- 星空：固定 6 颗星星 + 1 颗流星 -->
+  <span class="star" style="top:7%; left:14%; width:3px; height:3px;"></span>
+  <span class="star" style="top:13%; left:76%; width:2px; height:2px; animation-delay:1s;"></span>
+  <span class="star" style="top:22%; left:52%; width:2.5px; height:2.5px; animation-delay:2s;"></span>
+  <span class="star" style="top:9%; left:40%; width:2px; height:2px; animation-delay:0.5s;"></span>
+  <span class="star" style="top:28%; left:86%; width:3px; height:3px; animation-delay:1.6s;"></span>
+  <span class="star" style="top:31%; left:24%; width:2px; height:2px; animation-delay:2.4s;"></span>
+  <div class="meteor" style="top:9%; left:54%;"></div>
+  <!-- 月相月亮：冬月初十盈凸月 illum 0.69，暗圆左侧偏移 1.3r -->
+  <div class="moon">
+    <svg viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="moonHaloBg" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#e8ecf5" stop-opacity="0.35"/>
+          <stop offset="55%" stop-color="#cfd8e8" stop-opacity="0.12"/>
+          <stop offset="100%" stop-color="#0e0f26" stop-opacity="0"/>
+        </radialGradient>
+        <clipPath id="moonClipBg"><circle cx="60" cy="60" r="38"/></clipPath>
+        <radialGradient id="moonFillBg" cx="35%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#fbfdff"/>
+          <stop offset="60%" stop-color="#e8ecf5"/>
+          <stop offset="100%" stop-color="#c5cfde"/>
+        </radialGradient>
+      </defs>
+      <!-- 月晕光圈 -->
+      <circle cx="60" cy="60" r="58" fill="url(#moonHaloBg)"/>
+      <!-- 亮盘 -->
+      <circle cx="60" cy="60" r="38" fill="url(#moonFillBg)"/>
+      <!-- 暗圆：盈凸月 illum 0.69，暗圆在左侧偏移 1.3r = 49.4px，cx = 60 - 49.4 = 10.6 -->
+      <circle cx="11" cy="60" r="38" fill="#0e0f26" clip-path="url(#moonClipBg)"/>
+      <!-- 环形山细节（亮面） -->
+      <circle cx="68" cy="48" r="2.5" fill="#a8b2c8" opacity="0.45"/>
+      <circle cx="78" cy="64" r="1.8" fill="#a8b2c8" opacity="0.4"/>
+      <circle cx="84" cy="52" r="1.5" fill="#a8b2c8" opacity="0.5"/>
+      <circle cx="72" cy="76" r="2.2" fill="#a8b2c8" opacity="0.35"/>
+      <circle cx="88" cy="72" r="1.4" fill="#a8b2c8" opacity="0.45"/>
+    </svg>
+  </div>
+  <!-- 主题装饰粒子：屋脊飘雪 ❅ + 月光尘 + 瓦猫吐出的小光晕 -->
+  <span class="snow" style="top:42%; left:18%; animation-delay:0s;">❅</span>
+  <span class="snow" style="top:48%; left:72%; animation-delay:2.5s;">❅</span>
+  <span class="snow" style="top:58%; left:38%; animation-delay:5s;">❅</span>
+  <span class="moonGlow" style="top:55%; left:60%; animation-delay:0s;"></span>
+  <span class="moonGlow" style="top:62%; left:30%; animation-delay:3s; width:6px; height:6px;"></span>
+  <span class="tileDust" style="top:50%; left:45%; animation-delay:1s;"></span>
+  <span class="tileDust" style="top:54%; left:55%; animation-delay:4s;"></span>
+  <span class="tileDust" style="top:60%; left:48%; animation-delay:7s;"></span>
+</div>
+
+<div class="wrap">
+  <header class="header">
+    <h1>小瓦猫的守月</h1>
+    <p class="meta">🐱 差一点点里认真做完整件事 · 3-8 岁睡前故事</p>
+  </header>
+
+    <div class="audio-box" id="audioBox">
+    <button class="audio-btn" id="audioBtn" aria-label="播放故事音频">▶</button>
+    <div class="audio-meta">
+      <div class="audio-title">🎧 听 · 今日故事</div>
+      <div class="audio-track" id="audioTrack"><div class="audio-progress" id="audioProgress"></div></div>
+      <div class="audio-time" id="audioTime">00:00 / 00:00</div>
+    </div>
+    <audio id="storyAudio" src="audio/bedtime-story-2026-12-18.m4a" preload="metadata"></audio>
+  </div>
+
+<div class="poster">
+    <!-- 竖版故事海报插画（300×440）：屋脊夜空 + 盈凸月 + 瓦猫塑像 + 飘雪 + 底部标题 -->
+    <svg viewBox="0 0 300 440" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- 背景渐变 -->
+        <linearGradient id="posterSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0e0f26"/>
+          <stop offset="60%" stop-color="#1c1f4a"/>
+          <stop offset="100%" stop-color="#232a5c"/>
+        </linearGradient>
+        <!-- 月晕 -->
+        <radialGradient id="moonHaloP" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#e8ecf5" stop-opacity="0.4"/>
+          <stop offset="55%" stop-color="#cfd8e8" stop-opacity="0.12"/>
+          <stop offset="100%" stop-color="#0e0f26" stop-opacity="0"/>
+        </radialGradient>
+        <clipPath id="posterMoonClip"><circle cx="248" cy="48" r="22"/></clipPath>
+        <radialGradient id="moonFillP" cx="35%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#fbfdff"/>
+          <stop offset="60%" stop-color="#e8ecf5"/>
+          <stop offset="100%" stop-color="#c5cfde"/>
+        </radialGradient>
+        <!-- 瓦猫陶土渐变 -->
+        <linearGradient id="tileCatBody" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c47a4a"/>
+          <stop offset="100%" stop-color="#8b4d2a"/>
+        </linearGradient>
+        <linearGradient id="tileCatEar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#b06a3a"/>
+          <stop offset="100%" stop-color="#6e3818"/>
+        </linearGradient>
+        <!-- 屋瓦渐变 -->
+        <linearGradient id="roofTile" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3a3145"/>
+          <stop offset="100%" stop-color="#251f30"/>
+        </linearGradient>
+        <!-- 月光斜照光带 -->
+        <linearGradient id="moonBeam" x1="0" y1="0" x2="0.6" y2="1">
+          <stop offset="0%" stop-color="#e8ecf5" stop-opacity="0.18"/>
+          <stop offset="100%" stop-color="#e8ecf5" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+
+      <!-- 夜空背景 -->
+      <rect x="0" y="0" width="300" height="440" fill="url(#posterSky)" rx="12"/>
+
+      <!-- 星星 -->
+      <circle cx="40" cy="40" r="1.5" fill="#fff" opacity="0.85"/>
+      <circle cx="180" cy="28" r="1.2" fill="#fff" opacity="0.7"/>
+      <circle cx="120" cy="60" r="1.8" fill="#fff" opacity="0.9"/>
+      <circle cx="220" cy="100" r="1" fill="#fff" opacity="0.6"/>
+      <circle cx="70" cy="110" r="1.4" fill="#fff" opacity="0.75"/>
+
+      <!-- 月光斜照光带 -->
+      <polygon points="180,30 270,30 230,260 100,260" fill="url(#moonBeam)"/>
+
+      <!-- 盈凸月：illum 0.69，暗圆左侧偏移 1.3r=28.6，cx = 248-28.6 = 219.4 -->
+      <circle cx="248" cy="48" r="40" fill="url(#moonHaloP)"/>
+      <circle cx="248" cy="48" r="22" fill="url(#moonFillP)"/>
+      <circle cx="219" cy="48" r="22" fill="#0e0f26" clip-path="url(#posterMoonClip)"/>
+      <!-- 月亮环形山（亮面） -->
+      <circle cx="254" cy="42" r="1.4" fill="#a8b2c8" opacity="0.45"/>
+      <circle cx="260" cy="52" r="1" fill="#a8b2c8" opacity="0.4"/>
+      <circle cx="258" cy="56" r="0.8" fill="#a8b2c8" opacity="0.5"/>
+
+      <!-- 远山轮廓 -->
+      <path d="M 0,260 Q 60,230 120,250 T 240,240 T 300,255 L 300,300 L 0,300 Z" fill="#1a1530" opacity="0.85"/>
+
+      <!-- 屋脊与屋瓦（民居屋顶） -->
+      <!-- 屋瓦底色 -->
+      <rect x="0" y="280" width="300" height="80" fill="url(#roofTile)"/>
+      <!-- 屋瓦横纹 -->
+      <g opacity="0.55" stroke="#1c1726" stroke-width="1.2" fill="none">
+        <path d="M 0,290 Q 75,285 150,290 T 300,288"/>
+        <path d="M 0,304 Q 75,300 150,305 T 300,303"/>
+        <path d="M 0,318 Q 75,314 150,319 T 300,317"/>
+        <path d="M 0,332 Q 75,328 150,333 T 300,331"/>
+        <path d="M 0,346 Q 75,342 150,347 T 300,345"/>
+      </g>
+      <!-- 屋瓦竖向分隔小瓦片 -->
+      <g opacity="0.4" stroke="#0e0a1a" stroke-width="0.8">
+        <line x1="40" y1="288" x2="40" y2="296"/>
+        <line x1="80" y1="288" x2="80" y2="296"/>
+        <line x1="120" y1="288" x2="120" y2="296"/>
+        <line x1="160" y1="288" x2="160" y2="296"/>
+        <line x1="200" y1="288" x2="200" y2="296"/>
+        <line x1="240" y1="288" x2="240" y2="296"/>
+        <line x1="280" y1="288" x2="280" y2="296"/>
+        <line x1="40" y1="302" x2="40" y2="310"/>
+        <line x1="80" y1="302" x2="80" y2="310"/>
+        <line x1="120" y1="302" x2="120" y2="310"/>
+        <line x1="160" y1="302" x2="160" y2="310"/>
+        <line x1="200" y1="302" x2="200" y2="310"/>
+        <line x1="240" y1="302" x2="240" y2="310"/>
+        <line x1="280" y1="302" x2="280" y2="310"/>
+      </g>
+
+      <!-- 屋脊横梁 -->
+      <rect x="0" y="278" width="300" height="4" fill="#15101f"/>
+
+      <!-- 瓦猫塑像（屋脊正中） -->
+      <g transform="translate(140,200)">
+        <!-- 底座 -->
+        <rect x="-22" y="78" width="44" height="6" fill="#3a2a1a" rx="1"/>
+        <rect x="-26" y="84" width="52" height="4" fill="#2a1d12" rx="1"/>
+
+        <!-- 瓦猫身体（陶土色，圆筒状） -->
+        <ellipse cx="0" cy="50" rx="26" ry="32" fill="url(#tileCatBody)"/>
+        <!-- 身体陶土纹理 -->
+        <ellipse cx="0" cy="50" rx="22" ry="28" fill="none" stroke="#6e3818" stroke-width="0.6" opacity="0.4"/>
+        <ellipse cx="0" cy="50" rx="18" ry="24" fill="none" stroke="#6e3818" stroke-width="0.5" opacity="0.3"/>
+
+        <!-- 前爪（两只小短腿） -->
+        <ellipse cx="-12" cy="78" rx="6" ry="4" fill="#8b4d2a"/>
+        <ellipse cx="12" cy="78" rx="6" ry="4" fill="#8b4d2a"/>
+
+        <!-- 胸口月亮印记（盈凸月小图） -->
+        <circle cx="0" cy="58" r="5" fill="#e8ecf5" opacity="0.85"/>
+        <circle cx="-2" cy="58" r="5" fill="#0e0f26" opacity="0.7"/>
+
+        <!-- 瓦猫头部（大圆脸，张嘴打哈欠/镇宅神态） -->
+        <circle cx="0" cy="18" r="22" fill="url(#tileCatBody)"/>
+        <!-- 头部陶土纹理 -->
+        <circle cx="0" cy="18" r="19" fill="none" stroke="#6e3818" stroke-width="0.5" opacity="0.3"/>
+
+        <!-- 耳朵（两只尖耳） -->
+        <polygon points="-18,4 -10,-12 -4,2" fill="url(#tileCatEar)"/>
+        <polygon points="18,4 10,-12 4,2" fill="url(#tileCatEar)"/>
+        <!-- 耳朵内侧 -->
+        <polygon points="-15,2 -10,-7 -6,1" fill="#5a2d15"/>
+        <polygon points="15,2 10,-7 6,1" fill="#5a2d15"/>
+
+        <!-- 大眼睛（睁得圆溜溜的，守护神态） -->
+        <circle cx="-9" cy="16" r="4.5" fill="#fff"/>
+        <circle cx="9" cy="16" r="4.5" fill="#fff"/>
+        <circle cx="-9" cy="16" r="3" fill="#0e0f26"/>
+        <circle cx="9" cy="16" r="3" fill="#0e0f26"/>
+        <!-- 眼睛高光（月光照亮） -->
+        <circle cx="-7.5" cy="14.5" r="1" fill="#fff"/>
+        <circle cx="10.5" cy="14.5" r="1" fill="#fff"/>
+
+        <!-- 大嘴巴（瓦猫镇宅标志：张着大嘴） -->
+        <ellipse cx="0" cy="30" rx="9" ry="7" fill="#2a0a0a"/>
+        <!-- 牙齿（上下各两颗尖牙） -->
+        <polygon points="-6,26 -3,26 -4.5,32" fill="#fff"/>
+        <polygon points="6,26 3,26 4.5,32" fill="#fff"/>
+        <polygon points="-6,34 -3,34 -4.5,28" fill="#fff"/>
+        <polygon points="6,34 3,34 4.5,28" fill="#fff"/>
+        <!-- 嘴里吐出的月光小光晕（飘出来） -->
+        <circle cx="0" cy="40" r="3" fill="#d8ecf5" opacity="0.65"/>
+        <circle cx="-4" cy="44" r="2" fill="#d8ecf5" opacity="0.5"/>
+        <circle cx="4" cy="44" r="2" fill="#d8ecf5" opacity="0.5"/>
+        <circle cx="0" cy="48" r="1.5" fill="#d8ecf5" opacity="0.4"/>
+
+        <!-- 鼻子 -->
+        <polygon points="-3,22 3,22 0,26" fill="#5a2d15"/>
+
+        <!-- 胡须 -->
+        <g stroke="#3a1d10" stroke-width="0.7" opacity="0.7">
+          <line x1="-15" y1="26" x2="-22" y2="24"/>
+          <line x1="-15" y1="28" x2="-22" y2="29"/>
+          <line x1="15" y1="26" x2="22" y2="24"/>
+          <line x1="15" y1="28" x2="22" y2="29"/>
+        </g>
+
+        <!-- 尾巴（翘起） -->
+        <path d="M 22,55 Q 38,40 36,20 Q 35,10 30,8" stroke="url(#tileCatEar)" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <!-- 尾巴尖小光点（被月光照亮） -->
+        <circle cx="30" cy="8" r="1.5" fill="#d8ecf5" opacity="0.7"/>
+      </g>
+
+      <!-- 屋檐下窗户（透出暖光） -->
+      <g transform="translate(40,360)">
+        <rect x="0" y="0" width="26" height="30" fill="#3a2a1a" rx="2"/>
+        <rect x="2" y="2" width="22" height="26" fill="#f5b042" opacity="0.7" rx="1"/>
+        <line x1="13" y1="2" x2="13" y2="28" stroke="#3a2a1a" stroke-width="1"/>
+        <line x1="2" y1="15" x2="24" y2="15" stroke="#3a2a1a" stroke-width="1"/>
+      </g>
+      <g transform="translate(234,360)">
+        <rect x="0" y="0" width="26" height="30" fill="#3a2a1a" rx="2"/>
+        <rect x="2" y="2" width="22" height="26" fill="#f5b042" opacity="0.7" rx="1"/>
+        <line x1="13" y1="2" x2="13" y2="28" stroke="#3a2a1a" stroke-width="1"/>
+        <line x1="2" y1="15" x2="24" y2="15" stroke="#3a2a1a" stroke-width="1"/>
+      </g>
+
+      <!-- 飘雪 -->
+      <g fill="#d8ecf5" opacity="0.7">
+        <text x="60" y="160" font-size="10">❅</text>
+        <text x="200" y="180" font-size="8">❅</text>
+        <text x="100" y="200" font-size="9">❅</text>
+        <text x="240" y="220" font-size="7">❅</text>
+        <text x="40" y="240" font-size="8">❅</text>
+      </g>
+
+      <!-- 底部标题文字 -->
+      <text x="150" y="412" text-anchor="middle" fill="#cfd8e8" font-size="20" font-weight="700" font-family="PingFang SC, sans-serif" letter-spacing="2">小瓦猫的守月</text>
+      <text x="150" y="430" text-anchor="middle" fill="#a3a8d0" font-size="11" font-family="PingFang SC, sans-serif" letter-spacing="1">冬月初十 · 盈凸月夜</text>
+    </svg>
+  </div>
+
+  <div class="info-bar">
+    <div class="info-item">
+      <div class="info-label">今日月相</div>
+      <div class="info-value">农历冬月初十 · 盈凸月🌔</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">主题</div>
+      <div class="info-value">差一点点里的圆满</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">适合年龄</div>
+      <div class="info-value">3 - 8 岁</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">阅读时长</div>
+      <div class="info-value">约 5 分钟</div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <h2>故事正文</h2>
+    <p>冬月初十的夜里，老奶奶家新屋脊上多了一只小小的瓦猫。它叫喵喵，是捏陶的老爷爷用红土捏的，圆筒身子，大耳朵，张着大嘴巴，被端端正正地安放在屋脊最高处。</p>
+    <p>夜风一吹，喵喵悄悄打了个哆嗦。它看看自己灰扑扑的陶土身子，又看看天上正升起来的那轮月亮——月亮还差那么一点点才全圆，喵喵也还差那么一点点才长成大瓦猫。"我这么小，又不会动，能守住这一整个家吗？"它越想越担心，圆溜溜的眼睛里都冒出一层水雾。</p>
+    <p>"别怕呀，小家伙。"天上那轮差一点点就满的盈凸月轻轻开口了，"你看我，今晚也还差一点点才圆，可这点光，够给屋檐下的小朋友做一个软软的梦了。守家不一定非要长成大瓦猫——你今晚肯认真睁圆眼睛，就已经在守啦。"</p>
+    <p>喵喵听了，把眼睛睁得更大了，两只耳朵竖得直直的，翘起的尾巴也绷得神气起来。月光一缕一缕从它张着的大嘴巴里落进去，又被它暖暖地吐成一个个软软的小光晕，飘呀飘呀，飘进了下面屋檐里小朋友的窗户。</p>
+    <p>小朋友抱着棉被翻了个身，梦里看见屋顶上有只大瓦猫在冲他笑，笑得满屋子都是月光。奶奶推开门看了一眼天，又看了一眼屋脊，笑着说："哟，今晚那只小瓦猫格外精神呢。"喵喵听见这话，尾巴尖悄悄抖了一下。</p>
+    <p>天快亮的时候，月亮几乎要全圆了，左侧只剩一道极细极细的暗弧。喵喵知道，自己这一夜的守候也快要圆满了——它没有长成大瓦猫，可它认认真真守了第一夜，把月光一口一口接住、又一口一口吐成暖意，送进了小朋友的梦。</p>
+    <p>第二天，捏陶的老爷爷来巡屋，看见小瓦猫身上落了一层薄薄的霜，便用粗布袖子轻轻替它擦了擦，又拍了拍它的脑袋："好样的，喵喵，第一夜就守得这么认真。"喵喵没说话，只是把眼睛睁得圆圆的——它明白，差一点点不可怕，差一点点的时候肯认真做完整件事，那一夜也是圆满的。</p>
+  </div>
+
+  <div class="story-card moral">
+    <h2>藏在故事里的话</h2>
+    <p>差一点点也没关系——肯睁圆眼睛认真守这一夜的瓦猫，已经把家守住了。</p>
+  </div>
+
+  <div class="story-card goodnight">
+    <p>晚安，小宝贝。喵喵说，你今天也是个好孩子，差一点点也没关系，该做一个甜甜的梦了。🐱</p>
+  </div>
+
+  <footer class="footer">
+    <em>2026年12月18日 · 儿童睡前故事 · 由小虾米温柔生成</em>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var box=document.getElementById('audioBox'),audio=document.getElementById('storyAudio');
+  if(!box||!audio)return;
+  var btn=document.getElementById('audioBtn'),prog=document.getElementById('audioProgress'),track=document.getElementById('audioTrack'),time=document.getElementById('audioTime');
+  function fmt(s){if(!isFinite(s)||s<0)return'00:00';s=Math.floor(s);var m=Math.floor(s/60);return(m<10?'0':'')+m+':'+((s%60)<10?'0':'')+(s%60);}
+  audio.addEventListener('loadedmetadata',function(){time.textContent='00:00 / '+fmt(audio.duration);});
+  audio.addEventListener('timeupdate',function(){if(audio.duration){prog.style.width=(audio.currentTime/audio.duration*100)+'%';time.textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration);}});
+  audio.addEventListener('play',function(){btn.textContent='⏸';btn.classList.add('playing');});
+  audio.addEventListener('pause',function(){btn.textContent='▶';btn.classList.remove('playing');});
+  audio.addEventListener('ended',function(){btn.textContent='↻';btn.classList.remove('playing');prog.style.width='0%';});
+  btn.addEventListener('click',function(){if(audio.paused){audio.play().catch(function(){box.style.display='none';});}else{audio.pause();}});
+  track.addEventListener('click',function(e){if(!audio.duration)return;var r=track.getBoundingClientRect();audio.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*audio.duration;});
+  audio.addEventListener('error',function(){box.style.display='none';});
+})();
+</script>
+</body>
+</html>
