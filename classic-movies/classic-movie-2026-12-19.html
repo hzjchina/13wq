@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>爆裂鼓手</title>
+<style>
+  :root {
+    --bg: #0e0f13;
+    --card: #171922;
+    --card2: #1e202b;
+    --text: #e8e9ee;
+    --muted: #9aa0b0;
+    --accent: #e8b34b;
+    --accent2: #d94848;
+    --border: #2a2d3a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+    padding: 0;
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+  .hero {
+    padding: 60px 20px 44px;
+    text-align: center;
+    background: linear-gradient(180deg, #1a1c27 0%, #0e0f13 100%);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 36px;
+  }
+  .hero .eyebrow {
+    font-size: 0.82rem;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .hero .original {
+    font-size: 1.05rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+  .hero .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+  .chip {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 16px;
+    font-size: 0.86rem;
+    color: var(--text);
+  }
+  .chip strong { color: var(--accent); font-weight: 700; }
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 26px;
+    margin-bottom: 22px;
+  }
+  .section h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section h2::before {
+    content: "";
+    width: 6px;
+    height: 20px;
+    background: var(--accent);
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .section p { font-size: 1.02rem; color: var(--text); margin-bottom: 12px; }
+  .section p:last-child { margin-bottom: 0; }
+  .rating {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .rating .box {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .rating .num {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+  }
+  .rating .label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .highlights {
+    list-style: none;
+    padding: 0;
+  }
+  .highlights li {
+    position: relative;
+    padding: 10px 0 10px 28px;
+    border-bottom: 1px solid var(--border);
+    font-size: 1rem;
+  }
+  .highlights li:last-child { border-bottom: none; }
+  .highlights li::before {
+    content: "♪";
+    position: absolute;
+    left: 4px;
+    top: 10px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .quote {
+    border-left: 4px solid var(--accent2);
+    background: var(--card2);
+    padding: 18px 22px;
+    border-radius: 0 12px 12px 0;
+    font-style: italic;
+    color: var(--text);
+    font-size: 1.05rem;
+  }
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 32px;
+    letter-spacing: 1px;
+  }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.9rem; }
+    .section { padding: 22px 18px; }
+    .section p { font-size: 0.98rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <div class="eyebrow">经典电影推荐</div>
+    <h1>爆裂鼓手</h1>
+    <div class="original">Whiplash (2014)</div>
+    <div class="meta">
+      <span class="chip">导演：<strong>达米安·查泽雷</strong></span>
+      <span class="chip">主演：<strong>迈尔斯·特勒</strong></span>
+      <span class="chip">类型：<strong>剧情 / 音乐</strong></span>
+      <span class="chip">片长：<strong>106 分钟</strong></span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="section">
+      <h2>剧情梗概</h2>
+      <p>一名怀揣爵士鼓手梦想的年轻鼓手，考入了全美顶尖的音乐学院，并如愿进入了一位以严苛著称的传奇导师所率领的乐队。为了赢得这位魔鬼导师的认可、登上核心鼓手的位置，他投入近乎偏执的练习——手掌磨破、血染鼓面，在日复一日的极限训练与精神高压中，一步步逼近自己的极限，也一步步逼近疯狂的边缘。</p>
+      <p>这是一个关于野心、执念与代价的故事。它不追问"梦想是否值得"，而是把一个人为梦想燃烧自己的全过程，以一种令人屏息的强度推到观众面前。</p>
+    </div>
+
+    <div class="section">
+      <h2>评分与口碑</h2>
+      <div class="rating">
+        <div class="box"><span class="num">8.7</span><span class="label">豆瓣评分</span></div>
+        <div class="box"><span class="num">8.5</span><span class="label">IMDb 评分</span></div>
+        <div class="box"><span class="num">95%</span><span class="label">烂番茄新鲜度</span></div>
+      </div>
+      <p style="margin-top:16px;">本片一举拿下第 87 届奥斯卡最佳男配角、最佳剪辑、最佳混音三项大奖，导演达米安·查泽雷凭此片一战成名，此后又以《爱乐之城》登顶奥斯卡最佳导演。</p>
+    </div>
+
+    <div class="section">
+      <h2>亮点所在</h2>
+      <ul class="highlights">
+        <li><strong>极致节奏与剪辑</strong>——影片的剪辑与爵士鼓点严丝合缝，情绪张力被推到一个令人窒息的高度，堪称"用剪辑打鼓"的教科书。</li>
+        <li><strong>教科书级的对手戏</strong>——J·K·西蒙斯饰演的魔鬼导师，用近乎虐待式的教学，把"严师"二字的残酷与魅力演绎到极致，凭此角横扫各大男配角奖。</li>
+        <li><strong>血与汗的真实质感</strong>——对音乐梦想的呈现毫无粉饰，练鼓练到双手血肉模糊，让"努力"不再是一句空话，而是一种触目惊心的真实。</li>
+        <li><strong>关于"卓越"的残酷追问</strong>——它抛出一个尖锐命题：真正的伟大，究竟需要怎样的代价？影片不给标准答案，却让人久久回味。</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>为什么值得一看</h2>
+      <p>如果你看腻了温情励志的套路，《爆裂鼓手》会给你完全不同的震撼。它不贩卖鸡汤，而是用 106 分钟近乎紧绷的节奏，让你切身感受"热爱"与"执念"之间那条危险的分界线。</p>
+      <p>即便你对爵士乐一无所知，也丝毫不影响代入——因为真正的主角不是鼓，而是一个人如何面对自己的野心、恐惧与极限。它节奏凌厉、表演炸裂、后劲极强，是近十年最不容错过的现代经典之一。</p>
+      <div class="quote">"There are no two words in the English language more harmful than 'good job'." —— 全片最锋利的一句台词，也点破了它的灵魂。</div>
+    </div>
+
+    <div class="footer">本片推荐仅为剧情简介与观感分享，不含关键情节剧透，请放心观影。</div>
+  </div>
+</body>
+</html>
