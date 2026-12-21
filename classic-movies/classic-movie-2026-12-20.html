@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>窃听风暴</title>
+<style>
+  :root {
+    --bg: #0e0f13;
+    --card: #171922;
+    --card2: #1e202b;
+    --text: #e8e9ee;
+    --muted: #9aa0b0;
+    --accent: #e8b34b;
+    --accent2: #d94848;
+    --border: #2a2d3a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+    padding: 0;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 60px; }
+  .hero {
+    padding: 60px 20px 44px;
+    text-align: center;
+    background: linear-gradient(180deg, #1a1c27 0%, #0e0f13 100%);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 36px;
+  }
+  .hero .eyebrow { font-size: 0.82rem; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; margin-bottom: 14px; }
+  .hero h1 { font-size: 2.4rem; font-weight: 800; letter-spacing: 1px; margin-bottom: 8px; }
+  .hero .original { font-size: 1.05rem; color: var(--muted); font-style: italic; margin-bottom: 20px; }
+  .hero .meta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .chip { background: var(--card2); border: 1px solid var(--border); border-radius: 999px; padding: 5px 16px; font-size: 0.86rem; color: var(--text); }
+  .chip strong { color: var(--accent); font-weight: 700; }
+  .section { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px 26px; margin-bottom: 22px; }
+  .section h2 { font-size: 1.25rem; font-weight: 700; color: var(--accent); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .section h2::before { content: ""; width: 6px; height: 20px; background: var(--accent); border-radius: 3px; display: inline-block; }
+  .section p { font-size: 1.02rem; color: var(--text); margin-bottom: 12px; }
+  .section p:last-child { margin-bottom: 0; }
+  .rating { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-top: 8px; }
+  .rating .box { background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; }
+  .rating .num { font-size: 1.8rem; font-weight: 800; color: var(--accent); display: block; }
+  .rating .label { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+  .highlights { list-style: none; padding: 0; }
+  .highlights li { position: relative; padding: 10px 0 10px 28px; border-bottom: 1px solid var(--border); font-size: 1rem; }
+  .highlights li:last-child { border-bottom: none; }
+  .highlights li::before { content: "♪"; position: absolute; left: 4px; top: 10px; color: var(--accent); font-weight: 700; }
+  .quote { border-left: 4px solid var(--accent2); background: var(--card2); padding: 18px 22px; border-radius: 0 12px 12px 0; font-style: italic; color: var(--text); font-size: 1.05rem; }
+  .footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 32px; letter-spacing: 1px; }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.9rem; }
+    .section { padding: 22px 18px; }
+    .section p { font-size: 0.98rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <div class="eyebrow">经典电影推荐</div>
+    <h1>窃听风暴</h1>
+    <div class="original">Das Leben der Anderen / The Lives of Others (2006)</div>
+    <div class="meta">
+      <span class="chip">导演：<strong>弗洛里安·亨克尔·冯·多纳斯马尔克</strong></span>
+      <span class="chip">主演：<strong>乌尔里希·穆埃</strong></span>
+      <span class="chip">类型：<strong>剧情 / 悬疑</strong></span>
+      <span class="chip">片长：<strong>137 分钟</strong></span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="section">
+      <h2>剧情梗概</h2>
+      <p>1984 年，柏林墙倒下前五年，东德。国家安全部（斯塔西）的资深军官卫斯勒上尉冷酷、缜密、忠于职守，是同行眼中最可靠的监听与审讯专家。一个晚上，他被派去全天候监听剧作家德瑞曼和他做舞台剧演员的女友西兰——在当局眼里，这对艺术家身上有“可疑的温度”。</p>
+      <p>冰冷的耳机里，另一个世界一点点展开：剧本讨论、钢琴声、朋友的来访、深夜的争执与相拥。卫斯勒原本像机器一样精准的信念，在日复一日的倾听中出现了第一道裂缝。他要监听的是别人的生活，却慢慢听清了自己内心的声音。</p>
+    </div>
+
+    <div class="section">
+      <h2>评分与口碑</h2>
+      <div class="rating">
+        <div class="box"><span class="num">9.1</span><span class="label">豆瓣评分</span></div>
+        <div class="box"><span class="num">8.4</span><span class="label">IMDb 评分</span></div>
+        <div class="box"><span class="num">#46</span><span class="label">豆瓣 Top250 排名</span></div>
+      </div>
+      <p style="margin-top:16px;">影片拿下第 79 届奥斯卡金像奖最佳外语片，并曾以破纪录的 11 项提名入围德国电影奖，最终斩获包括最佳影片、最佳导演、最佳男主角、最佳编剧在内的 7 项大奖。导演当时年仅三十出头，这是他的长片处女作。</p>
+    </div>
+
+    <div class="section">
+      <h2>亮点所在</h2>
+      <ul class="highlights">
+        <li><strong>监听，不只是剧情装置</strong>——整部电影把“听”变成了最核心的镜头语言：没有枪战、没有爆破，只有耳机里的呼吸声和打字机的节奏，就能把悬念拉满。</li>
+        <li><strong>用眼神演戏的教科书</strong>——乌尔里希·穆埃把一个冷酷军官的松动，演成了一场几乎不靠台词的内心戏。他越是不动声色，观众越能听见他心里那声轻响。</li>
+        <li><strong>两百万美元的小成本奇迹</strong>——没有大场面、没有大明星，靠剧本、表演与克制的调度，把一段沉重的历史拍成了可以一遍遍回味的经典。</li>
+        <li><strong>一个关于“选择”的永恒命题</strong>——当制度要求你交出良知时，一个人还剩下多少余地？影片的答案不喊口号，却比口号更有力量。</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>为什么值得一看</h2>
+      <p>它披着谍战片的外壳，内核却是一部极其安静的道德剧。你会跟着一名监听者，从窥视他人，到重新认识自己——那种缓慢而坚定的转变，比任何反转都更动人。</p>
+      <p>历史早已翻页，但“普通人在庞大的系统里如何做出选择”这个问题永远不过时。看完之后，你大概会忍不住重听一遍结尾的钢琴声。</p>
+      <div class="quote">“最好的监听，是他开始听懂了对方的心。” —— 一部没有枪声却惊心动魄的电影。</div>
+    </div>
+
+    <div class="footer">本片推荐仅为剧情简介与观感分享，不含关键情节剧透，请放心观影。</div>
+  </div>
+</body>
+</html>

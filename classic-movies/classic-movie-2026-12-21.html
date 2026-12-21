@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一次别离</title>
+<style>
+  :root {
+    --bg: #0e0f13;
+    --card: #171922;
+    --card2: #1e202b;
+    --text: #e8e9ee;
+    --muted: #9aa0b0;
+    --accent: #e8b34b;
+    --accent2: #d94848;
+    --border: #2a2d3a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+    padding: 0;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 60px; }
+  .hero {
+    padding: 60px 20px 44px;
+    text-align: center;
+    background: linear-gradient(180deg, #1a1c27 0%, #0e0f13 100%);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 36px;
+  }
+  .hero .eyebrow { font-size: 0.82rem; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; margin-bottom: 14px; }
+  .hero h1 { font-size: 2.4rem; font-weight: 800; letter-spacing: 1px; margin-bottom: 8px; }
+  .hero .original { font-size: 1.05rem; color: var(--muted); font-style: italic; margin-bottom: 20px; }
+  .hero .meta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .chip { background: var(--card2); border: 1px solid var(--border); border-radius: 999px; padding: 5px 16px; font-size: 0.86rem; color: var(--text); }
+  .chip strong { color: var(--accent); font-weight: 700; }
+  .section { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px 26px; margin-bottom: 22px; }
+  .section h2 { font-size: 1.25rem; font-weight: 700; color: var(--accent); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .section h2::before { content: ""; width: 6px; height: 20px; background: var(--accent); border-radius: 3px; display: inline-block; }
+  .section p { font-size: 1.02rem; color: var(--text); margin-bottom: 12px; }
+  .section p:last-child { margin-bottom: 0; }
+  .rating { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-top: 8px; }
+  .rating .box { background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; }
+  .rating .num { font-size: 1.8rem; font-weight: 800; color: var(--accent); display: block; }
+  .rating .label { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+  .highlights { list-style: none; padding: 0; }
+  .highlights li { position: relative; padding: 10px 0 10px 28px; border-bottom: 1px solid var(--border); font-size: 1rem; }
+  .highlights li:last-child { border-bottom: none; }
+  .highlights li::before { content: "♪"; position: absolute; left: 4px; top: 10px; color: var(--accent); font-weight: 700; }
+  .quote { border-left: 4px solid var(--accent2); background: var(--card2); padding: 18px 22px; border-radius: 0 12px 12px 0; font-style: italic; color: var(--text); font-size: 1.05rem; }
+  .footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 32px; letter-spacing: 1px; }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.9rem; }
+    .section { padding: 22px 18px; }
+    .section p { font-size: 0.98rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <div class="eyebrow">经典电影推荐</div>
+    <h1>一次别离</h1>
+    <div class="original">Jodaeiye Nader az Simin / A Separation (2011)</div>
+    <div class="meta">
+      <span class="chip">导演：<strong>阿斯哈·法哈蒂</strong></span>
+      <span class="chip">主演：<strong>佩曼·莫阿迪</strong></span>
+      <span class="chip">类型：<strong>剧情 / 家庭</strong></span>
+      <span class="chip">片长：<strong>123 分钟</strong></span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="section">
+      <h2>剧情梗概</h2>
+      <p>德黑兰，一对结婚多年的夫妻站在了人生的岔路口：妻子西敏想把一家三口移居国外，给女儿更好的未来；丈夫纳德却放不下患有阿尔茨海默症的老父亲，坚持留下。签证一天天临近，争执无解，西敏收拾行李回了娘家。</p>
+      <p>独自撑起整个家的纳德，只好请来一位护工照顾父亲。一次看似寻常的争执之后，护工及她的家庭被卷入了这场风波，两个素不相识的家庭被推上法庭。每个人都在说真话，每个人的话里又都藏着难处——一个关于承诺、亲情与良心的难题，就此展开。</p>
+    </div>
+
+    <div class="section">
+      <h2>评分与口碑</h2>
+      <div class="rating">
+        <div class="box"><span class="num">8.7</span><span class="label">豆瓣评分</span></div>
+        <div class="box"><span class="num">8.4</span><span class="label">IMDb 评分</span></div>
+        <div class="box"><span class="num">金熊奖</span><span class="label">第 61 届柏林电影节</span></div>
+      </div>
+      <p style="margin-top:16px;">影片在第 61 届柏林国际电影节上一举拿下最高荣誉金熊奖，并同时包揽最佳男演员、最佳女演员两座银熊；次年又摘得第 84 届奥斯卡金像奖最佳外语片与金球奖最佳外语片，横扫全球四十余项大奖。</p>
+    </div>
+
+    <div class="section">
+      <h2>亮点所在</h2>
+      <ul class="highlights">
+        <li><strong>三十万美元的剧本奇迹</strong>——没有大场面、没有配乐煽情、演员多非专业出身，导演用极其质朴的手持镜头，拍出了让所有大制作汗颜的张力。</li>
+        <li><strong>没有反派的“罗生门”</strong>——丈夫、妻子、护工、法官……每个人都有自己的道理。影片不急着替谁站队，却让观众一次次在心里改判。</li>
+        <li><strong>细节即证据</strong>——一扇门、一个未说完的电话、一句孩子的证词，都可能在下一秒改变走向；看的时候请一定专心。</li>
+        <li><strong>结尾那个选择题</strong>——最后一个镜头留给观众的不是答案，而是一道需要自己完成的作业，看完很久都缓不过来（不剧透，放心看）。</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>为什么值得一看</h2>
+      <p>它没有英雄，也没有坏人，只有一群在亲情、信仰与生活重压里挣扎的普通人。正因为它不提供轻松的答案，才让这场“别离”如此像我们每个人的人生。</p>
+      <p>如果你是那种喜欢看完电影还和朋友争论一晚上的观众，这部片子会给足你弹药：每一个角色都可以被理解，也可以被质疑。</p>
+      <div class="quote">“真相是一块碎掉的镜子，每个碎片里都映着一个不同的人。” —— 一部让道德感无处安放的电影。</div>
+    </div>
+
+    <div class="footer">本片推荐仅为剧情简介与观感分享，不含关键情节剧透，请放心观影。</div>
+  </div>
+</body>
+</html>
