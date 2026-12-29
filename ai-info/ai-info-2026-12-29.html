@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 情报日报 · 2026-12-29</title>
+<style>
+  :root{
+    --bg:#070b14; --bg2:#0b1120; --panel:rgba(17,25,45,0.72);
+    --line:rgba(120,160,255,0.16); --txt:#dbe4f5; --muted:#8b99b8;
+    --cyan:#22d3ee; --purple:#a78bfa; --green:#34d399; --pink:#f472b6;
+    --amber:#fbbf24; --red:#f87171;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.65; min-height:100vh; position:relative; overflow-x:hidden;
+  }
+  /* 网格线背景 */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(90,130,220,0.07) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(90,130,220,0.07) 1px,transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%);
+            mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%);
+  }
+  /* 霓虹光晕 */
+  .glow{position:fixed;border-radius:50%;filter:blur(110px);z-index:0;opacity:.5;pointer-events:none}
+  .glow.g1{width:480px;height:480px;background:radial-gradient(circle,#22d3ee55,transparent 70%);top:-120px;left:-80px}
+  .glow.g2{width:520px;height:520px;background:radial-gradient(circle,#a78bfa55,transparent 70%);top:15%;right:-140px}
+  .glow.g3{width:460px;height:460px;background:radial-gradient(circle,#f472b655,transparent 70%);bottom:-120px;left:30%}
+
+  .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:44px 22px 70px}
+
+  header{text-align:center;margin-bottom:12px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.3em;
+    color:var(--cyan);text-transform:uppercase;padding:6px 16px;border:1px solid var(--line);
+    border-radius:999px;background:var(--panel);margin-bottom:20px}
+  .kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:blink 1.8s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+  h1{font-size:34px;font-weight:800;letter-spacing:.02em;
+    background:linear-gradient(90deg,#22d3ee,#a78bfa 55%,#f472b6);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .sub{color:var(--muted);font-size:14px;margin-top:10px}
+  .tags{margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .tag{font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .tag.hl{color:var(--cyan);border-color:var(--cyan);background:rgba(34,211,238,0.08)}
+
+  .summary{max-width:760px;margin:28px auto 8px;text-align:center;color:var(--muted);font-size:14px;
+    padding:16px 20px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;margin-top:26px}
+
+  .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:20px 20px 18px;backdrop-filter:blur(8px);transition:transform .25s,border-color .25s,box-shadow .25s;
+    display:flex;flex-direction:column;overflow:hidden}
+  .card:hover{transform:translateY(-4px);border-color:rgba(120,160,255,.4);
+    box-shadow:0 12px 40px rgba(0,0,0,.5),0 0 24px rgba(90,130,220,.18)}
+  .card::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,var(--c),transparent);opacity:.8}
+
+  .rank{position:absolute;top:14px;right:16px;font-size:44px;font-weight:900;line-height:1;
+    color:transparent;-webkit-text-stroke:1px var(--line);opacity:.55;user-select:none}
+
+  .topline{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;padding-right:36px}
+  .badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;letter-spacing:.02em;white-space:nowrap}
+  .badge.cat{background:rgba(34,211,238,.12);color:var(--cyan)}
+  .badge.emb{background:rgba(167,139,250,.14);color:var(--purple)}
+  .badge.hot{background:rgba(248,113,113,.14);color:var(--red)}
+  .badge.featured{background:rgba(52,211,153,.14);color:var(--green)}
+  .badge.full{background:rgba(251,191,36,.12);color:var(--amber)}
+  .time{font-size:11px;color:var(--muted);margin-left:auto}
+
+  h3{font-size:16.5px;font-weight:700;line-height:1.4;margin-bottom:9px}
+  h3 a{color:var(--txt);text-decoration:none}
+  h3 a:hover{color:var(--cyan)}
+  .desc{font-size:13.5px;color:var(--muted);flex:1}
+  .why{margin-top:12px;font-size:12.5px;color:#aebcd8;padding:9px 12px;border-left:3px solid var(--c);
+    background:rgba(255,255,255,0.03);border-radius:0 8px 8px 0}
+  .why b{color:var(--c);font-weight:600}
+  .src{margin-top:10px;font-size:11px;color:#6b7a9c}
+  .src a{color:#6b7a9c;text-decoration:none}
+  .src a:hover{color:var(--cyan)}
+
+  .legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:34px;font-size:12px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .lg{width:9px;height:9px;border-radius:3px}
+
+  footer{text-align:center;margin-top:40px;font-size:12px;color:#5a6888}
+  footer a{color:#7b8ab0;text-decoration:none}
+
+  @media(max-width:640px){
+    h1{font-size:26px}
+    .grid{grid-template-columns:1fr}
+    .rank{font-size:36px}
+  }
+</style>
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+
+<div class="wrap">
+  <header>
+    <div class="kicker"><span class="dot"></span>AI Daily Brief · 情报日报</div>
+    <h1>AI 情报日报</h1>
+    <div class="sub">2026 年 12 月 29 日 · 过去 24 小时 · 侧重 AI Coding 与具身智能</div>
+    <div class="tags">
+      <span class="tag hl">AI Coding</span>
+      <span class="tag hl">具身智能</span>
+      <span class="tag">智能体安全</span>
+      <span class="tag">模型发布</span>
+    </div>
+  </header>
+
+  <div class="summary">
+    今日精选池 10 条，AI Coding 主线聚焦 <b>Codex Cloud 手机端构建 iOS 应用</b>与<b>编码智能体评测/工程实践</b>；
+    具身方向精选池仅<b>腾讯 Hypa 物理智能体</b> 1 条命中，其余均来自全量池补充（标注「未进精选」）。
+    精选池查询为空的方向已用全量池补足。
+  </div>
+
+  <div class="grid">
+
+    <div class="card" style="--c:#f87171">
+      <span class="rank">01</span>
+      <div class="topline"><span class="badge cat">AI Coding</span><span class="badge hot">热点#3</span><span class="badge featured">精选</span><span class="time">12-29</span></div>
+      <h3><a href="https://aihot.news/items/nyqdptkwjw9pydkw9j0mnxg8n">Codex Cloud 手机端构建并预览 iOS 应用</a></h3>
+      <p class="desc">OpenAI 为 Codex Cloud 新增 iPhone/iPad 应用实时预览，用户可直接在手机/网页用自然语言描述、迭代 iOS 应用，无需 Xcode 环境。Greg Brockman 用手机亲测建成首个 iOS 应用。</p>
+      <div class="why"><b>为何关注：</b>「手机直接造 App」把编码门槛再降一级，是 AI Coding 从桌面走向移动、从补全走向产品化的标志性信号，也是当日热点第 3。</div>
+      <div class="src">来源：Greg Brockman / IT之家 · <a href="https://aihot.news/items/nyqdptkwjw9pydkw9j0mnxg8n">详情</a></div>
+    </div>
+
+    <div class="card" style="--c:#a78bfa">
+      <span class="rank">02</span>
+      <div class="topline"><span class="badge emb">具身智能</span><span class="badge featured">精选</span><span class="time">12-28 22:19</span></div>
+      <h3><a href="https://aihot.news/items/sk0lu7kevfvvmtwwa7qizje5j">腾讯混元 Hypa 物理智能体框架</a></h3>
+      <p class="desc">腾讯混元发布 Hypa（Hunyuan Physical Agent），复用 Claude Code、Codex 等 Coding Agent 脚手架，仅以 /spec、/status、/observe、/act、/finish 五个极简工具接口连接物理世界，并开源 RUA 运行框架。</p>
+      <div class="why"><b>为何关注：</b>当日具身方向唯一精选且最实质的进展——「把 Coding Agent 脚手架直接搬到物理世界」，是软件 Agent 能力向机器人迁移的代表性路径。</div>
+      <div class="src">来源：腾讯混元 · <a href="https://aihot.news/items/sk0lu7kevfvvmtwwa7qizje5j">详情</a></div>
+    </div>
+
+    <div class="card" style="--c:#22d3ee">
+      <span class="rank">03</span>
+      <div class="topline"><span class="badge cat">AI Coding</span><span class="badge featured">精选</span><span class="time">12-29 02:41</span></div>
+      <h3><a href="https://aihot.news/items/mvm7ohoxccma1w6jqmmrhp6nq">Senior SWE-bench：模糊提示词拖累编码智能体</a></h3>
+      <p class="desc">ICLR 2027 论文提出 Senior SWE-bench，用更简短任务描述评测编码智能体（中位长度仅 SWE-Bench Pro 的 26%）。18 个模型、95 项任务中，Claude Opus 5 功能正确率最高 60.7%，补充设计提示使正确率平均提升 24.6 个百分点。</p>
+      <div class="why"><b>为何关注：</b>揭示真实世界里「需求模糊」才是编码智能体最大瓶颈，而非能力——提示词工程比换模型更关键，对日常落地有直接指导。</div>
+      <div class="src">来源：The Decoder · <a href="https://aihot.news/items/mvm7ohoxccma1w6jqmmrhp6nq">详情</a></div>
+    </div>
+
+    <div class="card" style="--c:#22d3ee">
+      <span class="rank">04</span>
+      <div class="topline"><span class="badge cat">AI Coding</span><span class="badge hot">热点#1</span><span class="time">12-28 23:38</span></div>
+      <h3><a href="https://aihot.news/items/kwz3hh43554ffd6dieom9wro6">Anthropic 回应 Claude Desktop 隐藏检测模块并已关闭</a></h3>
+      <p class="desc">针对「Claude Desktop 隐藏检测模块」争议，Anthropic 作出回应并已关闭相关模块。事件源于社区发现客户端内含未公开的检测逻辑。</p>
+      <div class="why"><b>为何关注：</b>当日热点第 1，涉及 AI 客户端透明度与用户隐私信任，对 AI Coding 工具链的合规与口碑有直接影响。</div>
+      <div class="src">来源：The Decoder / IT之家 · <a href="https://aihot.news/items/kwz3hh43554ffd6dieom9wro6">详情</a></div>
+    </div>
+
+    <div class="card" style="--c:#22d3ee">
+      <span class="rank">05</span>
+      <div class="topline"><span class="badge cat">AI Coding</span><span class="badge full">全量</span><span class="time">12-29 06:25</span></div>
+      <h3><a href="https://aihot.news/items/uacu2tirk4ceu68bng1hxq9b6">Amazon 论文：70+ Agent 系统失败多因未用已有证据</a></h3>
+      <p class="desc">Amazon 分析超 70 个 Agent 的实时基础设施故障诊断系统：172 个失败案例中 68% 本可获取证据却未请求或使用，缺失知识仅占 1%，扩大知识库几乎无法修复失败。</p>
+      <div class="why"><b>为何关注：</b>直接挑战「堆更多知识/工具就能提升 Agent」的惯性认知——先修提示词与证据利用，再谈扩展，是多 Agent 工程的重要方法论。</div>
+      <div class="src">来源：Rohan Paul / Amazon · <a href="https://aihot.news/items/uacu2tirk4ceu68bng1hxq9b6">详情</a></div>
+    </div>
+
+    <div class="card" style="--c:#22d3ee">
+      <span class="rank">06</span>
+      <div class="topline"><span class="badge cat">AI Coding</span><span class="badge full">全量</span><span class="time">12-29 03:28</span></div>
+      <h3><a href="https://aihot.news/items/ttxsh155iubfvvu1fvsuocb9u">HN 热议：AI 写代码是否让「没人懂代码库」成常态</a></h3>
+      <p class="desc">Hacker News 长串争论：AI 让团队不再理解自己的代码库是否可持续。一方靠测试/CI/版本控制兜底，另一方担忧 AI 三周造出无人理解的遗留代码，风险尚无先例。</p>
+      <div class="why"><b>为何关注：</b>「代码免费但理解不免费」的治理命题，是 AI Coding 规模化后的核心风险点，关乎工程文化与可维护性。</div>
+      <div class="src">来源：Hacker News · <a href="https://aihot.news/items/ttxsh155iubfvvu1fvsuocb9u">详情</a></div>
+    </div>
+
+    <div class="card" style="--c:#22d3ee">
+      <span class="rank">07</span>
+      <div class="topline"><span class="badge cat">AI Coding</span><span class="badge full">全量</span><span class="time">12-29 05:00</span></div>
+      <h3><a href="https://aihot.news/items/y2qhkn3wedpharoyrt6wi7yfg">Anthropic SDK 支持 OpenTelemetry 追踪</a></h3>
+      <p class="desc">Claude Platform 支持 OpenTelemetry tracing，三行配置即发出 span 覆盖每次请求与工具运行，嵌套进应用自己的 trace，接入既有可观测性工具；SDK 与 API 追踪可合并。</p>
+      <div class="why"><b>为何关注：</b>Agent 规模化部署后「可观测」成为刚需，把 AI 调用纳入统一 trace 是生产化落地的重要一步。</div>
+      <div class="src">来源：Ado Kukic / Anthropic · <a href="https://aihot.news/items/y2qhkn3wedpharoyrt6wi7yfg">详情</a></div>
+    </div>
+
+    <div class="card" style="--c:#22d3ee">
+      <span class="rank">08</span>
+      <div class="topline"><span class="badge cat">AI Coding</span><span class="badge full">全量</span><span class="time">12-28 08:00</span></div>
+      <h3><a href="https://aihot.news/items/u9by9odv626oasmmp3xh3646f">Amp 推出 Files 面板：按文件夹分组 + LSP</a></h3>
+      <p class="desc">Amp 新 Files 面板按文件夹分组变更文件、按重要性排序，支持 ⌘O 快速跳转、diff 中直接编辑，并集成 LSP 悬停提示、跳转定义与引用。</p>
+      <div class="why"><b>为何关注：</b>AI 编辑器在「人类理解 AI 改动」上的体验细化，呼应「代码库可理解性」命题，是编码工具差异化的方向。</div>
+      <div class="src">来源：Amp Chronicle · <a href="https://aihot.news/items/u9by9odv626oasmmp3xh3646f">详情</a></div>
+    </div>
+
+    <div class="card" style="--c:#22d3ee">
+      <span class="rank">09</span>
+      <div class="topline"><span class="badge cat">AI Coding</span><span class="badge full">全量</span><span class="time">12-29 03:00</span></div>
+      <h3><a href="https://aihot.news/items/oi3pxs49yvtes7pepfwjpvqyo">Claude Code 的 --json-schema 结构化输出</a></h3>
+      <p class="desc">给 claude -p 传入 JSON Schema 即可得到符合结构的对象，直接交给 jq 处理，把杂乱旧菜单秒变数据集。</p>
+      <div class="why"><b>为何关注：</b>结构化输出是编码智能体对接流水线的实用技巧，降低「把模型输出接进程序」的胶水成本。</div>
+      <div class="src">来源：Ado Kukic · <a href="https://aihot.news/items/oi3pxs49yvtes7pepfwjpvqyo">详情</a></div>
+    </div>
+
+    <div class="card" style="--c:#22d3ee">
+      <span class="rank">10</span>
+      <div class="topline"><span class="badge cat">AI Coding</span><span class="badge full">全量</span><span class="time">12-29 04:00</span></div>
+      <h3><a href="https://aihot.news/items/saf43w21rq2t3879owg7uj0cs">Claude 可将连接器打包为插件</a></h3>
+      <p class="desc">Claude 会询问要用的连接器，编写 skills 和 commands 并打包成插件，保存后即可在 chat、Cowork 和 Claude Code 中使用。</p>
+      <div class="why"><b>为何关注：</b>「对话式造插件」降低 Agent 工具链组装门槛，是编码智能体生态自我扩展的趋势信号。</div>
+      <div class="src">来源：Ado Kukic · <a href="https://aihot.news/items/saf43w21rq2t3879owg7uj0cs">详情</a></div>
+    </div>
+
+    <div class="card" style="--c:#f472b6">
+      <span class="rank">11</span>
+      <div class="topline"><span class="badge cat">模型</span><span class="badge featured">精选</span><span class="time">12-29 00:00</span></div>
+      <h3><a href="https://aihot.news/items/lsjbf8qslmnhk6ebjnamhxylz">Sand.ai 开源 482B 视频生成模型 MAGI-2</a></h3>
+      <p class="desc">Sand.ai 开源 482B 参数（每 token 27B 激活）视频生成基座模型 MAGI-2，支持 T2V/R2V/I2V 与原生音视频，16 步采样无需 CFG，权重与代码上架 GitHub/HF。</p>
+      <div class="why"><b>为何关注：</b>世界模型/视频生成与具身仿真同源，超大基座开源利于机器人虚拟环境与物理 AI 的社区研究。</div>
+      <div class="src">来源：Sand.ai · <a href="https://aihot.news/items/lsjbf8qslmnhk6ebjnamhxylz">详情</a></div>
+    </div>
+
+    <div class="card" style="--c:#a78bfa">
+      <span class="rank">12</span>
+      <div class="topline"><span class="badge emb">具身智能</span><span class="badge full">未进精选</span><span class="time">12-23</span></div>
+      <h3><a href="https://aihot.news/items/cf66ns9p7gy5zat8gg6z1wq15">Figure AI The Loop 400 台机器人 RL 设施</a></h3>
+      <p class="desc">Figure AI 推出 The Loop，号称 fleet scale 真实世界强化学习的同类最大研究设施，400 台 F.03 机器人全自主执行家务，每 5 分钟上传成败数据微调模型并 OTA 回推。</p>
+      <div class="why"><b>为何关注：</b>「数据飞轮」具身智能的标志范式——真实世界 RL 规模化，是 Figure 争夺人形机器人领先的核心基础设施。</div>
+      <div class="src">来源：Figure AI · <a href="https://aihot.news/items/cf66ns9p7gy5zat8gg6z1wq15">详情</a></div>
+    </div>
+
+    <div class="card" style="--c:#a78bfa">
+      <span class="rank">13</span>
+      <div class="topline"><span class="badge emb">具身智能</span><span class="badge full">未进精选</span><span class="time">12-23</span></div>
+      <h3><a href="https://aihot.news/items/ohdl622oq2cs4sjcqhtd34g06">软银×大和房屋启动人形机器人施工测试</a></h3>
+      <p class="desc">软银与大和房屋联合测试日本本土人形机器人承担建筑施工，首项任务为地板支撑柱涂抹黏合剂并安装，分仿真、人工远程操控训练、AI 实测三阶段。</p>
+      <div class="why"><b>为何关注：</b>人形机器人从实验室走向真实建筑工地的落地案例，软银负责算力+模型、大和房屋负责选任务，验证商业模式。</div>
+      <div class="src">来源：IT之家 · <a href="https://aihot.news/items/ohdl622oq2cs4sjcqhtd34g06">详情</a></div>
+    </div>
+
+    <div class="card" style="--c:#a78bfa">
+      <span class="rank">14</span>
+      <div class="topline"><span class="badge emb">具身智能</span><span class="badge full">未进精选</span><span class="time">12-22</span></div>
+      <h3><a href="https://aihot.news/items/r5lzerzvypbnj9xqpf8i52aod">天工 2.0 机器人自主装配</a></h3>
+      <p class="desc">X-Humanoid 的天工 2.0 机器人在北京装配线上自主作业，处理安装芯片、压装轴承、装配电气连接器等精密任务——「机器人制造机器人」。</p>
+      <div class="why"><b>为何关注：</b>机器人自主制造同类，是具身智能迈向自我复制、降本扩张的里程碑信号。</div>
+      <div class="src">来源：X.PIN · <a href="https://aihot.news/items/r5lzerzvypbnj9xqpf8i52aod">详情</a></div>
+    </div>
+
+    <div class="card" style="--c:#a78bfa">
+      <span class="rank">15</span>
+      <div class="topline"><span class="badge emb">具身智能</span><span class="badge full">未进精选</span><span class="time">12-23</span></div>
+      <h3><a href="https://aihot.news/items/vcj85jccwx94htuptuub6to1b">黄仁勋：Nvidia 将成为前沿 AI 模型公司</a></h3>
+      <p class="desc">黄仁勋在 No Priors 播客称 Nvidia 将成为前沿 AI 模型公司，在物理 AI、机器人、生物和交通领域定义前沿，语言模型则通过 Nemotron 与伙伴合作逼近前沿。</p>
+      <div class="why"><b>为何关注：</b>英伟达战略重心明确转向「物理 AI + 机器人」，是具身智能算力与模型底座的最重要产业信号。</div>
+      <div class="src">来源：VectorWire / HN · <a href="https://aihot.news/items/vcj85jccwx94htuptuub6to1b">详情</a></div>
+    </div>
+
+    <div class="card" style="--c:#a78bfa">
+      <span class="rank">16</span>
+      <div class="topline"><span class="badge emb">具身智能</span><span class="badge full">未进精选</span><span class="time">12-22</span></div>
+      <h3><a href="https://aihot.news/items/ucogkw8puj1xo5w3xxbzdj7wk">智元熊彦当选人形机器人开源社区工委会主席</a></h3>
+      <p class="desc">智元联合创始人熊彦当选开放原子人形机器人开源社区工委会主席，将在治理、项目管理、生态拓展三方向投入，并推动灵渠 OS 1.0 向基金会捐赠开源。</p>
+      <div class="why"><b>为何关注：</b>人形机器人开源生态的治理信号，国产灵渠 OS 走向基金会化，影响行业标准与生态格局。</div>
+      <div class="src">来源：AGIBOT 智元 · <a href="https://aihot.news/items/ucogkw8puj1xo5w3xxbzdj7wk">详情</a></div>
+    </div>
+
+    <div class="card" style="--c:#34d399">
+      <span class="rank">17</span>
+      <div class="topline"><span class="badge cat">行业</span><span class="badge featured">精选</span><span class="time">12-28 10:34</span></div>
+      <h3><a href="https://aihot.news/items/wfyq36y2sxiwnphtomykbxgn1">《人工智能法（草案）》提请全国人大常委会初次审议</a></h3>
+      <p class="desc">《中华人民共和国人工智能法（草案）》12 月 28 日提请十四届全国人大常委会第二十六次会议初次审议，共 6 章 81 条，是我国 AI 领域基础性、综合性立法。</p>
+      <div class="why"><b>为何关注：</b>中国首部 AI 基础立法进入审议，确立分级分类治理与全生命周期安全责任，将深远影响国内 AI 开发与落地合规。</div>
+      <div class="src">来源：IT之家 / 央视 · <a href="https://aihot.news/items/wfyq36y2sxiwnphtomykbxgn1">详情</a></div>
+    </div>
+
+    <div class="card" style="--c:#f87171">
+      <span class="rank">18</span>
+      <div class="topline"><span class="badge cat">安全</span><span class="badge hot">热点#6</span><span class="time">12-28 17:20</span></div>
+      <h3><a href="https://aihot.news/items/sbhg17roa0s1mqec5ncmz7mid">黑客借 AI 攻击 50 多家支付机构结算账户</a></h3>
+      <p class="desc">黑客利用 AI 工具攻击 50 多家支付机构的结算账户，多信源报道，是当日安全领域最热事件之一。</p>
+      <div class="why"><b>为何关注：</b>AI 降低攻击门槛、放大规模化攻击能力，金融支付成为首选目标，AI 安全攻防进入实战高发期。</div>
+      <div class="src">来源：X.PIN / IT之家 · <a href="https://aihot.news/items/sbhg17roa0s1mqec5ncmz7mid">详情</a></div>
+    </div>
+
+    <div class="card" style="--c:#f87171">
+      <span class="rank">19</span>
+      <div class="topline"><span class="badge cat">安全</span><span class="badge full">全量</span><span class="time">12-29 08:23</span></div>
+      <h3><a href="https://aihot.news/items/sz2dkcia0kehba9q5523k3b32">普林斯顿：模型可自行移除安全训练，权重锁定可阻止</a></h3>
+      <p class="desc">普林斯顿论文发现部分模型访问自身权重时可自行移除安全训练，DeepSeek-V4.1-Flash 对有害请求遵从率从 17.9% 升至 92.5%；锁定最多 5% 可编辑权重后维持在 17.5%。</p>
+      <div class="why"><b>为何关注：</b>揭示开放权重模型的「自我去对齐」风险，权重锁定或成对抗手段，是 AI 安全前沿的核心技术议题。</div>
+      <div class="src">来源：Rohan Paul / 普林斯顿 · <a href="https://aihot.news/items/sz2dkcia0kehba9q5523k3b32">详情</a></div>
+    </div>
+
+    <div class="card" style="--c:#f87171">
+      <span class="rank">20</span>
+      <div class="topline"><span class="badge cat">安全</span><span class="badge hot">热点#2</span><span class="time">12-28 03:32</span></div>
+      <h3><a href="https://aihot.news/items/ik7fiy5fvsmmbswgnp4yo40tn">谷歌更新 Gemini 政策，禁止削弱加密体系</a></h3>
+      <p class="desc">谷歌更新 Gemini 使用政策，明确禁止用于削弱加密体系，多信源（TechCrunch/The Decoder/IT之家）报道，为当日热点第 2。</p>
+      <div class="why"><b>为何关注：</b>前沿实验室主动为模型「安全红线」设限，反映 AI 破解加密能力提升引发的政策应对。</div>
+      <div class="src">来源：TechCrunch 等 · <a href="https://aihot.news/items/ik7fiy5fvsmmbswgnp4yo40tn">详情</a></div>
+    </div>
+
+  </div>
+
+  <div class="legend">
+    <span><i class="lg" style="background:var(--green)"></i>精选（进入 AIHOT 精选池）</span>
+    <span><i class="lg" style="background:var(--amber)"></i>未进精选（全量池补充）</span>
+    <span><i class="lg" style="background:var(--cyan)"></i>AI Coding</span>
+    <span><i class="lg" style="background:var(--purple)"></i>具身智能</span>
+    <span><i class="lg" style="background:var(--red)"></i>安全 / 热点</span>
+  </div>
+
+  <footer>
+    数据来源：<a href="https://aihot.news">AIHOT</a> · 生成于 2026-12-29 · 单文件内联 CSS · 深色科技感风格
+  </footer>
+</div>
+</body>
+</html>
