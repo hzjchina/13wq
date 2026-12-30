@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>浪潮</title>
+<style>
+  :root{
+    --bg:#0f1220;
+    --card:#1a1f33;
+    --card2:#20273f;
+    --text:#e8ecf7;
+    --muted:#9aa3c0;
+    --accent:#4f7cff;
+    --gold:#f5c04c;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:linear-gradient(180deg,#0a0c18 0%,#0f1220 40%,#151a2e 100%);
+    color:var(--text);
+    line-height:1.8;
+    min-height:100vh;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:32px 20px 60px;}
+  .hero{
+    text-align:center;padding:48px 24px;border-radius:18px;
+    background:radial-gradient(120% 120% at 50% 0%,#26335c 0%,var(--card) 55%,#151a2e 100%);
+    border:1px solid #2a3352;margin-bottom:28px;
+  }
+  .hero .tag{
+    display:inline-block;font-size:13px;letter-spacing:2px;color:var(--gold);
+    border:1px solid rgba(245,192,76,.4);padding:4px 14px;border-radius:20px;margin-bottom:18px;
+  }
+  .hero h1{font-size:40px;font-weight:800;letter-spacing:4px;margin-bottom:8px;}
+  .hero .en{font-size:15px;color:var(--muted);letter-spacing:1px;margin-bottom:14px;}
+  .hero .meta{font-size:14px;color:var(--muted);}
+  .hero .meta span{color:var(--accent);font-weight:600;margin:0 6px;}
+  .score-row{
+    display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:22px;
+  }
+  .score{
+    background:var(--card2);border:1px solid #2c3656;border-radius:12px;
+    padding:12px 22px;text-align:center;
+  }
+  .score .num{font-size:24px;font-weight:800;color:var(--gold);}
+  .score .lbl{font-size:12px;color:var(--muted);margin-top:2px;}
+  .card{
+    background:var(--card);border:1px solid #2a3352;border-radius:16px;
+    padding:28px;margin-bottom:20px;
+  }
+  .card h2{
+    font-size:20px;font-weight:700;margin-bottom:16px;padding-left:12px;
+    border-left:4px solid var(--accent);
+  }
+  .card p{font-size:16px;color:#d3d9ea;margin-bottom:12px;}
+  .card p:last-child{margin-bottom:0;}
+  .hl{color:var(--gold);font-weight:600;}
+  ul{list-style:none;}
+  ul li{
+    font-size:15.5px;color:#d3d9ea;padding:10px 0 10px 26px;position:relative;
+    border-bottom:1px dashed #2c3656;
+  }
+  ul li:last-child{border-bottom:none;}
+  ul li::before{
+    content:"◆";position:absolute;left:6px;color:var(--accent);font-size:12px;top:14px;
+  }
+  .why{
+    background:linear-gradient(135deg,#1c2542 0%,var(--card) 100%);
+    border-left:4px solid var(--gold);
+  }
+  .footer{
+    text-align:center;color:var(--muted);font-size:13px;margin-top:32px;letter-spacing:1px;
+  }
+  @media(max-width:480px){
+    .hero h1{font-size:32px;}
+    .card{padding:22px 18px;}
+    .card p{font-size:15px;}
+    ul li{font-size:14.5px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="tag">今 日 经 典</div>
+    <h1>浪潮</h1>
+    <div class="en">Die Welle · 2008 · 德国</div>
+    <div class="meta">导演 <span>丹尼斯·甘塞尔</span> 主演 <span>于尔根·福格尔</span></div>
+    <div class="score-row">
+      <div class="score"><div class="num">8.7</div><div class="lbl">豆瓣评分</div></div>
+      <div class="score"><div class="num">7.6</div><div class="lbl">IMDb</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>剧情梗概</h2>
+    <p>一位中学老师在一门关于「独裁政治」的课程中，原本只想用一堂轻松的示范课让学生体会何为集体、何为纪律。他提出一个假设性的实验，让全班同学建立一个小团体，有统一的名称、口号、手势与着装。没想到，这个本应在一周内结束的课堂游戏，迅速在校园里发酵——原本各怀心思的青少年，竟然在短短几天内被一种强大的归属感与纪律感所裹挟，组织不断扩张，排异与盲从悄然滋生，最终走向了任何人都始料未及的方向。</p>
+    <p class="hl">本片根据 1967 年美国加州一所高中发生的真实教学实验改编。</p>
+  </div>
+
+  <div class="card">
+    <h2>亮点所在</h2>
+    <ul>
+      <li><span class="hl">真实事件改编</span> —— 一个真实发生过的高中课堂实验，让荒诞变得触手可及、令人脊背发凉。</li>
+      <li><span class="hl">精准的社会寓言</span> —— 用短短一周的校园故事，剖析集体主义、从众心理与权力如何侵蚀个体的理性。</li>
+      <li><span class="hl">层层递进的节奏</span> —— 从轻松玩笑到步步失控，情绪张力一路拉满，几乎让人喘不过气。</li>
+      <li><span class="hl">克制而有冲击力的表演</span> —— 群像塑造真实可信，没有一个角色是脸谱化的。</li>
+    </ul>
+  </div>
+
+  <div class="card why">
+    <h2>为什么值得一看</h2>
+    <p>它是一部会让人「看完之后沉默很久」的电影。我们总以为极端的集体狂热离自己很远，但《浪潮》用一个极简的校园实验告诉你：它可能只需要一次口号、一个手势、一件同款的白衬衫。它没有说教，却用最冷静的方式照见人心深处对归属与服从的本能渴望。</p>
+    <p>在这个信息与立场都极易被放大的时代，重温这部片子，就是一次关于「独立思考」的自我提醒。它节奏明快、篇幅精悍，又足够深刻，是那种「看完会想找人聊一聊」的电影。</p>
+  </div>
+
+  <div class="footer">— 经典电影推荐 · 每日一部 —</div>
+
+</div>
+</body>
+</html>

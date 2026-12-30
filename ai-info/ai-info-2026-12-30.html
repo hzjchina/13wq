@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 情报日报 · 2026-12-30</title>
+<style>
+:root{
+  --bg:#0a0e17;
+  --bg2:#0d1320;
+  --card:#111827;
+  --card2:#151d2e;
+  --line:#1e293b;
+  --txt:#e2e8f0;
+  --sub:#94a3b8;
+  --accent:#00e5ff;
+  --accent2:#7c4dff;
+  --pink:#ff4d8d;
+  --green:#34d399;
+  --gold:#fbbf24;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);
+  color:var(--txt);
+  min-height:100vh;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+/* 背景网格 + 光晕 */
+.bg-grid{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(30,41,59,.45) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(30,41,59,.45) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%);
+}
+.glow{
+  position:fixed;border-radius:50%;filter:blur(120px);z-index:0;pointer-events:none;opacity:.55;
+}
+.glow-1{width:520px;height:520px;background:radial-gradient(circle,rgba(0,229,255,.35),transparent 70%);top:-120px;left:-80px;}
+.glow-2{width:600px;height:600px;background:radial-gradient(circle,rgba(124,77,255,.32),transparent 70%);top:10%;right:-150px;}
+.glow-3{width:500px;height:500px;background:radial-gradient(circle,rgba(255,77,141,.22),transparent 70%);bottom:-100px;left:30%;}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 20px;}
+/* 头部 */
+header{padding:56px 0 28px;text-align:center;}
+.badge{
+  display:inline-block;font-size:12px;letter-spacing:3px;color:var(--accent);
+  border:1px solid rgba(0,229,255,.4);padding:5px 16px;border-radius:999px;
+  background:rgba(0,229,255,.06);margin-bottom:18px;text-transform:uppercase;
+}
+h1{
+  font-size:clamp(26px,4.5vw,42px);font-weight:800;letter-spacing:1px;
+  background:linear-gradient(120deg,#e2e8f0,#7dd3fc 45%,#a78bfa);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.meta{margin-top:14px;color:var(--sub);font-size:14px;}
+.meta b{color:var(--accent);}
+.tag-row{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.tag{
+  font-size:12px;padding:4px 12px;border-radius:6px;border:1px solid var(--line);
+  color:var(--sub);background:var(--card2);
+}
+.tag.hot{border-color:rgba(255,77,141,.4);color:var(--pink);}
+.tag.code{border-color:rgba(0,229,255,.4);color:var(--accent);}
+.tag.embody{border-color:rgba(52,211,153,.4);color:var(--green);}
+/* 概览条 */
+.overview{
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:30px 0 8px;
+}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:14px 22px;text-align:center;min-width:120px;
+}
+.stat .n{font-size:26px;font-weight:800;color:var(--accent);}
+.stat .l{font-size:12px;color:var(--sub);margin-top:2px;}
+/* 卡片网格 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;margin:20px 0 50px;}
+.card{
+  background:linear-gradient(160deg,var(--card2),var(--card));
+  border:1px solid var(--line);border-radius:16px;padding:20px;
+  position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s;
+  display:flex;flex-direction:column;
+}
+.card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.card:hover{transform:translateY(-4px);border-color:rgba(0,229,255,.4);box-shadow:0 12px 40px rgba(0,229,255,.1);}
+.card:hover::before{opacity:1;}
+.card-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;}
+.rank{
+  flex:none;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:15px;background:rgba(0,229,255,.1);color:var(--accent);
+  border:1px solid rgba(0,229,255,.3);
+}
+.rank.top{background:rgba(255,77,141,.12);color:var(--pink);border-color:rgba(255,77,141,.4);}
+.card h3{font-size:16px;font-weight:700;line-height:1.45;color:#f1f5f9;}
+.badge-mini{
+  display:inline-block;font-size:10px;padding:2px 8px;border-radius:5px;margin-left:6px;vertical-align:1px;
+}
+.badge-mini.sel{background:rgba(251,191,36,.15);color:var(--gold);border:1px solid rgba(251,191,36,.35);}
+.badge-mini.full{background:rgba(148,163,184,.12);color:var(--sub);border:1px solid var(--line);}
+.card .src{font-size:12px;color:var(--sub);margin:6px 0 4px;}
+.card .src span{color:var(--accent);}
+.card .desc{font-size:13.5px;color:var(--sub);flex:1;}
+.card .why{
+  margin-top:12px;padding:9px 12px;border-radius:8px;font-size:12.5px;
+  background:rgba(0,229,255,.05);border-left:2px solid var(--accent);color:#9fc8d9;
+}
+.card .why b{color:var(--accent);}
+.card .link{
+  margin-top:12px;font-size:12px;color:var(--accent);text-decoration:none;opacity:.8;
+}
+.card .link:hover{opacity:1;text-decoration:underline;}
+footer{
+  padding:34px 20px 50px;text-align:center;color:var(--sub);font-size:12.5px;
+  border-top:1px solid var(--line);
+}
+footer .dot{color:var(--accent);}
+@media(max-width:640px){
+  .grid{grid-template-columns:1fr;}
+  header{padding:40px 0 20px;}
+}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+<div class="glow glow-3"></div>
+
+<div class="wrap">
+  <header>
+    <div class="badge">AI INTELLIGENCE DAILY</div>
+    <h1>AI 情报日报</h1>
+    <div class="meta">2026-12-30 · 过去 24 小时 · 侧重 <b>AI coding</b> 与 <b>具身智能</b></div>
+    <div class="tag-row">
+      <span class="tag hot">🔥 热度降序</span>
+      <span class="tag code">⌨️ AI coding</span>
+      <span class="tag embody">🤖 具身智能</span>
+      <span class="tag">数据源 AI HOT · aihot.news</span>
+    </div>
+    <div class="overview">
+      <div class="stat"><div class="n">20</div><div class="l">精选条目</div></div>
+      <div class="stat"><div class="n" style="color:#fbbf24;">7</div><div class="l">进入精选</div></div>
+      <div class="stat"><div class="n" style="color:#94a3b8;">13</div><div class="l">全量池补充</div></div>
+      <div class="stat"><div class="n" style="color:#34d399;">6</div><div class="l">具身方向</div></div>
+    </div>
+  </header>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-head"><div class="rank top">1</div><h3>谷歌披露 Gemini 4 测试环境遭入侵，部分模型代码被窃<span class="badge-mini sel">精选</span></h3></div>
+      <div class="src">Google Blog · <span>12-29 22:00</span></div>
+      <p class="desc">谷歌官方确认，2026 年 12 月 24–25 日其托管 Gemini 模型的独立云端测试环境遭网络入侵，攻击者利用员工凭据漏洞窃取了 Gemini 4 Hydrogen 与 Carbon 两个已公开模型的部分代码副本，FBI 已介入。</p>
+      <div class="why"><b>为何关注：</b>当日最热事件（多信源发酵），前沿模型代码安全边界与供应链防护的真实样本，直接关联企业私有部署的威胁模型。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank top">2</div><h3>Anthropic 就 Claude Desktop 隐藏检测模块致歉并移除<span class="badge-mini sel">精选</span></h3></div>
+      <div class="src">The Verge / IT之家 · <span>12-29 22:02</span></div>
+      <p class="desc">Anthropic 工程师 Addy Osmani 就 Claude 桌面版内置的系统指纹检测模块公开致歉，承认检测范围超出需要、沟通不透明。测试 12-15 启动、12-27 结束，涉及不到 10% 账户，公司称未读取聊天内容并已删除收集数据。</p>
+      <div class="why"><b>为何关注：</b>引发对「客户端隐形遥测」的信任危机讨论，HN 热帖质疑企业风险由客户承担，是 AI 工具合规与透明度的标志性事件。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank top">3</div><h3>Codex 预览版支持 iPhone / iPad 应用开发<span class="badge-mini full">全量</span></h3></div>
+      <div class="src">IT之家 · <span>12-29 07:07</span></div>
+      <p class="desc">OpenAI Codex 预览版新增移动端构建能力，可在云端直接构建、预览 iOS 应用，进一步把「用自然语言写完整应用」推向移动开发场景。</p>
+      <div class="why"><b>为何关注：</b>AI coding 从 Web 后端走向移动端全栈，Codex 云构建闭环加速个人开发者与原型验证的效率。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">4</div><h3>字节 Seed 发布 SeedWorld 1.0 Preview 世界模型<span class="badge-mini sel">精选</span></h3></div>
+      <div class="src">字节 Seed · <span>12-29 00:00</span></div>
+      <p class="desc">字节 Seed 正式推出 SeedWorld 世界模型，1.0 Preview 面向受邀企业合作伙伴开放并提供候补名单，定位 Programmable World Model 范式，兼顾内容创作与机器人训练。</p>
+      <div class="why"><b>为何关注：</b>具身智能核心底座——世界模型国产化的重要进展，直接支撑机器人仿真训练与物理交互泛化。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">5</div><h3>腾讯混元发布 Hypa 物理智能体框架，训练出 Hy4-Hypa<span class="badge-mini sel">精选</span></h3></div>
+      <div class="src">腾讯混元 · <span>12-28 22:19</span></div>
+      <p class="desc">复用 Claude Code、Codex 等 Coding Agent 脚手架，仅以 /spec、/status、/observe、/act、/finish 五个极简工具接口连接物理世界，并开源无特权信息的 RUA 运行框架。</p>
+      <div class="why"><b>为何关注：</b>「复用 Coding Agent 做物理智能体」的可行路径，把成熟的代码 Agent 工程范式迁移到具身控制，是近期最实质的具身技术信号。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">6</div><h3>Robbyant 蚂蚁灵波完成 60 亿元 A 轮融资<span class="badge-mini full">全量</span></h3></div>
+      <div class="src">蚂蚁灵波 · <span>12-29 10:00</span></div>
+      <p class="desc">蚂蚁旗下具身智能公司 Robbyant 完成 60 亿元人民币 A 轮融资，20 多家战略与财务投资方支持，下一步推进具身原生基础模型并加速商业化部署。</p>
+      <div class="why"><b>为何关注：</b>具身智能赛道大额融资，印证资本对「家庭机器人」长线投入，蚂蚁系在具身基础模型上的资源加码。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">7</div><h3>Claude Code 协助发现 Azure Arc SQL Server 提权漏洞链<span class="badge-mini full">全量</span></h3></div>
+      <div class="src">Embrace The Red · <span>12-29 14:17</span></div>
+      <p class="desc">研究者用 Claude Code 在 Azure Arc SQL Server 扩展中发现提权漏洞链：令牌签名未校验 + CORS 过宽 + 存储型 SQL 注入，微软已发 CVE-2026-62895（CVSS 8.8）。</p>
+      <div class="why"><b>为何关注：</b>AI coding 反向赋能安全研究的典型案例，编码 Agent 在真实漏洞挖掘中的实战价值被持续验证。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">8</div><h3>小鹏 CEO：人形机器人利润有望超过汽车业务<span class="badge-mini full">全量</span></h3></div>
+      <div class="src">TechCrunch · <span>12-30 04:15</span></div>
+      <p class="desc">何小鹏预测人形机器人业务将在 3–4 年内产生比汽车更多的利润，计划 2027 年 1 月量产 IRON 人形机器人，先面向企业客户，称汽车技术中 75% 可复用于人形机器人。</p>
+      <div class="why"><b>为何关注：</b>头部车企对人形机器人商业化节奏的明确表态，量产时间表与「车→机器人」技术复用路线值得跟踪。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">9</div><h3>元点机器人 5000 台人形机器人量产交付<span class="badge-mini full">全量</span></h3></div>
+      <div class="src">IT之家 · <span>12-29 22:56</span></div>
+      <p class="desc">乐享科技旗下 Zeroth 元点机器人完成 5000 台人形机器人量产下线，M1 日产能超 100 台，官方称全球首款达成该规模的消费级人形机器人，国内家庭版现价 10999 元。</p>
+      <div class="why"><b>为何关注：</b>消费级人形机器人「量产」而非「样机」的真实里程碑，规模化交付能力是具身落地的关键门槛。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">10</div><h3>Kimi K3.2 Flash 上线 OpenRouter：Moonshot 首个 Flash 模型<span class="badge-mini sel">精选</span></h3></div>
+      <div class="src">OpenRouter · <span>12-25 22:49</span></div>
+      <p class="desc">月之暗面首个 Flash 模型 Kimi K3.2 Flash 上线 OpenRouter，主打快速低成本，支持 1M 上下文与原生图像/视频输入，价格 $0.30/M input、$1.20/M output。</p>
+      <div class="why"><b>为何关注：</b>国产模型以低价 Flash 卡位编码与智能体任务，1M 上下文 + 多模态的性价比对开发者接入有直接吸引力。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">11</div><h3>蚂蚁百灵开源 Ling-3.3-flash：1M Token 上下文<span class="badge-mini sel">精选</span></h3></div>
+      <div class="src">蚂蚁百灵 · <span>12-26 00:00</span></div>
+      <p class="desc">蚂蚁百灵开源多模态模型 Ling-3.3-flash，原生 1M Token 上下文，总参数约 560B、激活约 25B，智能指数从 30 提升至 41。</p>
+      <div class="why"><b>为何关注：</b>开源长上下文 + 小激活参数，面向智能体任务的低成本选项，与 Kimi K3.2 Flash 同构出「低价开源编码模型」竞争态势。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">12</div><h3>蚂蚁 inclusionAI 开源终端编码 Agent Ling-Harness<span class="badge-mini sel">精选</span></h3></div>
+      <div class="src">蚂蚁 inclusionAI · <span>12-23 12:01</span></div>
+      <p class="desc">GitHub 开源 Ling-Harness，面向长时程任务的终端编码 Agent，基于 pi 衍生，提供 macOS/Linux/Windows 免 Node.js 二进制，在 harness 层做确定性机制。</p>
+      <div class="why"><b>为何关注：</b>针对「数小时长任务」做确定性工程，与主流聊天式 Agent 形成对照，是编码 Agent 工程化深水区的探索。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">13</div><h3>Mustafa Suleyman 2027 十五项预测：10 万台人形机器人出货<span class="badge-mini full">全量</span></h3></div>
+      <div class="src">Microsoft AI · <span>12-30 00:02</span></div>
+      <p class="desc">微软 AI CEO 预测 2027 年前沿实验室凭 100 倍算力拉开差距、AI 诊断超顶尖医生、10 万台以上人形机器人出货，并呼吁对自主 RSI 监管与协调减速。</p>
+      <div class="why"><b>为何关注：</b>行业关键人物的年度量化预判，人形机器人出货量与 AI 安全治理路线为观察 2027 提供坐标。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">14</div><h3>Claude Platform 自动权限策略 + 权限配置实践<span class="badge-mini full">全量</span></h3></div>
+      <div class="src">Ado Kukic · <span>12-30 05:00</span></div>
+      <p class="desc">Claude Platform 推出自动权限策略，Managed Agents 工具设为 auto 后由服务器结合上下文判断直接执行、拒绝或暂停询问；配套实践建议发送/付款/删除操作设为 always_ask。</p>
+      <div class="why"><b>为何关注：</b>编码 Agent 走向生产的关键是权限治理，自动权限策略直接回应「Agent 越权」的核心安全痛点。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">15</div><h3>Claude Code 推出 Claude Security 安全插件<span class="badge-mini full">全量</span></h3></div>
+      <div class="src">Ado Kukic · <span>12-30 03:00</span></div>
+      <p class="desc">一条斜杠命令即可派出智能体团队扫描代码，再由独立审查者尝试推翻每项发现，幸存问题以补丁形式返回由开发者自行应用。</p>
+      <div class="why"><b>为何关注：</b>「生成 + 对抗式审查」的闭环进入编码工具链，AI 辅助安全审计的范式化落地。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">16</div><h3>Databricks Genie Migrate 迁移评估功能正式可用<span class="badge-mini full">全量</span></h3></div>
+      <div class="src">Databricks · <span>12-30 04:22</span></div>
+      <p class="desc">Genie Migrate 自动编目遗留代码、绘制依赖血缘图，并按业务优先级生成可编辑的分阶段迁移计划，正式可用。</p>
+      <div class="why"><b>为何关注：</b>「遗留系统 → 现代化」的 AI 迁移工具成熟，企业级代码重构的规模化落地信号。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">17</div><h3>Perplexity 编码 token 用量达 4T，日环比 +33%<span class="badge-mini full">全量</span></h3></div>
+      <div class="src">Aravind Srinivas · <span>12-30 03:56</span></div>
+      <p class="desc">Perplexity 编码 token 用量达 4T，日环比增长 33%，可在原生应用或 CLI 上用任意前沿或开放权重模型写代码。</p>
+      <div class="why"><b>为何关注：</b>AI coding 需求高速增长的量化证据，编码成为 AI 应用最大的真实消耗场景之一。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">18</div><h3>Simon Willison 复盘：用编码 Agent 剪辑 25 条视频<span class="badge-mini full">全量</span></h3></div>
+      <div class="src">Simon Willison · <span>12-30 04:24</span></div>
+      <p class="desc">复盘 12 月 25 条 Datasette 演示视频制作，用 GPT-6.3 Astra、Claude Opus 5.6 和 Claude Code 剪辑视频、生成字幕并恢复崩溃的 Descript 会话。</p>
+      <div class="why"><b>为何关注：</b>编码 Agent 突破「写代码」边界进入内容生产流水线的真实案例，展现 Agent 编排的通用价值。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">19</div><h3>Addy Osmani 分享让 Claude Code 承接更大任务的 12 条技巧<span class="badge-mini sel">精选</span></h3></div>
+      <div class="src">Addy Osmani · <span>12-26 15:18</span></div>
+      <p class="desc">12 条把更大任务交给 Claude Code 的技巧：教 Claude 启动/测试应用写成 skill、把修 bug 升级为完整目标、动手前先提问、用第二个子智能体反驳结论、完成前说明最难回滚的改动。</p>
+      <div class="why"><b>为何关注：</b>面向「大任务授权」的可复用提示词与工作流，覆盖自我验证、任务授权、双智能体互查等实战心法。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">20</div><h3>孙正义：超级智能 + 具身机器人将占全球 GDP 两成<span class="badge-mini full">全量</span></h3></div>
+      <div class="src">Rohan Paul · <span>12-24 02:54</span></div>
+      <p class="desc">软银孙正义预测超级智能加上具身机器人将替代约 20% 全球 GDP（每年 46 万亿美元），14 年行业增长 50 倍，年利润约 25 万亿美元。</p>
+      <div class="why"><b>为何关注：</b>具身智能宏观叙事的极致版本，作为资本对「物理 AI 经济体量」的想象力锚点，值得辩证看待。</div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p><span class="dot">●</span> 数据来源：AI HOT（aihot.news）· 匿名只读 · 北京时间</p>
+    <p>「精选」= 进入 AI HOT 精选池 · 「全量」= 精选池为空时由全量池补充，未进入精选</p>
+    <p>标题与摘要来自第三方信源，仅供资料参考，重要事实请回原文核对</p>
+  </footer>
+</div>
+</body>
+</html>
