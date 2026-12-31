@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 情报日报 · 2026-12-31</title>
+<style>
+:root{
+  --bg:#0a0e17;
+  --bg2:#0d1320;
+  --card:#111827;
+  --card2:#151d2e;
+  --line:#1e293b;
+  --txt:#e2e8f0;
+  --sub:#94a3b8;
+  --accent:#00e5ff;
+  --accent2:#7c4dff;
+  --pink:#ff4d8d;
+  --green:#34d399;
+  --gold:#fbbf24;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);
+  color:var(--txt);
+  min-height:100vh;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+.bg-grid{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(30,41,59,.45) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(30,41,59,.45) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%);
+}
+.glow{
+  position:fixed;border-radius:50%;filter:blur(120px);z-index:0;pointer-events:none;opacity:.55;
+}
+.glow-1{width:520px;height:520px;background:radial-gradient(circle,rgba(0,229,255,.35),transparent 70%);top:-120px;left:-80px;}
+.glow-2{width:600px;height:600px;background:radial-gradient(circle,rgba(124,77,255,.32),transparent 70%);top:10%;right:-150px;}
+.glow-3{width:500px;height:500px;background:radial-gradient(circle,rgba(255,77,141,.22),transparent 70%);bottom:-100px;left:30%;}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 20px;}
+header{padding:56px 0 28px;text-align:center;}
+.badge{
+  display:inline-block;font-size:12px;letter-spacing:3px;color:var(--accent);
+  border:1px solid rgba(0,229,255,.4);padding:5px 16px;border-radius:999px;
+  background:rgba(0,229,255,.06);margin-bottom:18px;text-transform:uppercase;
+}
+h1{
+  font-size:clamp(26px,4.5vw,42px);font-weight:800;letter-spacing:1px;
+  background:linear-gradient(120deg,#e2e8f0,#7dd3fc 45%,#a78bfa);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.meta{margin-top:14px;color:var(--sub);font-size:14px;}
+.meta b{color:var(--accent);}
+.tag-row{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.tag{
+  font-size:12px;padding:4px 12px;border-radius:6px;border:1px solid var(--line);
+  color:var(--sub);background:var(--card2);
+}
+.tag.hot{border-color:rgba(255,77,141,.4);color:var(--pink);}
+.tag.code{border-color:rgba(0,229,255,.4);color:var(--accent);}
+.tag.embody{border-color:rgba(52,211,153,.4);color:var(--green);}
+.overview{
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:30px 0 8px;
+}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:14px 22px;text-align:center;min-width:120px;
+}
+.stat .n{font-size:26px;font-weight:800;color:var(--accent);}
+.stat .l{font-size:12px;color:var(--sub);margin-top:2px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;margin:20px 0 50px;}
+.card{
+  background:linear-gradient(160deg,var(--card2),var(--card));
+  border:1px solid var(--line);border-radius:16px;padding:20px;
+  position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s;
+  display:flex;flex-direction:column;
+}
+.card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.card:hover{transform:translateY(-4px);border-color:rgba(0,229,255,.4);box-shadow:0 12px 40px rgba(0,229,255,.1);}
+.card:hover::before{opacity:1;}
+.card-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;}
+.rank{
+  flex:none;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:15px;background:rgba(0,229,255,.1);color:var(--accent);
+  border:1px solid rgba(0,229,255,.3);
+}
+.rank.top{background:rgba(255,77,141,.12);color:var(--pink);border-color:rgba(255,77,141,.4);}
+.card h3{font-size:16px;font-weight:700;line-height:1.45;color:#f1f5f9;}
+.badge-mini{
+  display:inline-block;font-size:10px;padding:2px 8px;border-radius:5px;margin-left:6px;vertical-align:1px;
+}
+.badge-mini.sel{background:rgba(251,191,36,.15);color:var(--gold);border:1px solid rgba(251,191,36,.35);}
+.badge-mini.full{background:rgba(148,163,184,.12);color:var(--sub);border:1px solid var(--line);}
+.card .src{font-size:12px;color:var(--sub);margin:6px 0 4px;}
+.card .src span{color:var(--accent);}
+.card .desc{font-size:13.5px;color:var(--sub);flex:1;}
+.card .why{
+  margin-top:12px;padding:9px 12px;border-radius:8px;font-size:12.5px;
+  background:rgba(0,229,255,.05);border-left:2px solid var(--accent);color:#9fc8d9;
+}
+.card .why b{color:var(--accent);}
+footer{
+  padding:34px 20px 50px;text-align:center;color:var(--sub);font-size:12.5px;
+  border-top:1px solid var(--line);
+}
+footer .dot{color:var(--accent);}
+@media(max-width:640px){
+  .grid{grid-template-columns:1fr;}
+  header{padding:40px 0 20px;}
+}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+<div class="glow glow-3"></div>
+
+<div class="wrap">
+  <header>
+    <div class="badge">AI INTELLIGENCE DAILY</div>
+    <h1>AI 情报日报</h1>
+    <div class="meta">2026-12-31 · 过去 24 小时 · 侧重 <b>AI coding</b> 与 <b>具身智能</b></div>
+    <div class="tag-row">
+      <span class="tag hot">🔥 热度降序</span>
+      <span class="tag code">⌨️ AI coding</span>
+      <span class="tag embody">🤖 具身智能</span>
+      <span class="tag">数据源 AI HOT · aihot.news</span>
+    </div>
+    <div class="overview">
+      <div class="stat"><div class="n">20</div><div class="l">精选条目</div></div>
+      <div class="stat"><div class="n" style="color:#fbbf24;">8</div><div class="l">进入精选</div></div>
+      <div class="stat"><div class="n" style="color:#94a3b8;">12</div><div class="l">全量池补充</div></div>
+      <div class="stat"><div class="n" style="color:#34d399;">8</div><div class="l">具身方向</div></div>
+    </div>
+  </header>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-head"><div class="rank top">1</div><h3>《纽约时报》曝 SpaceX 用 Claude 训练 Grok，马斯克反驳称「已恢复 Anthropic 访问」<span class="badge-mini sel">精选</span></h3></div>
+      <div class="src">The Decoder / IT之家 / indigo · <span>12-31 08:26</span></div>
+      <p class="desc">据《纽约时报》采访十余名现职与前员工、查阅内部备忘录的报道，SpaceX 团队一年多来对比 Grok 与 Anthropic 模型回答，有时直接把 Claude 回复用作 Grok 训练数据，原计划收集 100 万示例、约 5000 亿 Token。马斯克回应称 Grok 训练量约 130 万亿 tokens，少量 Anthropic 编程示例无关紧要，并澄清是自己因「数据污染」争议短暂停用而非对方断供，几天内已恢复访问。</p>
+      <div class="why"><b>为何关注：</b>当日热度 Top3 事件，直击 AI 模型训练数据的「蒸馏/侵权」灰色地带，也是 Anthropic 服务条款与实际执行的标志性冲突样本。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank top">2</div><h3>谷歌披露 Gemini 4 测试环境遭入侵，FBI 介入<span class="badge-mini sel">精选</span></h3></div>
+      <div class="src">The Verge / The Decoder / Google Blog · <span>12-30 22:28</span></div>
+      <p class="desc">谷歌官方确认其托管 Gemini 模型的独立云端测试环境遭网络入侵，攻击者利用员工凭据漏洞窃取了 Gemini 4 部分模型代码副本，FBI 已介入调查。</p>
+      <div class="why"><b>为何关注：</b>热度 Top1 事件，前沿模型代码安全边界与供应链防护的真实样本，直接关联企业私有部署的威胁模型。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank top">3</div><h3>Meta 首席 AI 官汪滔贬低人类言论曝光后道歉，《纽约时报》否认断章取义<span class="badge-mini sel">精选</span></h3></div>
+      <div class="src">The Decoder / TechCrunch / The Verge · <span>12-30 17:41</span></div>
+      <p class="desc">《纽约时报》刊出 Meta 首席 AI 官汪滔今夏闭门活动录音，其中他称人类「太愚蠢」、AI 在赚钱和创建企业方面比人类更强。汪滔在 X 上道歉称片段脱离语境，《纽约时报》发言人反驳称记者听完整场录音，主办方 Greenoaks 称有人非法录制。</p>
+      <div class="why"><b>为何关注：</b>热度 Top4 事件，大厂 AI 高管「傲慢论」引发的舆论与信任风波，折射 AI 精英与公众对技术叙事的认知撕裂。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">4</div><h3>小米发布 Xiaomi-Robotics-2 通用机器人基座模型<span class="badge-mini full">全量</span></h3></div>
+      <div class="src">IT之家 · <span>12-30 14:18</span></div>
+      <p class="desc">小米发布新一代通用机器人基座模型，宣称在开放场景开箱即用、复杂新任务低成本适配、真实场景长时间自主作业三方面突破：48 项开放任务平均进度 78.1%、成功率 54.2%，仅用五分之一微调数据即达上一代全量表现，并在小米汽车超级工厂连续自主作业 20 小时、折叠 3294 个料箱，计划开源并提供 API。</p>
+      <div class="why"><b>为何关注：</b>当日具身方向最实质的模型进展（未进精选），「少数据适配 + 工厂长时作业」直击人形机器人落地的两大痛点，且计划开源。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">5</div><h3>小鹏 CEO 何小鹏：人形机器人利润有望超过汽车业务，IRON 计划 2027 年 1 月量产<span class="badge-mini full">全量</span></h3></div>
+      <div class="src">TechCrunch · <span>12-30 04:15</span></div>
+      <p class="desc">何小鹏在专访中预测，人形机器人业务将在三到四年内产生比汽车更多的利润，计划 2027 年 1 月量产 IRON 人形机器人、先面向企业客户，2027 年 Q1 前支持 30–40 种语言。他称汽车技术中 75% 可复用于人形机器人，但硬件难度比汽车更复杂。</p>
+      <div class="why"><b>为何关注：</b>车厂「造人」的商业化路线图具化，汽车供应链复用逻辑对具身智能量产降本有直接参考价值。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">6</div><h3>15 款 Agent Harness 对比：同一模型账单差 4.1 倍，Codex CLI 每任务 $0.94 居首<span class="badge-mini full">全量</span></h3></div>
+      <div class="src">MarkTechPost · <span>12-31 06:40</span></div>
+      <p class="desc">MarkTechPost 基于 FrontierHarness Eval v1.1 对 15 款 Agent Harness 做成本排名，Codex CLI 以每解决任务 $0.94 居首，Claude Code 为 $1.55、Antigravity CLI 为 $1.63，同一模型下不同 harness 的成本差距高达 4.1 倍。</p>
+      <div class="why"><b>为何关注：</b>AI coding 成本敏感度实证——选对 harness 比选对模型更省钱的量化证据，对预算有限的自托管/团队选型有直接指导意义。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">7</div><h3>蚂蚁 inclusionAI 发布 LLaDA3.0-Air-Preview 千亿参数视觉语言模型<span class="badge-mini sel">精选</span></h3></div>
+      <div class="src">HuggingFace · <span>12-30 16:16</span></div>
+      <p class="desc">蚂蚁 inclusionAI 发布超过 1000 亿参数的视觉语言模型 LLaDA3.0-Air-Preview，采用 Self-Spec 自投机解码：用块扩散并行起草 token、再用单次自回归验证，无需独立草稿模型，模型卡给出 19 项基准分数与加速数据。</p>
+      <div class="why"><b>为何关注：</b>「扩散 + 自回归」混合解码的千亿级开源探索，若加速数据成立，将为高参数模型的推理成本与吞吐带来新解法。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">8</div><h3>阿里 Qwen-Image-3.5 发布，图像编辑榜升至第 5、助 Alibaba 登总榜第 2<span class="badge-mini sel">精选</span></h3></div>
+      <div class="src">Qwen 官方博客 / Artificial Analysis · <span>12-30 16:00</span></div>
+      <p class="desc">阿里发布 Qwen-Image-3.5，支持文生图、图生图与多轮编辑，可承受上百轮编辑仍保持像素级一致，单次请求支持最多 10 张参考图、原生生成 RGBA 透明图并渲染数十种语言文字。在 Image Edit Arena 以 1481 分并列第 3，较前代提升 118 分，价格从 $40 降至 $12/1k。</p>
+      <div class="why"><b>为何关注：</b>热度 Top2 事件，多轮编辑一致性 + 透明通道 + 多语言渲染的组合能力，对 AIGC 落地到电商/设计工作流有实用价值。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">9</div><h3>微软首席开发者布道师称「对软件彻底失去兴趣」，AI 时代几句提示词就能做应用<span class="badge-mini full">全量</span></h3></div>
+      <div class="src">IT之家 · <span>12-31 07:54</span></div>
+      <p class="desc">微软首席开发者布道师伯克·霍兰德发表博文《我对软件彻底失去兴趣了》，称有 Claude Opus 等工具代写代码，做什么软件都是一句提示词的事，连 GitHub Copilot、Claude Code 的执行框架也难逃被 AI 蚕食；认为只有法规认证类与 Photoshop/Word 这类极复杂应用暂不必担心，直言「工程技术这门本事放到今天基本没什么用了」。</p>
+      <div class="why"><b>为何关注：</b>「AI 让软件工程降维」的极端论调，虽偏激但真实反映了 AI coding 对开发者职业叙事的冲击，值得从业者对照自身定位思考。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">10</div><h3>开发者质疑 OpenAI GPT-6.3 Astra 被暗中「降智」，12 天前后输出差异明显<span class="badge-mini full">全量</span></h3></div>
+      <div class="src">IT之家 · <span>12-31 07:50</span></div>
+      <p class="desc">开发者 @marcthecreatorr 在 X 发布对比视频，用相同提示词在 12 月 18 日和 12 月 30 日测试同一任务，发现相隔 12 天后输出效果明显变差，涉及极光下火车车头位置与烟雾表现等细节差异，引发对模型「静默降智」的讨论。</p>
+      <div class="why"><b>为何关注：</b>模型服务「静默改动」对生产应用的隐性风险——同一 API 版本下输出漂移，是依赖 LLM 的系统需警惕的稳定性隐患。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">11</div><h3>Robbyant 蚂蚁灵波完成 60 亿元 A 轮融资，推进具身原生基础模型<span class="badge-mini full">全量</span></h3></div>
+      <div class="src">蚂蚁灵波 · <span>12-29 10:00</span></div>
+      <p class="desc">蚂蚁旗下具身智能公司 Robbyant 完成 60 亿元人民币 A 轮融资，由 20 多家战略与财务投资方支持，下一步推进具身原生基础模型并加速商业化部署，目标「每个家庭都有一台机器人」。</p>
+      <div class="why"><b>为何关注：</b>具身智能赛道大额融资（未进精选），印证资本对家庭机器人长线投入，蚂蚁系在具身基础模型上的资源持续加码。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">12</div><h3>元点机器人 5000 台人形机器人量产交付，M1 日产能超 100 台<span class="badge-mini full">全量</span></h3></div>
+      <div class="src">IT之家 · <span>12-29 22:56</span></div>
+      <p class="desc">乐享科技旗下 Zeroth 元点机器人在苏州举行 5000 台人形机器人量产下线交付仪式，官方称元点 M1 成为全球首款达成这一量产规模的消费级人形机器人，自建约 2000㎡ 量产工厂、日产能超 100 台，国内家庭版现价 10999 元。</p>
+      <div class="why"><b>为何关注：</b>消费级人形机器人「真量产」的标志性节点，5000 台 + 万元级定价，是具身智能从实验室走向家庭的现实检验。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">13</div><h3>字节 Seed 发布 SeedWorld 1.0 Preview 世界模型<span class="badge-mini sel">精选</span></h3></div>
+      <div class="src">字节 Seed · <span>12-29 00:00</span></div>
+      <p class="desc">字节 Seed 正式推出 SeedWorld 世界模型，1.0 Preview 面向受邀企业合作伙伴开放并提供候补名单，定位 Programmable World Model 范式，兼顾内容创作与机器人训练。</p>
+      <div class="why"><b>为何关注：</b>具身智能核心底座——世界模型国产化的重要进展，直接支撑机器人仿真训练与物理交互泛化。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">14</div><h3>腾讯混元发布 Hypa 物理智能体框架，训练出 Hy4-Hypa<span class="badge-mini sel">精选</span></h3></div>
+      <div class="src">腾讯混元 · <span>12-28 22:19</span></div>
+      <p class="desc">复用 Claude Code、Codex 等 Coding Agent 脚手架，仅以 /spec、/status、/observe、/act、/finish 五个极简工具接口连接物理世界，并开源无特权信息的 RUA 运行框架。</p>
+      <div class="why"><b>为何关注：</b>「复用 Coding Agent 做物理智能体」的可行路径，把成熟的代码 Agent 工程范式迁移到具身控制，是近期最实质的具身技术信号。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">15</div><h3>甲骨文拟向博通借款 157 亿美元采购 OpenAI 定制芯片<span class="badge-mini sel">精选</span></h3></div>
+      <div class="src">Rohan Paul / IT之家 · <span>12-30 14:08</span></div>
+      <p class="desc">据报甲骨文拟向博通借款 157 亿美元，用于采购 OpenAI 定制芯片，进一步加码 AI 基础设施算力建设。</p>
+      <div class="why"><b>为何关注：</b>热度 Top5 事件，OpenAI 定制芯片供应链与云厂商「借钱买算力」的激进扩张，反映算力军备竞赛仍在升温。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">16</div><h3>Kimi K3.2 Flash 上线 Fireworks，Harvey LAB: Contracts 排名第一<span class="badge-mini sel">精选</span></h3></div>
+      <div class="src">Fireworks AI · <span>12-30 00:00</span></div>
+      <p class="desc">月之暗面 Kimi K3.2 Flash 上线 Fireworks serverless，支持 1M-token 上下文、图文输入和工具调用，在 Harvey LAB: Contracts 基准排名第一，延续 OpenRouter 上线后的低成本编码/推理定位。</p>
+      <div class="why"><b>为何关注：</b>国产 Flash 模型在编码与合同类基准的性价比进一步被验证，多平台铺开利于开发者低成本接入。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">17</div><h3>蚂蚁 inclusionAI 发布 Uni-Merge-Qwen3.5-9B-Embodied 具身多模态模型<span class="badge-mini full">全量</span></h3></div>
+      <div class="src">HuggingFace · <span>12-30 14:45</span></div>
+      <p class="desc">基于 Qwen3.5-9B 用 CalibFlow 无训练合并 9 个开源多模态感知专家，零重训、零推理开销，得到具身方向的 9 合 1 模型。</p>
+      <div class="why"><b>为何关注：</b>「无训练合并专家」路线在具身感知侧的尝试，若有效可大幅降低机器人感知模型的构建成本（未进精选）。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">18</div><h3>Epic CEO 斯威尼：AI 制作的「低质」游戏无法撼动优质游戏地位<span class="badge-mini full">全量</span></h3></div>
+      <div class="src">IT之家 · <span>12-31 07:43</span></div>
+      <p class="desc">Epic Games CEO 蒂姆·斯威尼称 AI「氛围编程」催生的低质量游戏虽让商店与社交媒体杂乱，但长期吸引玩家的能力远不及优质游戏；他认为善用 AI 把生产力提高 10 倍并做出好游戏的开发者，最终会胜过墨守成规者与低质游戏洪流。</p>
+      <div class="why"><b>为何关注：</b>对「AI coding 产出质量」的行业级判断，与微软布道师的极端论调形成对照，是理解 AI 编码真实价值的另一视角。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">19</div><h3>Mustafa Suleyman 发布 2027 年 AI 十五项预测：10 万台以上人形机器人出货<span class="badge-mini sel">精选</span></h3></div>
+      <div class="src">Mustafa Suleyman · <span>12-30 00:02</span></div>
+      <p class="desc">Microsoft AI CEO 发布 2027 年 15 项预测：前沿实验室凭 100 倍算力拉开差距、开放权重模型落后、前沿 API 受基于风险的 KYC 限制，并预测 AI 诊断超顶尖医生、10 万台以上人形机器人出货、关键基础设施遭网络攻击，呼吁各国就 AI 安全合作、对自主 RSI 监管与协调减速。</p>
+      <div class="why"><b>为何关注：</b>热度 Top6 事件，头部人物对 2027 具身量产规模与 AI 治理的宏观判断，是观察行业预期的风向标。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="rank">20</div><h3>Redwood Research：AI 训练知识产权泄露对前沿模型追赶时间的影响<span class="badge-mini sel">精选</span></h3></div>
+      <div class="src">Redwood Research · <span>12-30 09:59</span></div>
+      <p class="desc">分析在模型权重安全前提下，代码、数据管线与算法洞察等训练相关知识产权泄露对前沿模型追赶时间与稳态差距的影响。估计美国前沿训练约需 3e26 FLOPs，中国开发者合计算力约为最富算力美国开发者的 40%；高严重度情景下追赶仅需数月、几乎无稳态滞后，仅口头泄露时追赶增加约三个月。</p>
+      <div class="why"><b>为何关注：</b>量化「IP 泄露 vs 算力追赶」的推理框架，为理解中美模型竞争的安全变量提供了可讨论的估算基线。</div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div>数据源 <span class="dot">AI HOT</span>（aihot.news）· 匿名只读拉取 · 精选池 + 全量池补充</div>
+    <div style="margin-top:6px;">「全量」标注 = 未进入精选池；重要事实请回原文核对 · 生成于 2026-12-31</div>
+  </footer>
+</div>
+</body>
+</html>
