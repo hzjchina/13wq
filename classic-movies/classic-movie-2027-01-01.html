@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>禁闭岛</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --card2: #1c2128;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent2: #f78166;
+    --border: #30363d;
+    --gold: #d29922;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    line-height: 1.75;
+    font-size: 17px;
+    padding: 20px 16px 60px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  header {
+    text-align: center;
+    padding: 40px 16px 28px;
+    background: linear-gradient(160deg, #0d1a26, #161b22);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 24px;
+  }
+  header .kicker {
+    color: var(--accent);
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  header h1 {
+    font-size: 34px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  header .orig {
+    color: var(--muted);
+    font-size: 16px;
+    font-style: italic;
+  }
+  header .meta {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .tag {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+  }
+  .tag.hl { color: var(--gold); border-color: #5c4a1f; }
+  .score-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 18px;
+  }
+  .score {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 18px;
+  }
+  .score .num { font-size: 22px; font-weight: 700; color: var(--accent2); }
+  .score .lbl { font-size: 12px; color: var(--muted); }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 22px;
+    margin-bottom: 18px;
+  }
+  section h2 {
+    font-size: 20px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  section h2::before {
+    content: "";
+    width: 4px;
+    height: 20px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+  section p { margin-bottom: 12px; color: var(--text); }
+  section p:last-child { margin-bottom: 0; }
+  .muted { color: var(--muted); }
+  ul.clean { list-style: none; }
+  ul.clean li {
+    padding: 10px 0 10px 26px;
+    position: relative;
+    border-bottom: 1px dashed var(--border);
+  }
+  ul.clean li:last-child { border-bottom: none; }
+  ul.clean li::before {
+    content: "◆";
+    position: absolute;
+    left: 4px;
+    color: var(--accent2);
+    font-size: 12px;
+    top: 14px;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .info-grid .cell {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .info-grid .cell .k { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .info-grid .cell .v { font-size: 15px; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 26px;
+  }
+  @media (max-width: 480px) {
+    body { font-size: 16px; padding: 12px 10px 40px; }
+    header h1 { font-size: 28px; }
+    .info-grid { grid-template-columns: 1fr; }
+    section { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">今日经典 · 无剧透推荐</div>
+    <h1>禁闭岛</h1>
+    <div class="orig">Shutter Island (2010)</div>
+    <div class="score-row">
+      <div class="score"><div class="num">8.9</div><div class="lbl">豆瓣评分</div></div>
+      <div class="score"><div class="num">8.2</div><div class="lbl">IMDb 评分</div></div>
+    </div>
+    <div class="meta">
+      <span class="tag">悬疑 / 心理惊悚</span>
+      <span class="tag">美国</span>
+      <span class="tag hl">马丁·斯科塞斯 执导</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>剧情梗概</h2>
+    <p>1954 年，联邦法警泰迪（莱昂纳多·迪卡普里奥 饰）与搭档查克受命前往波士顿海湾一座与世隔绝的"禁闭岛"，调查岛上精神病院一名女囚犯离奇失踪的案件。</p>
+    <p>这座阴冷荒岛被层层迷雾笼罩，医院里的医生、护士和病人都似乎各怀秘密、闪烁其词。随着调查深入，泰迪发现案件远比想象中复杂，风暴、幻觉与不断翻涌的记忆交织在一起，真相被层层掩盖。他越是想揭开谜底，越是深陷一座由人心与谎言构筑的迷宫。</p>
+    <p class="muted">（更多内容留待观影时亲自揭晓——本片真正的魅力，恰恰在于"你以为你知道了，其实你还差得很远"。）</p>
+  </section>
+
+  <section>
+    <h2>亮点所在</h2>
+    <ul class="clean">
+      <li><strong>大师级导演掌镜</strong>：马丁·斯科塞斯再度携手莱昂纳多，将悬疑、心理惊悚与黑色电影质感熔于一炉，氛围压抑而迷人。</li>
+      <li><strong>教科书式的悬念结构</strong>：叙事层层设套、草蛇灰线，伏笔环环相扣，直到最后才将真相一点点收回，反转震撼却绝非故弄玄虚。</li>
+      <li><strong>莱昂纳多的巅峰演技</strong>：在精神崩溃边缘游走的法警形象，克制与爆发之间的拿捏令人信服，是全片的情感锚点。</li>
+      <li><strong>氛围营造一绝</strong>：阴郁的岛屿、呼啸的海风、令人不安的配乐，与摄影共同构筑出令人窒息的沉浸感。</li>
+      <li><strong>值得二刷三刷</strong>：知道结局后再回看，会发现片中几乎每一个细节都在"提前剧透"，第二遍的观影体验甚至更惊艳。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>为什么值得一看</h2>
+    <p>这是一部"聪明的电影"——它尊重观众的智商，用缜密的叙事把你一步步带进迷局，又在你以为尘埃落定时给出温柔而沉重的回响。它不只是猜谜式的悬疑爽片，更深层探讨了创伤、记忆与自我欺骗的人性命题。</p>
+    <p>如果你喜欢烧脑推理、喜欢看完之后仍久久回味、喜欢那种"被电影"牵着走却又忍不住主动推演的观影体验，《禁闭岛》会是一段绝不让你失望的旅程。</p>
+  </section>
+
+  <section>
+    <h2>影片档案</h2>
+    <div class="info-grid">
+      <div class="cell"><div class="k">导演</div><div class="v">马丁·斯科塞斯</div></div>
+      <div class="cell"><div class="k">主演</div><div class="v">莱昂纳多·迪卡普里奥、马克·鲁弗洛、本·金斯利</div></div>
+      <div class="cell"><div class="k">上映年份</div><div class="v">2010 年</div></div>
+      <div class="cell"><div class="k">片长</div><div class="v">138 分钟</div></div>
+      <div class="cell"><div class="k">原著</div><div class="v">丹尼斯·勒翰同名小说</div></div>
+      <div class="cell"><div class="k">荣誉</div><div class="v">全球票房口碑双收，多榜单年度十佳</div></div>
+    </div>
+  </section>
+
+  <footer>
+    每日一部经典 · 无剧透推荐 · 观影愉快
+  </footer>
+</div>
+</body>
+</html>

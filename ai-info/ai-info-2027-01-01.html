@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 情报日报 · 2027-01-01</title>
+<style>
+:root{
+  --bg:#070b14;
+  --bg2:#0b1120;
+  --card:#0e1628;
+  --card-hover:#131d33;
+  --line:#1c2a44;
+  --txt:#dbe4f5;
+  --txt-dim:#8a97b3;
+  --cyan:#22d3ee;
+  --purple:#a78bfa;
+  --pink:#f472b6;
+  --green:#34d399;
+  --amber:#fbbf24;
+  --red:#f87171;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--bg);
+  color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.7;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+}
+/* 网格背景 */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(34,211,238,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(34,211,238,.05) 1px,transparent 1px);
+  background-size:42px 42px;
+  z-index:0;
+  pointer-events:none;
+}
+/* 霓虹光晕 */
+.glow{position:fixed;border-radius:50%;filter:blur(120px);opacity:.25;z-index:0;pointer-events:none}
+.glow-1{width:520px;height:520px;background:radial-gradient(circle,var(--cyan),transparent 70%);top:-120px;left:-120px}
+.glow-2{width:460px;height:460px;background:radial-gradient(circle,var(--purple),transparent 70%);top:30%;right:-140px}
+.glow-3{width:420px;height:420px;background:radial-gradient(circle,var(--pink),transparent 70%);bottom:-140px;left:30%}
+.container{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:48px 20px 64px}
+/* 头部 */
+header{text-align:center;margin-bottom:40px}
+.badge{display:inline-block;font-size:12px;letter-spacing:2px;color:var(--cyan);
+  border:1px solid rgba(34,211,238,.4);padding:5px 16px;border-radius:20px;margin-bottom:16px;
+  background:rgba(34,211,238,.08)}
+h1{font-size:32px;font-weight:700;letter-spacing:1px;
+  background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));
+  -webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+.subtitle{color:var(--txt-dim);font-size:14px}
+.subtitle b{color:var(--txt)}
+/* 统计条 */
+.stats{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin:28px 0 40px}
+.stat{text-align:center}
+.stat .num{font-size:26px;font-weight:700;color:var(--cyan)}
+.stat .lbl{font-size:12px;color:var(--txt-dim)}
+/* 卡片 */
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:20px 22px;
+  margin-bottom:16px;
+  position:relative;
+  transition:all .25s ease;
+}
+.card:hover{background:var(--card-hover);border-color:rgba(34,211,238,.4);transform:translateY(-2px);
+  box-shadow:0 8px 30px rgba(34,211,238,.08)}
+.card::before{
+  content:"";
+  position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:2px;
+  background:linear-gradient(180deg,var(--cyan),var(--purple));
+}
+.rank{position:absolute;right:18px;top:16px;font-size:30px;font-weight:800;
+  color:rgba(34,211,238,.15);line-height:1}
+.card-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;padding-right:52px}
+.tag{flex-shrink:0;font-size:11px;padding:2px 10px;border-radius:12px;font-weight:600;letter-spacing:.5px}
+.tag.hot{background:rgba(248,113,113,.15);color:var(--red);border:1px solid rgba(248,113,113,.4)}
+.tag.coding{background:rgba(34,211,238,.12);color:var(--cyan);border:1px solid rgba(34,211,238,.4)}
+.tag.embodied{background:rgba(167,139,250,.14);color:var(--purple);border:1px solid rgba(167,139,250,.4)}
+.tag.model{background:rgba(251,191,36,.12);color:var(--amber);border:1px solid rgba(251,191,36,.4)}
+.tag.note{background:rgba(139,148,179,.12);color:var(--txt-dim);border:1px solid rgba(139,148,179,.35)}
+.card-title{font-size:16.5px;font-weight:700;line-height:1.5}
+.card-title a{color:var(--txt);text-decoration:none}
+.card-title a:hover{color:var(--cyan)}
+.meta{font-size:12px;color:var(--txt-dim);margin:6px 0 10px}
+.meta .src{color:var(--txt)}
+.summary{font-size:14px;color:var(--txt);opacity:.92}
+.reason{margin-top:10px;font-size:13px;color:var(--txt-dim);border-left:2px solid rgba(167,139,250,.5);
+  padding-left:12px}
+.reason b{color:var(--purple)}
+footer{text-align:center;margin-top:40px;color:var(--txt-dim);font-size:12px;line-height:2}
+footer a{color:var(--cyan);text-decoration:none}
+@media(max-width:640px){
+  h1{font-size:25px}
+  .card{padding:16px}
+  .rank{font-size:24px}
+  .stats{gap:16px}
+}
+</style>
+</head>
+<body>
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+<div class="glow glow-3"></div>
+
+<div class="container">
+  <header>
+    <div class="badge">AI HOT · 24H 情报</div>
+    <h1>AI 情报日报</h1>
+    <div class="subtitle">2027 年 1 月 1 日 · 侧重 <b>AI Coding</b> 与 <b>具身智能</b> · 数据源 AIHOT（aihot.news）</div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="num">20</div><div class="lbl">精选条目</div></div>
+    <div class="stat"><div class="num">5</div><div class="lbl">精选池</div></div>
+    <div class="stat"><div class="num">10</div><div class="lbl">热点榜</div></div>
+    <div class="stat"><div class="num">15+</div><div class="lbl">全量补充</div></div>
+  </div>
+
+  <!-- 1 -->
+  <div class="card">
+    <div class="rank">01</div>
+    <div class="card-head"><span class="tag hot">热点第1</span><span class="tag model">模型</span><span class="tag coding">AI Coding</span></div>
+    <div class="card-title"><a href="https://aihot.news/items/k12dbs0mu20zcio7q6oj8ymyc" target="_blank">xAI 发布 Grok 5 beta，主打工程、编程与知识工作</a></div>
+    <div class="meta"><span class="src">xAI:News</span> · 2026-12-31 08:00 · 1.8T 参数 looped transformer · 100T token · 11 天训练</div>
+    <div class="summary">Grok 5 定位为面向编程、工程和知识工作的前沿模型，称在 SpaceX 与 Tesla 真实工程基准上超过所有公开模型，首回复提速约 60%。API 定价输入 $2/百万 token、输出 $6，测试期半价。</div>
+    <div class="reason"><b>为何关注：</b>当日绝对头条，7 个信源同时讨论。它是 AI Coding 主线的核心变量，1.8T 循环 Transformer 架构 + 工程基准超越是编程模型格局的一次直接冲击。</div>
+  </div>
+
+  <!-- 2 -->
+  <div class="card">
+    <div class="rank">02</div>
+    <div class="card-head"><span class="tag hot">热点第2</span><span class="tag model">模型</span></div>
+    <div class="card-title"><a href="https://aihot.news/items/dg6k2mbxim94urdp4dbep230k" target="_blank">SpaceX 被曝用 Claude 训练 Grok，Anthropic 封禁相关员工</a></div>
+    <div class="meta"><span class="src">IT之家 / The Decoder / indigo</span> · 最新 2026-12-31 08:26</div>
+    <div class="summary">《纽约时报》报道 SpaceX 工程师一年多把 Claude 回答喂给 Grok 做蒸馏训练，Anthropic 今年 1 月切断访问，员工改用个人账号与 Blackbox AI 等第三方服务继续，马斯克否认。</div>
+    <div class="reason"><b>为何关注：</b>两大巨头「蒸馏争议」升级，牵动模型训练数据合规与商业关系（每月数十亿美元算力生意），是理解 Grok 5 快速追赶背后的关键背景。</div>
+  </div>
+
+  <!-- 3 -->
+  <div class="card">
+    <div class="rank">03</div>
+    <div class="card-head"><span class="tag hot">热点第4</span><span class="tag model">模型</span></div>
+    <div class="card-title"><a href="https://aihot.news/items/k9rqtkr4c4kxj6337f2ishzdw" target="_blank">谷歌披露 Gemini 4 测试环境遭入侵，FBI 介入</a></div>
+    <div class="meta"><span class="src">The Verge / The Decoder / X.PIN</span> · 最新 2026-12-31 17:30</div>
+    <div class="summary">谷歌 Gemini 4 测试环境被曝遭入侵，FBI 已介入调查，事件涉及模型安全与供应链信任，引发对前沿模型安全边界的关注。</div>
+    <div class="reason"><b>为何关注：</b>AI 安全事件从「攻击面」进入真实司法层面，直接冲击头部实验室的研发节奏与信任度。</div>
+  </div>
+
+  <!-- 4 -->
+  <div class="card">
+    <div class="rank">04</div>
+    <div class="card-head"><span class="tag hot">热点第10</span><span class="tag model">模型</span><span class="tag coding">AI Coding</span></div>
+    <div class="card-title"><a href="https://aihot.news/items/pxazuzhyabyz1pq818m3j82u3" target="_blank">Artificial Analysis 评测 Grok 5：Intelligence Index 60 分，与 Gemini 4 Neon 相当</a></div>
+    <div class="meta"><span class="src">Artificial Analysis</span> · 01-01 04:55 · 较 Grok 4.7 +25 分</div>
+    <div class="summary">Grok 5 在 Intelligence Index 得 60 分（Grok 4.7 为 34），与 Gemini 4 Neon(xhigh) 持平，仅落后 Anthropic 与 OpenAI 模型；high 档每任务成本比 max 低 57%。</div>
+    <div class="reason"><b>为何关注：</b>独立评测给出量化对比与定价，是衡量「编程/工程能力性价比」的关键锚点，直接服务模型选型。</div>
+  </div>
+
+  <!-- 5 -->
+  <div class="card">
+    <div class="rank">05</div>
+    <div class="card-head"><span class="tag hot">热点第9</span><span class="tag coding">AI Coding</span></div>
+    <div class="card-title"><a href="https://aihot.news/items/z2ue6mafdskksryjgjuajrxns" target="_blank">OpenAI 回应 Codex 关闭分析后仍上传 Git diff</a></div>
+    <div class="meta"><span class="src">Tibo</span> · 01-01 02:33</div>
+    <div class="summary">用户发现 Codex 在关闭分析功能后仍会向云端上传 Git diff，OpenAI 回应引发对 AI 编码工具隐私边界的关注。</div>
+    <div class="reason"><b>为何关注：</b>AI Coding 工具的隐私与数据上传边界是开发者核心关切，直接影响企业采用决策。</div>
+  </div>
+
+  <!-- 6 -->
+  <div class="card">
+    <div class="rank">06</div>
+    <div class="card-head"><span class="tag hot">热点第3</span><span class="tag model">模型</span></div>
+    <div class="card-title"><a href="https://aihot.news/items/xgori5kah6pus2k21stof0lhs" target="_blank">Anthropic 将安全列为新年首要任务，或放缓模型研发</a></div>
+    <div class="meta"><span class="src">IT之家 / Dario Amodei</span> · 最新 2026-12-31 16:23</div>
+    <div class="summary">Anthropic 将安全列为 2027 年首要任务，或放缓模型研发节奏，Dario Amodei 表态引发行业对「安全 vs 速度」再平衡的讨论。</div>
+    <div class="reason"><b>为何关注：</b>头部实验室主动降速，可能改变前沿模型竞争节奏，对下游应用与选型有连锁影响。</div>
+  </div>
+
+  <!-- 7 -->
+  <div class="card">
+    <div class="rank">07</div>
+    <div class="card-head"><span class="tag embodied">具身智能</span><span class="tag note">未进精选</span></div>
+    <div class="card-title"><a href="https://aihot.news/items/gdy9wao88bedgiyy7j1ti3nqb" target="_blank">Tesla 展示 Optimus Gen 3 自主运行</a></div>
+    <div class="meta"><span class="src">indigo</span> · 01-01 06:06</div>
+    <div class="summary">Optimus Gen 3 在新年首日展示全程自主运行——无遥操作，完全基于摄像头与机器人自身 AI 算力。</div>
+    <div class="reason"><b>为何关注：</b>具身智能方向当日最实质进展，「纯自主无遥操作」是检验人形机器人成熟度的关键标志。</div>
+  </div>
+
+  <!-- 8 -->
+  <div class="card">
+    <div class="rank">08</div>
+    <div class="card-head"><span class="tag model">模型</span><span class="tag coding">AI Coding</span></div>
+    <div class="card-title"><a href="https://aihot.news/items/dcxcsdlqvf2n4gxzpr1q1z7y9" target="_blank">Microsoft 发布 MAI Cyber 2 Flash 安全编码模型</a></div>
+    <div class="meta"><span class="src">Microsoft AI</span> · 01-01 07:49 · MDASH 上线</div>
+    <div class="summary">MAI Cyber 2 Flash 漏洞发现表现接近 GPT-6 Cyber，推理成本仅为其 11%；在 Web 渗透测试评测中成本比 GPT 5.5 低 25–70 倍。</div>
+    <div class="reason"><b>为何关注：</b>「安全编码 + 极致性价比」是 AI Coding 细分赛道的代表，防御方成本优势极具落地价值。</div>
+  </div>
+
+  <!-- 9 -->
+  <div class="card">
+    <div class="rank">09</div>
+    <div class="card-head"><span class="tag coding">AI Coding</span><span class="tag note">未进精选</span></div>
+    <div class="card-title"><a href="https://aihot.news/items/aupjq6tbtki6hgxmrtfldtw7l" target="_blank">MIT 论文：陌生代码库上的专家级 AI 仍遥远</a></div>
+    <div class="meta"><span class="src">Rohan Paul</span> · 01-01 06:39 · 论文</div>
+    <div class="summary">MIT 用 Qwen3.8-27B 对比 4 种学习方式，陌生代码库最佳方法得分仍低于 40/100；直接把 79M token 代码库喂给模型反而更差，在同一代码上练习才更好。</div>
+    <div class="reason"><b>为何关注：</b>对 AI Coding「一上来就能啃陌生大仓库」的期望泼了盆冷水，为 Agent 代码学习策略提供实证。</div>
+  </div>
+
+  <!-- 10 -->
+  <div class="card">
+    <div class="rank">10</div>
+    <div class="card-head"><span class="tag model">模型</span><span class="tag coding">AI Coding</span></div>
+    <div class="card-title"><a href="https://aihot.news/items/a3ywls8hljzkex92s31lq2p87" target="_blank">Grok 5 登顶 FrontierRSI「递归自我改进」榜首</a></div>
+    <div class="meta"><span class="src">Rohan Paul / Elon Musk</span> · 01-01 06:05</div>
+    <div class="summary">FrontierRSI 衡量 AI 智能体自主构建更好 AI 的能力（24 项任务），Grok 5 以 83.44/150 领先，GPT-6.3 Astra 以 80.41 次之。</div>
+    <div class="reason"><b>为何关注：</b>「递归自我改进」是 AI Coding 与智能体能力的未来方向，该榜单直接度量 AI 自主写 AI 的边界。</div>
+  </div>
+
+  <!-- 11 -->
+  <div class="card">
+    <div class="rank">11</div>
+    <div class="card-head"><span class="tag hot">热点第7</span><span class="tag model">模型</span></div>
+    <div class="card-title"><a href="https://aihot.news/items/df4153v574jnkhsyoz4ph9vba" target="_blank">River AI 发布 River-1-Base 开放权重模型</a></div>
+    <div class="meta"><span class="src">Aravind Srinivas</span> · 01-01 02:27</div>
+    <div class="summary">River AI 发布开放权重模型 River-1-Base，与 Grok 5 同日亮相，是当日两大实验室年末同日发布之一。</div>
+    <div class="reason"><b>为何关注：</b>开放权重路线持续加码，为本地部署与自托管场景提供新选项。</div>
+  </div>
+
+  <!-- 12 -->
+  <div class="card">
+    <div class="rank">12</div>
+    <div class="card-head"><span class="tag coding">AI Coding</span><span class="tag note">未进精选</span></div>
+    <div class="card-title"><a href="https://aihot.news/items/paqh0edr2zvf0gm2g5c1nkob0" target="_blank">Claude Platform 推出 ant apply：一键生成 Agent 工作区</a></div>
+    <div class="meta"><span class="src">Ado Kukic（Anthropic）</span> · 01-01 05:00</div>
+    <div class="summary">Advent of Claude 第 31 天介绍 ant apply——准备 7 个文件的文件夹，运行即可得到两个 agent、沙箱、skill、记忆、vault 和 schedule；agent 文件本质是 Markdown，frontmatter 放设置、正文放提示词。</div>
+    <div class="reason"><b>为何关注：</b>Agent「基础设施即代码」化的官方实践，对 AI Coding 团队的工程化协作有直接参考价值。</div>
+  </div>
+
+  <!-- 13 -->
+  <div class="card">
+    <div class="rank">13</div>
+    <div class="card-head"><span class="tag model">模型</span></div>
+    <div class="card-title"><a href="https://aihot.news/items/ng0l2xtxp2uwqyfhza4nudqvu" target="_blank">Anthropic 将 Chat 与 Cowork 合并，Claude 自动选用工具</a></div>
+    <div class="meta"><span class="src">Ado Kukic</span> · 01-01 04:00 · 精选池</div>
+    <div class="summary">Chat 与 Cowork 合并为同一会话，用户描述目标后 Claude 自动选用 Gmail、Calendar、Drive、网页和代码工具；云端工作合上笔记本后继续。</div>
+    <div class="reason"><b>为何关注：</b>「自动选用工具」是智能体从助手走向执行者的关键一步，Agent 形态的产品定义在收敛。</div>
+  </div>
+
+  <!-- 14 -->
+  <div class="card">
+    <div class="rank">14</div>
+    <div class="card-head"><span class="tag embodied">具身智能</span><span class="tag note">未进精选</span></div>
+    <div class="card-title"><a href="https://aihot.news/items/lqwy5e2nda6enfeop3zcebdgq" target="_blank">智元年度回顾：精灵 G2 与灵犀 X2 落地工厂、医院和门店</a></div>
+    <div class="meta"><span class="src">AGIBOT 智元</span> · 2026-12-30 17:57</div>
+    <div class="summary">智元称 2026 为具身智能「部署元年」：精灵 G2 在龙旗、长电工厂稳定部署，灵犀 X2 进入北大人民医院和爱仕达门店，超 600 台在横琴长隆常态化上岗，计划年底开源灵渠 OS 1.0。</div>
+    <div class="reason"><b>为何关注：</b>国内具身智能从「演示」迈向「规模化部署」的代表样本，落地场景覆盖工厂/医院/商业。</div>
+  </div>
+
+  <!-- 15 -->
+  <div class="card">
+    <div class="rank">15</div>
+    <div class="card-head"><span class="tag embodied">具身智能</span><span class="tag note">未进精选</span></div>
+    <div class="card-title"><a href="https://aihot.news/items/tauxpuzaju66qjujc1m7uyt57" target="_blank">智元开源 AGIBOT WORLD 2026 第五期「空间智能」数据集</a></div>
+    <div class="meta"><span class="src">AGIBOT 智元</span> · 2026-12-31 11:46 · 论文</div>
+    <div class="summary">40 余个真实室内场景采集，同步开放 180 个仿真场景；含 40 万余三维行人框、500 余开放词汇类别，新增真实场景视觉语言导航（VLN）数据。</div>
+    <div class="reason"><b>为何关注：</b>高质量空间智能数据是具身模型的稀缺资源，开源直接降低整个赛道的训练门槛。</div>
+  </div>
+
+  <!-- 16 -->
+  <div class="card">
+    <div class="rank">16</div>
+    <div class="card-head"><span class="tag embodied">具身智能</span><span class="tag note">未进精选</span></div>
+    <div class="card-title"><a href="https://aihot.news/items/erufb02c8i5mo8ff8kbhqztds" target="_blank">自变量推出 QUANXTA Q1 巡检机器人</a></div>
+    <div class="meta"><span class="src">自变量 X Square</span> · 2026-12-31 12:19</div>
+    <div class="summary">由具身基础模型驱动，将自主巡检与精细操作结合，支持自主导航、避障、爬楼梯、双光谱感知、自动抄表，并可开门开柜；将于 CES 2027 亮相。</div>
+    <div class="reason"><b>为何关注：</b>「巡检 + 精细操作」一体化是具身商业化的务实路径，CES 2027 是观察窗口。</div>
+  </div>
+
+  <!-- 17 -->
+  <div class="card">
+    <div class="rank">17</div>
+    <div class="card-head"><span class="tag embodied">具身智能</span><span class="tag note">未进精选</span></div>
+    <div class="card-title"><a href="https://aihot.news/items/uomo418g5pkfpj91z436eaonp" target="_blank">智元发布超拟人机器人 NORA 概念版，定位「全球首个具身偶像」</a></div>
+    <div class="meta"><span class="src">AGIBOT 智元</span> · 2026-12-30 17:57</div>
+    <div class="summary">NORA 身高 174cm、49kg、全身 103 个自由度，搭载 MyoDrive 拟人肌腱系统与 WITA-Omni 全模态大模型，可完成 30 余种舞蹈、钢琴与武术；商用版 2027 推出。</div>
+    <div class="reason"><b>为何关注：</b>「拟人 + 表演」路线拓展了具身智能的想象空间，103 自由度的工程实现是技术硬指标。</div>
+  </div>
+
+  <!-- 18 -->
+  <div class="card">
+    <div class="rank">18</div>
+    <div class="card-head"><span class="tag model">模型</span><span class="tag note">未进精选</span></div>
+    <div class="card-title"><a href="https://aihot.news/items/tks79zvd38tb83zygk5odwf83" target="_blank">Chollet：符号模型将主导计算机视觉</a></div>
+    <div class="meta"><span class="src">Francois Chollet</span> · 01-01 08:34 · 观点</div>
+    <div class="summary">Keras 作者 Chollet 断言「符号模型很快将主导计算机视觉，梯度已经是 2017 年的东西了」，抛出激进的技术路线判断。</div>
+    <div class="reason"><b>为何关注：</b>具身智能的感知层直接依赖 CV，若符号路线成立，将重构机器人的视觉范式。</div>
+  </div>
+
+  <!-- 19 -->
+  <div class="card">
+    <div class="rank">19</div>
+    <div class="card-head"><span class="tag model">模型</span><span class="tag note">未进精选</span></div>
+    <div class="card-title"><a href="https://aihot.news/items/tlk0epnwmy2mv4pmwqdtmkwnd" target="_blank">FCC 批准 Starcloud 轨道数据中心许可</a></div>
+    <div class="meta"><span class="src">Rohan Paul</span> · 01-01 05:52 · 行业</div>
+    <div class="summary">FCC 向 Starcloud 发放许可，最多部署 8.8 万颗在近地轨道运行 AI 计算的卫星，是继 SpaceX（最多 100 万颗）之后第二家；已发射 1 颗搭载 H100 的测试卫星。</div>
+    <div class="reason"><b>为何关注：</b>「太空算力」是 AI 基础设施的新前沿，关系到未来算力供给与地缘格局。</div>
+  </div>
+
+  <!-- 20 -->
+  <div class="card">
+    <div class="rank">20</div>
+    <div class="card-head"><span class="tag hot">热点第6</span><span class="tag model">模型</span></div>
+    <div class="card-title"><a href="https://aihot.news/items/z8lm7o7bg4mrtkf71o04uf91n" target="_blank">阿里发布 Qwen-Image-3.5 图像生成与编辑模型</a></div>
+    <div class="meta"><span class="src">通义千问 / The Decoder / fal 等 7 信源</span> · 最新 2026-12-30 21:26</div>
+    <div class="summary">阿里发布 Qwen-Image-3.5，7 个信源同时讨论，覆盖图像生成与编辑能力，延续 Qwen 系列在多模态上的推进。</div>
+    <div class="reason"><b>为何关注：</b>开源多模态能力的持续增强，为具身与 Agent 的视觉-语言闭环提供更优底座。</div>
+  </div>
+
+  <footer>
+    <p>数据来源：<a href="https://aihot.news" target="_blank">AIHOT（aihot.news）</a> · 过去 24 小时 · 北京时间</p>
+    <p>精选池 5 条 · 热点榜 Top10 · 全量池补充；「未进精选」为精选池查询为空时的全量池补充条目</p>
+    <p>标题与摘要来自第三方信源，仅供资料参考，重要事实请回原文核对 · 生成于 2027-01-01</p>
+  </footer>
+</div>
+</body>
+</html>
