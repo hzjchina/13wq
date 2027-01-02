@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小腊梅的弯月枝 — 儿童睡前故事</title>
+<style>
+  :root {
+    --bg1: #0e0f26;
+    --bg2: #1c1f4a;
+    --bg3: #232a5c;
+    --card: rgba(30, 34, 74, 0.78);
+    --text: #f0ecdd;
+    --sub: #a3a8d0;
+    --accent: #7ec8e3;
+    --silver: #cfd8e8;
+    --note: #f5d76e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 55%, var(--bg3) 100%);
+    color: var(--text);
+    font: 17px/1.9 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+
+  .star { position: absolute; border-radius: 50%; background: #fff; animation: twinkle 4s ease-in-out infinite; }
+  @keyframes twinkle { 0%,100% { opacity: 0.9; transform: scale(1);} 50% { opacity: 0.3; transform: scale(0.8);} }
+
+  .meteor {
+    position: absolute; width: 110px; height: 2px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.9), transparent);
+    border-radius: 2px; transform: rotate(-32deg);
+    animation: shoot 9s linear infinite;
+  }
+  @keyframes shoot {
+    0% { transform: translate(0,0) rotate(-32deg); opacity: 0; }
+    8% { opacity: 1; }
+    30% { transform: translate(340px, 215px) rotate(-32deg); opacity: 0; }
+    100% { transform: translate(340px, 215px) rotate(-32deg); opacity: 0; }
+  }
+
+  /* 主题装饰粒子：梅花香点 + 银白月光尘 */
+  .note {
+    position: absolute; font-size: 18px; color: var(--note);
+    opacity: 0; animation: floatNote 7s ease-in-out infinite;
+    text-shadow: 0 0 8px rgba(245, 215, 110, 0.5);
+  }
+  @keyframes floatNote {
+    0%   { transform: translate(0, 0) rotate(-6deg); opacity: 0; }
+    15%  { opacity: 0.85; }
+    60%  { transform: translate(28px, -90px) rotate(8deg); opacity: 0.6; }
+    100% { transform: translate(46px, -160px) rotate(-4deg); opacity: 0; }
+  }
+
+  .firefly {
+    position: absolute; width: 5px; height: 5px; border-radius: 50%;
+    background: #d9f7a8; box-shadow: 0 0 8px 2px rgba(217, 247, 168, 0.6);
+    animation: drift 10s ease-in-out infinite;
+  }
+  @keyframes drift {
+    0%,100% { transform: translate(0,0); opacity: 0.9; }
+    50% { transform: translate(24px, -36px); opacity: 0.4; }
+  }
+
+  /* 月亮：按农历月相绘制，禁止每天同一个圆月 */
+  .moon {
+    position: absolute; top: 6%; right: 10%;
+    z-index: 0; pointer-events: none;
+  }
+  .moon svg { display: block; }
+
+  .wrap { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; padding: 34px 20px 50px; }
+
+  .header { text-align: center; margin-bottom: 24px; }
+  .header h1 {
+    font-size: clamp(28px, 6vw, 42px); font-weight: 700;
+    color: var(--silver); letter-spacing: 0.06em;
+    text-shadow: 0 0 32px rgba(207, 216, 232, 0.35);
+  }
+  .meta { color: var(--sub); font-size: 14px; margin-top: 10px; letter-spacing: 0.12em; }
+
+  .poster { text-align: center; margin: 20px 0 26px; }
+  .poster svg {
+    width: min(300px, 78vw); height: auto;
+    filter: drop-shadow(0 12px 34px rgba(0,0,0,0.5));
+    border-radius: 16px;
+  }
+
+  .info-bar { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 26px; }
+  .info-item {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 13px 8px; text-align: center;
+  }
+  .info-label { font-size: 12px; color: var(--sub); margin-bottom: 5px; letter-spacing: 0.1em; }
+  .info-value { font-size: 15px; font-weight: 500; }
+
+  .story-card {
+    background: var(--card); border: 1px solid rgba(126, 200, 227, 0.14);
+    border-radius: 20px; padding: 28px 24px; margin-bottom: 18px;
+    backdrop-filter: blur(6px); box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  }
+  .story-card h2 {
+    font-size: 18px; color: var(--accent); margin-bottom: 16px; letter-spacing: 0.1em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .story-card h2::before {
+    content: ""; width: 4px; height: 18px; background: var(--accent); border-radius: 2px;
+  }
+  .story-card p { margin-bottom: 14px; text-indent: 2em; }
+  .story-card p:last-child { margin-bottom: 0; }
+
+  .goodnight {
+    margin-top: 8px; padding: 16px 18px; text-align: center;
+    background: rgba(126, 200, 227, 0.1); border: 1px dashed rgba(126, 200, 227, 0.4);
+    border-radius: 14px; color: #d8ecf5; font-size: 16px; letter-spacing: 0.04em;
+  }
+  .goodnight p { text-indent: 0; margin: 0; }
+
+  .moral { color: var(--sub); font-size: 15px; }
+  .moral p { text-indent: 0; text-align: center; font-style: italic; }
+
+  .footer { text-align: center; margin-top: 30px; color: var(--sub); font-size: 12px; opacity: 0.7; }
+
+  @media (max-width: 480px) {
+    .wrap { padding: 24px 14px 38px; }
+    .story-card { padding: 20px 16px; }
+    .info-bar { grid-template-columns: repeat(2,1fr); }
+    body { font-size: 16px; }
+  }
+  /* === 音频播放器（generate.py 注入） === */
+  .audio-box{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:14px 18px;background:rgba(255,225,160,.08);border:1px solid rgba(255,225,160,.22);border-radius:16px}
+  .audio-btn{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:none;background:linear-gradient(135deg,#ffd98a,#b48cff);color:#2a1f4d;font-size:17px;cursor:pointer;box-shadow:0 0 16px rgba(255,220,150,.35);transition:transform .2s;display:flex;align-items:center;justify-content:center;padding:0}
+  .audio-btn:hover{transform:scale(1.08)}
+  .audio-btn.playing{animation:audioPulse 1.8s ease-in-out infinite}
+  @keyframes audioPulse{0%,100%{box-shadow:0 0 10px 2px rgba(255,220,150,.3)}50%{box-shadow:0 0 24px 9px rgba(255,220,150,.55)}}
+  .audio-meta{flex:1;min-width:0}
+  .audio-title{font-size:13px;color:#ffe9b0;letter-spacing:2px;margin-bottom:7px}
+  .audio-track{height:5px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden;cursor:pointer}
+  .audio-progress{height:100%;width:0;background:linear-gradient(90deg,#ffd98a,#b48cff);border-radius:3px;transition:width .2s linear}
+  .audio-time{font-size:11px;color:#9d8fc7;margin-top:5px;text-align:right;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+
+<div class="sky">
+  <!-- 星空：固定 6 颗星星 + 1 颗流星 -->
+  <span class="star" style="top:7%; left:14%; width:3px; height:3px;"></span>
+  <span class="star" style="top:13%; left:76%; width:2px; height:2px; animation-delay:1s;"></span>
+  <span class="star" style="top:22%; left:52%; width:2.5px; height:2.5px; animation-delay:2s;"></span>
+  <span class="star" style="top:9%; left:40%; width:2px; height:2px; animation-delay:0.5s;"></span>
+  <span class="star" style="top:28%; left:86%; width:3px; height:3px; animation-delay:1.6s;"></span>
+  <span class="star" style="top:31%; left:24%; width:2px; height:2px; animation-delay:2.4s;"></span>
+  <div class="meteor" style="top:9%; left:54%;"></div>
+  <!-- 背景残月：农历冬月廿五 · 残月 waning_crescent，illumination 0.4，左侧细细弯钩亮弧（亏月方向左亮右暗），暗圆右侧偏移 0.7r -->
+  <div class="moon">
+    <svg viewBox="0 0 120 120" width="110" height="110" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="moonGlowBg" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#e8ecf5" stop-opacity="0.38"/>
+          <stop offset="60%" stop-color="#e8ecf5" stop-opacity="0.12"/>
+          <stop offset="100%" stop-color="#e8ecf5" stop-opacity="0"/>
+        </radialGradient>
+        <clipPath id="moonClipBg"><circle cx="60" cy="60" r="38"/></clipPath>
+      </defs>
+      <circle cx="60" cy="60" r="55" fill="url(#moonGlowBg)"/>
+      <circle cx="60" cy="60" r="38" fill="#e8ecf5"/>
+      <!-- 暗圆在右侧偏移 0.7r：60 + 0.7×38 = 86.6，clipPath 裁剪在月盘内，留下左侧弯钩亮弧 -->
+      <circle cx="86.6" cy="60" r="38" fill="#0e0f26" clip-path="url(#moonClipBg)"/>
+      <!-- 环形山在亮侧（左侧弯钩内）-->
+      <circle cx="48" cy="52" r="3" fill="#c5cde0" opacity="0.5" clip-path="url(#moonClipBg)"/>
+      <circle cx="54" cy="68" r="2.5" fill="#c5cde0" opacity="0.4" clip-path="url(#moonClipBg)"/>
+      <circle cx="42" cy="60" r="2" fill="#c5cde0" opacity="0.45" clip-path="url(#moonClipBg)"/>
+    </svg>
+  </div>
+  <!-- 主题装饰粒子：梅花香点 ✦✧ + 银白月光尘 moonspark -->
+  <span class="note" style="top:46%; left:12%; animation-delay:0s;">✦</span>
+  <span class="note" style="top:52%; left:82%; animation-delay:2.2s;">✧</span>
+  <span class="note" style="top:60%; left:22%; animation-delay:4.5s;">✦</span>
+  <span class="firefly" style="top:64%; left:70%; animation-delay:0s;"></span>
+  <span class="firefly" style="top:70%; left:38%; animation-delay:3s; width:4px; height:4px;"></span>
+</div>
+
+<div class="wrap">
+  <header class="header">
+    <h1>小腊梅的弯月枝</h1>
+    <p class="meta">🌼 腊梅 · 残月 · 新年第一缕香 · 3-8 岁睡前故事</p>
+  </header>
+
+    <div class="audio-box" id="audioBox">
+    <button class="audio-btn" id="audioBtn" aria-label="播放故事音频">▶</button>
+    <div class="audio-meta">
+      <div class="audio-title">🎧 听 · 今日故事</div>
+      <div class="audio-track" id="audioTrack"><div class="audio-progress" id="audioProgress"></div></div>
+      <div class="audio-time" id="audioTime">00:00 / 00:00</div>
+    </div>
+    <audio id="storyAudio" src="audio/bedtime-story-2027-01-02.m4a" preload="metadata"></audio>
+  </div>
+
+<div class="poster">
+    <!-- 竖版故事海报插画（300×440）：冬夜院子 + 弯弯腊梅枝 + 残月弯钩同构 + 鼓鼓花苞透香 -->
+    <svg viewBox="0 0 300 440" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="posterSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0e0f26"/>
+          <stop offset="55%" stop-color="#1c1f4a"/>
+          <stop offset="100%" stop-color="#232a5c"/>
+        </linearGradient>
+        <radialGradient id="moonGlowPoster" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#e8ecf5" stop-opacity="0.42"/>
+          <stop offset="60%" stop-color="#e8ecf5" stop-opacity="0.13"/>
+          <stop offset="100%" stop-color="#e8ecf5" stop-opacity="0"/>
+        </radialGradient>
+        <clipPath id="posterMoonClip"><circle cx="240" cy="48" r="22"/></clipPath>
+        <radialGradient id="budGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff3b0" stop-opacity="0.9"/>
+          <stop offset="55%" stop-color="#f5d76e" stop-opacity="0.32"/>
+          <stop offset="100%" stop-color="#f5d76e" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="branchGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#3d2817"/>
+          <stop offset="100%" stop-color="#5a3d22"/>
+        </linearGradient>
+      </defs>
+
+      <!-- 夜空背景 -->
+      <rect width="300" height="440" fill="url(#posterSky)"/>
+
+      <!-- 星点 -->
+      <circle cx="40" cy="30" r="1.2" fill="#fff" opacity="0.9"/>
+      <circle cx="80" cy="55" r="1" fill="#fff" opacity="0.7"/>
+      <circle cx="120" cy="25" r="1.5" fill="#fff" opacity="0.85"/>
+      <circle cx="170" cy="42" r="1" fill="#fff" opacity="0.6"/>
+      <circle cx="280" cy="85" r="1.2" fill="#fff" opacity="0.75"/>
+      <circle cx="60" cy="95" r="0.8" fill="#fff" opacity="0.5"/>
+      <circle cx="200" cy="70" r="1" fill="#fff" opacity="0.65"/>
+
+      <!-- 残月（海报内，与背景moon形态一致）：r=22 cx=240 cy=48，暗圆右侧偏移 0.7r=15.4 → cx=255.4 -->
+      <circle cx="240" cy="48" r="32" fill="url(#moonGlowPoster)"/>
+      <circle cx="240" cy="48" r="22" fill="#e8ecf5"/>
+      <circle cx="255.4" cy="48" r="22" fill="#0e0f26" clip-path="url(#posterMoonClip)"/>
+      <!-- 环形山在亮侧（左侧弯钩内）-->
+      <circle cx="234" cy="44" r="1.8" fill="#c5cde0" opacity="0.5" clip-path="url(#posterMoonClip)"/>
+      <circle cx="237" cy="52" r="1.4" fill="#c5cde0" opacity="0.4" clip-path="url(#posterMoonClip)"/>
+      <circle cx="231" cy="48" r="1.1" fill="#c5cde0" opacity="0.45" clip-path="url(#posterMoonClip)"/>
+
+      <!-- 远处雪屋顶剪影（左侧）-->
+      <polygon points="0,360 30,332 60,360 60,400 0,400" fill="#1a1d3a" opacity="0.85"/>
+      <polygon points="30,332 60,360 60,338 45,328" fill="#e8ecf5" opacity="0.14"/>
+      <rect x="20" y="346" width="6" height="9" fill="#f5d76e" opacity="0.75"/>
+
+      <!-- 远处雪屋顶剪影（右侧）-->
+      <polygon points="240,356 270,328 300,356 300,400 240,400" fill="#1a1d3a" opacity="0.85"/>
+      <polygon points="270,328 300,356 300,332 285,322" fill="#e8ecf5" opacity="0.14"/>
+      <rect x="260" y="342" width="6" height="9" fill="#f5d76e" opacity="0.75"/>
+
+      <!-- 院子围墙剪影 -->
+      <rect x="0" y="380" width="300" height="60" fill="#15182f"/>
+      <rect x="0" y="378" width="300" height="4" fill="#2a2d52" opacity="0.6"/>
+
+      <!-- 雪地薄雪 -->
+      <rect x="0" y="395" width="300" height="45" fill="#e8ecf5" opacity="0.08"/>
+
+      <!-- 月光斜照光带（残月弯光从右上照向花苞）-->
+      <path d="M 240 48 Q 220 120 195 200" stroke="#e8ecf5" stroke-width="1.5" fill="none" opacity="0.16" stroke-dasharray="3,5"/>
+
+      <!-- 主角小腊梅树（弯弯的枝条从围墙后伸出，与天上残月弯弧形成视觉同构）-->
+      <!-- 主干弯弯从底部升起到中部再弯向右上 -->
+      <path d="M 90 440 Q 88 388 96 348 Q 108 308 122 278 Q 142 246 166 220 Q 182 206 198 200"
+            stroke="url(#branchGrad)" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <!-- 枝条纹理（暗线）-->
+      <path d="M 90 440 Q 88 388 96 348 Q 108 308 122 278 Q 142 246 166 220 Q 182 206 198 200"
+            stroke="#2a1a0e" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.5"/>
+
+      <!-- 分枝 -->
+      <path d="M 122 278 Q 112 258 102 240" stroke="#4a3220" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M 166 220 Q 176 200 182 180" stroke="#4a3220" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M 142 246 Q 132 226 127 210" stroke="#4a3220" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+      <!-- 小花蕾（几个，散落枝头）-->
+      <circle cx="102" cy="240" r="3" fill="#d4a83a" opacity="0.88"/>
+      <circle cx="102" cy="240" r="5" fill="#f5d76e" opacity="0.22"/>
+      <circle cx="182" cy="180" r="2.6" fill="#d4a83a" opacity="0.82"/>
+      <circle cx="127" cy="210" r="2.8" fill="#d4a83a" opacity="0.85"/>
+      <circle cx="127" cy="210" r="4.2" fill="#f5d76e" opacity="0.2"/>
+
+      <!-- 主花苞（鼓鼓的，在弯枝梢头，透出暖黄香光）-->
+      <circle cx="198" cy="200" r="18" fill="url(#budGlow)"/>
+      <ellipse cx="198" cy="200" rx="7" ry="9" fill="#d4a83a"/>
+      <ellipse cx="198" cy="200" rx="6" ry="8" fill="#e8b040" opacity="0.7"/>
+      <!-- 花萼 -->
+      <path d="M 195 207 L 198 200 L 201 207 Z" fill="#4a3220"/>
+      <!-- 花苞顶部尖（含苞待放）-->
+      <ellipse cx="198" cy="193" rx="2" ry="3" fill="#f5d76e" opacity="0.9"/>
+      <!-- 花苞透出的暖黄香光晕 -->
+      <circle cx="198" cy="200" r="12" fill="#fff3b0" opacity="0.28"/>
+
+      <!-- 飘出的香点（几粒，从花苞飘向夜空）-->
+      <circle cx="206" cy="190" r="1.2" fill="#fff3b0" opacity="0.7"/>
+      <circle cx="212" cy="180" r="1" fill="#fff3b0" opacity="0.5"/>
+      <circle cx="208" cy="172" r="0.8" fill="#fff3b0" opacity="0.4"/>
+
+      <!-- 底部标题 -->
+      <text x="150" y="425" text-anchor="middle" fill="#cfd8e8" font-size="20" font-weight="600"
+            font-family="-apple-system, PingFang SC, Microsoft YaHei, sans-serif" letter-spacing="2">
+        小腊梅的弯月枝
+      </text>
+      <text x="150" y="412" text-anchor="middle" fill="#a3a8d0" font-size="11" letter-spacing="3"
+            font-family="-apple-system, PingFang SC, sans-serif">
+        农历冬月廿五 · 残月🌘
+      </text>
+    </svg>
+  </div>
+
+  <div class="info-bar">
+    <div class="info-item">
+      <div class="info-label">今日月相</div>
+      <div class="info-value">农历冬月廿五 · 残月🌘</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">主题</div>
+      <div class="info-value">托住新的开始</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">适合年龄</div>
+      <div class="info-value">3 - 8 岁</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">阅读时长</div>
+      <div class="info-value">约 5 分钟</div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <h2>故事正文</h2>
+    <p>冬月廿五的夜里，院子角落的小腊梅树梅梅，刚开始打第一个花苞。她看看自己弯弯的枝条，又看看旁边直直伸向天空的老槐树，有点难过——别的树都挺得笔直，只有她，枝条弯弯的，像个钩子。</p>
+    <p>东边天上，一弯残月悄悄升起来。左半边亮，右半边暗，细细的亮光像一根弯弯的银钩子，挂在夜空里。</p>
+    <p>残月的光照在梅梅弯弯的枝条上，两条弯弯的影子叠在一起，像两个弯着腰的小伙伴在说话。残月轻轻说："梅梅，我今晚也只剩这一弯浅浅的光了。前几天圆得像银盘，一点一点把光送出去，送到现在，只剩这一弯。"</p>
+    <p>梅梅抬头看那一弯残月，问："光都快送完了，你不难过吗？"残月笑了："不难过呀。这一弯浅光，刚好照进赶夜路小田鼠的眼睛里，让它找到了回家的路。弯弯的不是不够亮，是刚好能托住一只小田鼠的脚步。"</p>
+    <p>梅梅低头看看自己弯弯的枝条，又看看枝头那颗鼓鼓的花苞。原来弯弯的不是不直——是像一双手，悄悄弯起来，把花苞稳稳托在怀里。</p>
+    <p>风婆婆轻轻摸了摸梅梅的弯枝，说："你这弯弯的枝条呀，刚好让新年第一缕香从这里飘出去。"梅梅使劲攒着香，花苞在残月弯光里，一点一点鼓起来，像一颗小小的、快要发光的星星。夜里路过院子的小生灵，闻到那一丁点花苞里透出的香，都忍不住停下脚步，深深吸一口气，又继续往前走。</p>
+    <p>天亮了，残月西沉了，可那一弯光托住的香留了下来。梅梅第一个花苞在弯枝上悄悄裂开一条小缝，透出一丁点儿甜甜的香，飘过院墙，给早起的麻雀闻到，给路过的小朋友闻到。</p>
+    <p>梅梅心里暖暖的。她终于明白——弯弯的不是不够直，是刚好能托住一朵新的开始；像残月弯弯托住夜归的路，像腊梅弯枝托住新年第一缕香。</p>
+  </div>
+
+  <div class="story-card moral">
+    <h2>藏在故事里的话</h2>
+    <p>弯弯的不是不够直，是刚好能托住一朵新的开始。像残月弯弯托住夜归的路，像腊梅弯枝托住新年第一缕香。</p>
+  </div>
+
+  <div class="story-card goodnight">
+    <p>晚安，小宝贝。梅梅说，你心里那根弯弯的小枝条，也正在悄悄托住一朵属于你的花。该做一个甜甜的梦了。🌼</p>
+  </div>
+
+  <footer class="footer">
+    <em>2027年01月02日 · 儿童睡前故事 · 由小虾米温柔生成</em>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var box=document.getElementById('audioBox'),audio=document.getElementById('storyAudio');
+  if(!box||!audio)return;
+  var btn=document.getElementById('audioBtn'),prog=document.getElementById('audioProgress'),track=document.getElementById('audioTrack'),time=document.getElementById('audioTime');
+  function fmt(s){if(!isFinite(s)||s<0)return'00:00';s=Math.floor(s);var m=Math.floor(s/60);return(m<10?'0':'')+m+':'+((s%60)<10?'0':'')+(s%60);}
+  audio.addEventListener('loadedmetadata',function(){time.textContent='00:00 / '+fmt(audio.duration);});
+  audio.addEventListener('timeupdate',function(){if(audio.duration){prog.style.width=(audio.currentTime/audio.duration*100)+'%';time.textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration);}});
+  audio.addEventListener('play',function(){btn.textContent='⏸';btn.classList.add('playing');});
+  audio.addEventListener('pause',function(){btn.textContent='▶';btn.classList.remove('playing');});
+  audio.addEventListener('ended',function(){btn.textContent='↻';btn.classList.remove('playing');prog.style.width='0%';});
+  btn.addEventListener('click',function(){if(audio.paused){audio.play().catch(function(){box.style.display='none';});}else{audio.pause();}});
+  track.addEventListener('click',function(e){if(!audio.duration)return;var r=track.getBoundingClientRect();audio.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*audio.duration;});
+  audio.addEventListener('error',function(){box.style.display='none';});
+})();
+</script>
+</body>
+</html>
